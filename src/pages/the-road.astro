@@ -1,0 +1,976 @@
+---
+// "The Road": the four-stage journey page, orb tracing the road (C2).
+// Ported verbatim from prototypes/the-road.html. Its six scene photographs
+// are the same files already in public/road/.
+import C2 from '../layouts/C2.astro';
+---
+
+<C2
+  title="The Road · Anubhav Das"
+  description="Deep tech doesn't fail in the lab. It dies on the way to the market. Four seats — founder, early-stage investor, operator, late-stage — one lesson in four accents."
+  ogDescription="Hard technology lives or dies on the commercial reality around it, not the merit inside it. One lesson, four accents."
+  ogType="article"
+>
+  <Fragment slot="head"><noscript><style>#preloader{ display: none; } #field{ display: none; } .road-scenes{ display: none; } .road-rail{ display:none; }</style></noscript></Fragment>
+
+<!-- preloader -->
+<div id="preloader" aria-hidden="true">
+  <div class="pl-inner">
+    <p class="pl-mono">The road &middot; One lesson &middot; Four accents</p>
+    <div class="pl-count"><span id="plNum">000</span><em>%</em></div>
+    <p class="pl-name" id="plName">The road.</p>
+  </div>
+</div>
+
+<!-- full-bleed scene backdrops (image across the page; orb glows over them) -->
+<div class="road-scenes" aria-hidden="true">
+  <div class="scene scene--hero is-visible" data-scene-el><img src="/road/intro.webp" alt="" width="1600" height="900" loading="eager" decoding="async"></div>
+  <div class="scene" data-scene-el><img src="/road/s1.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+  <div class="scene" data-scene-el><img src="/road/s2.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+  <div class="scene" data-scene-el><img src="/road/s3.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+  <div class="scene" data-scene-el><img src="/road/s4.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+  <div class="scene" data-scene-el><img src="/road/close.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+</div>
+
+<!-- generative field -->
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- custom cursor -->
+<div class="cur-dot" aria-hidden="true"></div>
+<div class="cur-ring" aria-hidden="true"><span class="cur-label">VIEW</span></div>
+
+<header class="site-head">
+  <a href="/" class="brand magnetic">A<span>.</span>Das</a>
+  <a href="/" class="back-link magnetic"><span class="arr">&larr;</span> Back to the work</a>
+</header>
+
+<!-- road rail -->
+<nav class="road-rail" aria-label="Journey progress">
+  <span class="rail-track" aria-hidden="true"><span class="rail-fill" id="railFill"></span></span>
+  <a class="rail-node" href="#top" data-rail><span class="dot"></span><span class="rl">The road</span></a>
+  <a class="rail-node" href="#idea" data-rail><span class="dot"></span><span class="rl">01 &middot; The idea</span></a>
+  <a class="rail-node" href="#early" data-rail><span class="dot"></span><span class="rl">02 &middot; Early stage</span></a>
+  <a class="rail-node" href="#valley" data-rail><span class="dot"></span><span class="rl">03 &middot; The valley</span></a>
+  <a class="rail-node" href="#scale" data-rail><span class="dot"></span><span class="rl">04 &middot; Proven scale</span></a>
+  <a class="rail-node" href="#close" data-rail><span class="dot"></span><span class="rl">In closing</span></a>
+</nav>
+
+<main id="top">
+
+  <!-- HERO · formation: fRoad (5) -->
+  <section class="road-hero shell" data-form="5" data-rail-sec data-scene="0">
+    <p class="hero-id mono-label"><span class="rule"></span>Where hard technology lives or dies</p>
+    <h1 class="hero-name"><span class="split">The road.</span></h1>
+    <div class="hero-foot">
+      <p class="hero-lede">Deep tech, climate, industrial innovation: it doesn't fail in the lab. The technology has to work, that's the entry fee, but it's almost never the reason these companies die. <span class="bright">They die on the way to the market.</span> I've worked that problem from four seats: founder, early-stage investor, operator in the hardest part of the climb, late-stage. Same lesson each time, in a different accent. This is the road, and where I worked it.</p>
+      <p class="hero-seats" aria-hidden="true">Founder<i>&#9670;</i>Early-stage investor<i>&#9670;</i>Operator in the valley<i>&#9670;</i>Late-stage</p>
+      <a href="#idea" class="hero-cue magnetic">Walk it <span class="arr">&darr;</span></a>
+    </div>
+  </section>
+
+  <!-- STAGE 01 · formation: sphere (0) · scene s1 -->
+  <section class="stage shell" id="idea" data-form="0" data-rail-sec data-scene="1">
+    <div class="stage-panel">
+      <div class="stage-num" data-reveal><span class="n">01 /</span><span class="r"></span></div>
+      <h2 class="stage-head" data-reveal>The <em>idea.</em></h2>
+      <p class="stage-body" data-reveal>I built a company and sold it, and the trap I walked into is the same one that catches hard tech. Every customer wanted a bespoke solution, and <span class="lesson">bespoke feels like serving them when it's actually how you fail to scale</span>. The discipline I learned the hard way: split it. An MVP everyone can buy, and a bespoke layer that carries the commercial reality on top. Done right, the bespoke customer stops being a customer and becomes a partner, sometimes an investor in the business, and when they've put money in, their conviction runs higher, because now they need you to win. The product was never the hard part. The shape of the deal was.</p>
+      <div class="kills" data-reveal>
+        <p class="kills-head">What kills it here</p>
+        <ul>
+          <li>no team yet</li>
+          <li>founder&ndash;market fit unproven</li>
+          <li>science is not a company</li>
+          <li>nobody who pays identified</li>
+          <li>every customer wants something bespoke</li>
+        </ul>
+      </div>
+      <p class="stage-receipt" data-reveal><b>Receipt</b> &mdash; Co-founder and operator, built and exited.</p>
+    </div>
+  </section>
+
+  <!-- STAGE 02 · formation: network (2) · scene s2 -->
+  <section class="stage shell" id="early" data-form="2" data-rail-sec data-scene="2">
+    <div class="stage-panel">
+      <div class="stage-num" data-reveal><span class="n">02 /</span><span class="r"></span></div>
+      <h2 class="stage-head" data-reveal>Early <em>stage.</em></h2>
+      <p class="stage-body" data-reveal>Once we'd backed the technology, I sat with founders on the commercial side. The technical depth was the reason they were in the room; <span class="lesson">it was almost never the reason they won</span>. Two things separated the ones that made it. They could name the exact person who'd use it and the exact person who'd decide. And they weren't proving scale on numbers that could disappear, contract revenue that looks like growth right up until the contract doesn't renew. The platform businesses were the seductive ones, brilliant in theory and notorious to scale, especially in B2B. What I learned to want, early, was a structured view of how the thing actually compounds, or at least the founder having a real vision of that structure. Early and wrong looked identical until you forced those questions.</p>
+      <div class="kills" data-reveal>
+        <p class="kills-head">What kills it here</p>
+        <ul>
+          <li>pilot is not a product</li>
+          <li>first-customer risk</li>
+          <li>a market instead of a buyer</li>
+          <li>no decision-maker named</li>
+          <li>scale shown on metrics that can vanish</li>
+        </ul>
+      </div>
+      <p class="stage-receipt" data-reveal><b>Receipt</b> &mdash; Analyst, hands-on with founders, Wermuth, Plus VC, EU innovation programmes.</p>
+    </div>
+  </section>
+
+  <!-- STAGE 03 · formation: cortex (3) · the valley · scene s3 -->
+  <section class="stage shell" id="valley" data-form="3" data-rail-sec data-scene="3">
+    <div class="stage-panel">
+      <div class="stage-num" data-reveal><span class="n">03 /</span><span class="r"></span></div>
+      <h2 class="stage-head" data-reveal>The <em>valley.</em></h2>
+      <p class="stage-body" data-reveal>I left the investor's seat to work this directly, on first-of-a-kind synthetic fuel. We had a regulation-backed alternative, and <span class="lesson">the obvious lever, the fear of high fines, was the thing that moved them least</span>. The penalty set the stage; it never closed the deal. What closed it was the upside: security of supply and energy independence, not depending on a volatile resource someone else controls, and underneath that, insulation from a spot market that swings, with pricing that rewarded whoever committed first. The thing we thought we were selling and the thing they were actually buying were different things, and you only learn that in the room. <span id="valley-hinge">The deadlock didn't break on cost or compliance. It broke on structure, the carrots assembled in the right order.</span> Scaling hard technology is never one thing. It's a commercial reality built piece by piece around a molecule that, by then, is the least interesting part.</p>
+      <div class="kills" data-reveal>
+        <p class="kills-head">What kills it here</p>
+        <ul>
+          <li>the buyer and the financier each waiting for the other to move</li>
+          <li>mispricing the long-term value of the customer</li>
+          <li>regulation that shifts under the business</li>
+          <li>moving targets</li>
+          <li>first-plant capex no venture or infra fund is sized for</li>
+        </ul>
+      </div>
+      <p class="stage-receipt" data-reveal><b>Receipt</b> &mdash; Market Intelligence and AI Lead, eSAF.</p>
+    </div>
+  </section>
+
+  <!-- STAGE 04 · formation: ring (4) · scene s4 -->
+  <section class="stage shell" id="scale" data-form="4" data-rail-sec data-scene="4">
+    <div class="stage-panel">
+      <div class="stage-num" data-reveal><span class="n">04 /</span><span class="r"></span></div>
+      <h2 class="stage-head" data-reveal>Proven <em>scale.</em></h2>
+      <p class="stage-body" data-reveal>This is where the founder changes job. The deep-tech founder becomes the CEO of a business, and the work stops being the technology and becomes the engine around it. What surprised me most: <span class="lesson">once real cash flow is coming in, financing always appears</span>. It stops being venture or equity and becomes debt, project finance, structures built on predictable returns, cut the cost, bundle the projects, turn one proven asset into a repeatable one. The game changes from managing an innovation to running a business, and by then it's a flywheel that just needs turning. Boring, predictable, reliable cash. Boring turned out to be exactly what winning looks like, and a measure of how far the start of the road still has to go.</p>
+      <div class="kills" data-reveal>
+        <p class="kills-head">What kills it here</p>
+        <ul>
+          <li>cost-curve defense</li>
+          <li>policy durability</li>
+          <li>commoditization</li>
+          <li>the next technology</li>
+          <li>refinancing risk</li>
+        </ul>
+      </div>
+      <p class="stage-receipt" data-reveal><b>Receipt</b> &mdash; Investment Associate, late-stage climate PE.</p>
+    </div>
+  </section>
+
+  <!-- CLOSING · formation: fRoad (5) reprise -->
+  <section class="closing shell" id="close" data-form="5" data-rail-sec data-scene="5">
+    <p class="mono-label" data-reveal>In closing</p>
+    <p class="closing-body" data-reveal>Four seats, one lesson in four accents: <strong>hard technology lives or dies on the commercial reality around it, not the merit inside it.</strong> So the question I keep returning to is simple. There's a brilliant technology sitting somewhere on this road right now, stuck at one of these stages, too early or too capital-heavy or too far ahead of its market.</p>
+    <blockquote class="pull" data-reveal>Which stage is it stuck at, and <em>how do I help it through.</em></blockquote>
+    <div class="sign" data-reveal>
+      <span class="name">Anubhav Das</span>
+      <span class="place">Berlin</span>
+    </div>
+    <a href="mailto:anubhavdas1993@gmail.com" class="closing-mail magnetic" data-reveal>anubhavdas1993@gmail.com</a>
+    <div class="closing-links" data-reveal>
+      <a href="/" class="magnetic"><span class="arr">&larr;</span> See the work in detail</a>
+      <a href="https://linkedin.com/in/anubhav-d-71174359" target="_blank" rel="noopener" class="magnetic">LinkedIn</a>
+    </div>
+    <div class="foot">
+      <p>&copy; 2026 Anubhav Das &middot; The road</p>
+      <p>Photography via Unsplash: <a href="https://unsplash.com/@cranky_bear" target="_blank" rel="noopener">Barnaby Woodrow</a>, <a href="https://unsplash.com/@intheshot" target="_blank" rel="noopener">Abhishek R</a>, <a href="https://unsplash.com/@yapics" target="_blank" rel="noopener">Leon Seibert</a>, <a href="https://unsplash.com/@ozren_c" target="_blank" rel="noopener">Ozren Cuculic</a>, <a href="https://unsplash.com/@ocuole" target="_blank" rel="noopener">Leo</a>, <a href="https://unsplash.com/@metelevan" target="_blank" rel="noopener">Andrey Metelev</a>.</p>
+    </div>
+  </section>
+
+</main>
+</C2>
+
+<style is:global>
+/* ============================================================
+   THE ROAD · Anubhav Das
+   Standalone narrative page, built inside the C2 "The Machine"
+   design system. Same locks: dark cinematic single theme,
+   all-sharp (radius 0), aurora-teal #8BE8D2 accent.
+   The orb traces the journey: one traveler re-shaped per stage.
+   New formation fRoad (form 5) bookends hero + closing.
+   Engine (canvas / cursor / preloader / reveals) is copied from
+   c2-the-machine.html so the fallbacks stay byte-identical;
+   see docs/superpowers/specs/2026-07-23-the-road-page-design.md.
+   ============================================================ */
+:root{
+  --bg: #05060B;
+  --panel: rgba(10, 12, 19, .86);
+  --ink: #EAE7DE;
+  --dim: rgba(234, 231, 222, .56);
+  --faint: rgba(234, 231, 222, .5);
+  --line: rgba(234, 231, 222, .13);
+  --accent: #8BE8D2;
+  --accent-40: rgba(139, 232, 210, .4);
+  --accent-55: rgba(139, 232, 210, .55);
+  --indigo: rgba(123, 135, 255, 1);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --track-tight: .06em;
+  --track-mid: .16em;
+  --track-wide: .28em;
+}
+*, *::before, *::after{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:auto; }
+html, body{ background: var(--bg); }
+body{
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body.has-cursor, body.has-cursor a, body.has-cursor button{ cursor: none; }
+::selection{ background: var(--accent); color: var(--bg); }
+img{ max-width: 100%; display:block; }
+a{ color: inherit; text-decoration: none; }
+button{ font: inherit; color: inherit; background: none; border: 0; }
+:focus-visible{ outline: 1px solid var(--accent); outline-offset: 4px; }
+
+/* ---------- full-bleed scene backdrops (the image across the page) ----------
+   Fixed layer BENEATH the orb canvas: each stage's photo runs edge-to-edge and
+   the glowing orb composites over it. Cross-faded on scroll (see scene observer).
+   isolation:isolate contains the soft-light wash so it never touches the canvas. */
+.road-scenes{ position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; isolation: isolate; }
+.scene{ position: absolute; inset: 0; opacity: 0; transition: opacity 1.9s cubic-bezier(0.45, 0, 0.55, 1); will-change: opacity; }
+.scene.is-visible{ opacity: 1; }
+.scene img{ width: 100%; height: 100%; object-fit: cover; filter: grayscale(.72) contrast(1.05) brightness(.46) saturate(.85); }
+.scene--hero img{ filter: grayscale(.82) contrast(1.05) brightness(.32) saturate(.78); } /* hero: orb dominates, photo only breathes */
+.scene::before{ content:""; position:absolute; inset:0; background: linear-gradient(150deg, rgba(139,232,210,.10), rgba(123,135,255,.10)); mix-blend-mode: soft-light; }
+.scene::after{ content:""; position:absolute; inset:0; background: radial-gradient(ellipse 120% 92% at 50% 46%, transparent 40%, rgba(5,6,11,.74) 100%); }
+
+/* ---------- canvas field + atmosphere ---------- */
+#field{ position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.vignette{
+  position: fixed; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(5,6,11,.82) 100%),
+    linear-gradient(to bottom, rgba(5,6,11,.5), transparent 18%, transparent 82%, rgba(5,6,11,.6));
+}
+.grain{
+  position: fixed; inset: -50%; z-index: 60; pointer-events: none;
+  width: 200%; height: 200%; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- preloader ---------- */
+#preloader{ position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; align-items: center; justify-content: center; }
+.pl-inner{ text-align: center; }
+.pl-mono{ font-family: var(--mono); font-size: 10px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--faint); margin-bottom: 1.4rem; }
+.pl-count{ font-family: var(--serif); font-weight: 300; font-size: clamp(4rem, 11vw, 9rem); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.pl-count span{ display: inline-block; min-width: 3ch; text-align: right; }
+.pl-count em{ font-style: italic; color: var(--accent); }
+.pl-name{ font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(1.6rem, 3.4vw, 2.6rem); letter-spacing: .02em; margin-top: 1.2rem; opacity: 0; }
+
+/* ---------- custom cursor ---------- */
+.cur-dot, .cur-ring{ position: fixed; top: 0; left: 0; z-index: 90; pointer-events: none; border-radius: 50%; transform: translate(-100px, -100px); }
+.cur-dot{ width: 5px; height: 5px; background: var(--accent); }
+.cur-ring{ width: 84px; height: 84px; border: 1.5px solid var(--accent-55); display: flex; align-items: center; justify-content: center; transition: background-color .35s var(--ease), border-color .35s var(--ease); }
+.cur-label{ font-family: var(--mono); font-size: 10px; letter-spacing: var(--track-mid); color: var(--bg); opacity: 0; transition: opacity .35s var(--ease); }
+.cur-ring.is-hover{ border-color: var(--accent); }
+.cur-ring.is-view{ background: var(--accent); border-color: var(--accent); }
+.cur-ring.is-view .cur-label{ opacity: 1; }
+
+/* ---------- header ---------- */
+.site-head{
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.6rem clamp(1.2rem, 4vw, 3.4rem);
+  background: linear-gradient(to bottom, rgba(5,6,11,.85), transparent);
+}
+.brand{ font-family: var(--serif); font-weight: 500; font-style: italic; font-size: 1.25rem; letter-spacing: .02em; }
+.brand span{ color: var(--accent); }
+.back-link{ font-family: var(--mono); font-size: 11px; letter-spacing: var(--track-mid); text-transform: uppercase; color: var(--dim); transition: color .3s var(--ease); }
+.back-link .arr{ color: var(--accent); display: inline-block; transition: transform .4s var(--ease); }
+.back-link:hover{ color: var(--ink); }
+.back-link:hover .arr{ transform: translateX(-5px); }
+
+/* ---------- shared layout ---------- */
+main{ position: relative; z-index: 3; }
+section{ position: relative; }
+.shell{ max-width: 1400px; margin: 0 auto; padding-left: clamp(1.2rem, 5vw, 4rem); padding-right: clamp(1.2rem, 5vw, 4rem); }
+.h-section{ font-family: var(--serif); font-weight: 300; font-size: clamp(2.4rem, 6vw, 5.2rem); line-height: 1.04; letter-spacing: -.01em; }
+.h-section em{ font-style: italic; color: var(--accent); }
+.mono-label{ font-family: var(--mono); font-size: 10px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--faint); }
+.ch-wrap{ display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .04em .08em; margin: 0 -.04em -.08em; }
+.ch{ display: inline-block; will-change: transform; }
+
+/* ---------- road rail (progress through-line) ---------- */
+.road-rail{
+  position: fixed; left: clamp(.9rem, 2.4vw, 2rem); top: 50%; transform: translateY(-50%);
+  z-index: 45; display: flex; flex-direction: column; align-items: center; gap: 0;
+}
+.road-rail .rail-track{
+  position: absolute; top: 6px; bottom: 6px; left: 50%; width: 1px; transform: translateX(-50%);
+  background: var(--line); overflow: hidden;
+}
+.road-rail .rail-fill{
+  position: absolute; inset: 0; background: var(--accent-55);
+  transform: scaleY(0); transform-origin: top; will-change: transform;
+}
+.rail-node{
+  position: relative; display: flex; align-items: center; gap: .7rem;
+  padding: 10px 0; color: var(--faint);
+}
+.rail-node .dot{ width: 7px; height: 7px; flex-shrink: 0; border: 1px solid var(--dim); background: var(--bg); transition: background-color .4s var(--ease), border-color .4s var(--ease); }
+.rail-node .rl{ font-family: var(--mono); font-size: 9px; letter-spacing: var(--track-mid); text-transform: uppercase; opacity: 0; transform: translateX(-4px); transition: opacity .35s var(--ease), transform .35s var(--ease); white-space: nowrap; }
+.road-rail:hover .rail-node .rl{ opacity: .8; transform: translateX(0); }
+.rail-node.is-active .dot{ background: var(--accent); border-color: var(--accent); }
+/* label appears only on rail hover (see .road-rail:hover rule) so the active
+   marker never collides with page content; active state reads via the teal dot */
+.rail-node.is-active .rl{ color: var(--ink); }
+
+/* ---------- hero ---------- */
+.road-hero{
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-top: 6rem; padding-bottom: 4rem; position: relative;
+}
+.hero-id{ margin-bottom: 2.4rem; display: flex; align-items: center; gap: 1.1rem; font-size: 11px; color: var(--dim); }
+.hero-id .rule{ width: 4.5rem; height: 1px; background: var(--accent); display: inline-block; flex-shrink: 0; }
+.hero-name{ font-family: var(--serif); font-weight: 300; font-size: clamp(3.2rem, 11vw, 10rem); line-height: .92; letter-spacing: -.02em; }
+.hero-name em{ font-style: italic; color: var(--accent); }
+.hero-foot{ margin-top: 2.8rem; max-width: 60ch; }
+.hero-lede{ font-size: clamp(1.15rem, 1.55vw, 1.35rem); line-height: 1.62; color: var(--dim); }
+.hero-lede .bright{ color: var(--ink); }
+.hero-seats{ margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; font-family: var(--mono); font-size: 10px; letter-spacing: var(--track-mid); text-transform: uppercase; color: var(--faint); }
+.hero-seats i{ font-style: normal; color: var(--accent); font-size: 8px; }
+.hero-cue{ margin-top: 3rem; display: inline-flex; align-items: baseline; gap: .7rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.1rem, 1.6vw, 1.4rem); border-bottom: 1px solid var(--line); padding-bottom: .4rem; transition: border-color .4s var(--ease); }
+.hero-cue .arr{ font-family: var(--mono); font-style: normal; color: var(--accent); font-size: .8em; display: inline-block; transition: transform .4s var(--ease); }
+.hero-cue:hover{ border-color: var(--accent); }
+.hero-cue:hover .arr{ transform: translateY(4px); }
+
+/* ---------- stage (full-bleed scene owns the viewport; text overlaid) ---------- */
+.stage{
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; align-items: flex-start; justify-content: flex-start;
+  /* vertical only — must not clobber .shell's horizontal padding (keeps panels off the rail) */
+  padding-top: 8.5rem; padding-bottom: 6rem;
+}
+.stage:nth-of-type(even){ justify-content: flex-end; } /* alternate the exposed side of the road */
+/* de-boxed: the text rides directly on a soft side-scrim that dissolves into
+   the photo, instead of sitting in a bordered card. The scrim darkens only the
+   reading side; the opposite side keeps the image + orb at full strength. */
+.stage::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background: linear-gradient(to right, rgba(5,6,11,.92) 0%, rgba(5,6,11,.82) 34%, rgba(5,6,11,.56) 54%, rgba(5,6,11,.26) 68%, transparent 80%);
+}
+.stage:nth-of-type(even)::before{
+  background: linear-gradient(to left, rgba(5,6,11,.92) 0%, rgba(5,6,11,.82) 34%, rgba(5,6,11,.56) 54%, rgba(5,6,11,.26) 68%, transparent 80%);
+}
+.stage-panel{ position: relative; z-index: 1; max-width: 80ch; width: 100%; }
+.stage-receipt{
+  margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: 10px; letter-spacing: var(--track-mid); text-transform: uppercase;
+  color: rgba(234,231,222,.62); line-height: 1.6;
+}
+.stage-receipt b{ color: var(--accent); font-weight: 400; }
+
+.stage-num{ display: flex; align-items: baseline; gap: .8rem; }
+.stage-num .n{ font-family: var(--mono); font-size: 11px; letter-spacing: var(--track-mid); color: var(--accent); }
+.stage-num .r{ flex: 1; height: 1px; background: var(--line); }
+.stage-head{ font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.05; letter-spacing: -.01em; margin: 1rem 0 1.5rem; }
+.stage-head em{ font-style: italic; color: var(--accent); }
+.stage-body{ font-size: clamp(1.2rem, 1.55vw, 1.42rem); line-height: 1.68; color: rgba(234, 231, 222, .84); max-width: 80ch; }
+.stage-body .lesson{ color: var(--ink); font-style: italic; }
+.stage-body strong{ font-weight: 500; color: var(--ink); }
+
+.kills{ margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid var(--line); max-width: 80ch; }
+.kills-head{ font-family: var(--mono); font-size: 10px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--faint); margin-bottom: .8rem; }
+.kills ul{ list-style: none; display: flex; flex-wrap: wrap; gap: .55rem 1.15rem; } /* wrapping tag row, not a tall stack */
+.kills li{ display: inline-flex; align-items: baseline; gap: .45rem; font-family: var(--mono); font-size: 11px; letter-spacing: var(--track-tight); color: var(--dim); line-height: 1.35; }
+.kills li::before{ content: "\00D7"; color: var(--accent); font-size: 12px; flex-shrink: 0; }
+
+/* ---------- closing ---------- */
+.closing{ min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 8.5rem; padding-bottom: 4rem; }
+.closing .mono-label{ margin-bottom: 1.6rem; }
+.closing-body{ max-width: 60ch; font-size: clamp(1.15rem, 1.55vw, 1.35rem); line-height: 1.66; color: var(--dim); }
+.closing-body strong{ font-weight: 500; color: var(--ink); }
+.pull{
+  margin: 2.6rem 0 0; padding-left: clamp(1.2rem, 2vw, 2rem);
+  border-left: 2px solid var(--accent);
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: clamp(1.6rem, 3.6vw, 3rem); line-height: 1.18; letter-spacing: -.01em;
+  color: var(--ink); max-width: 24ch;
+}
+.pull em{ color: var(--accent); font-style: italic; }
+.sign{ margin-top: 3rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1.4rem; }
+.sign .name{ font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--ink); }
+.sign .place{ font-family: var(--mono); font-size: 10px; letter-spacing: var(--track-mid); text-transform: uppercase; color: var(--faint); }
+.closing-mail{
+  display: inline-block; margin-top: 1.8rem;
+  font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(1.4rem, 3.4vw, 2.6rem);
+  line-height: 1.15; letter-spacing: -.01em; color: var(--ink);
+  border-bottom: 1px solid var(--line); padding-bottom: .16em;
+  transition: color .45s var(--ease), border-color .45s var(--ease);
+  align-self: flex-start; max-width: 100%; overflow-wrap: anywhere;
+}
+.closing-mail:hover{ color: var(--accent); border-color: var(--accent); }
+.closing-links{ margin-top: 2.6rem; display: flex; flex-wrap: wrap; gap: 1.2rem 2.2rem; }
+.closing-links a{ font-family: var(--mono); font-size: 11px; letter-spacing: var(--track-mid); text-transform: uppercase; color: var(--dim); transition: color .35s var(--ease); }
+.closing-links a .arr{ color: var(--accent); display: inline-block; transition: transform .4s var(--ease); }
+.closing-links a:hover{ color: var(--accent); }
+.closing-links a:hover .arr{ transform: translateX(-5px); }
+
+/* ---------- footer / credits ---------- */
+.foot{ border-top: 1px solid var(--line); margin-top: clamp(4rem, 10vh, 8rem); padding: 1.8rem 0 2.4rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+.foot p{ font-family: var(--mono); font-size: 10px; letter-spacing: var(--track-mid); text-transform: uppercase; color: var(--faint); line-height: 1.9; max-width: 70ch; }
+.foot a{ color: var(--dim); }
+.foot a:hover{ color: var(--accent); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px){
+  .road-rail{ display: none; }
+}
+@media (max-width: 767px){
+  .stage{ min-height: 100vh; min-height: 100dvh; padding: 6rem 0; }
+  .stage-panel, .stage:nth-of-type(even) .stage-panel{ max-width: 100%; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  .cur-dot, .cur-ring{ display: none; }
+  *, *::before, *::after{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
+}
+</style>
+
+<script>
+  // @ts-nocheck -- vendored verbatim from the prototype; plain ES5-style JS,
+  // not written to type-check. Keep it that way so the two stay diffable.
+  // The prototype loaded GSAP, ScrollTrigger and Lenis from a CDN and the page
+  // script feature-detects them on `window`. Here they are bundled from npm
+  // instead (no third-party CDN) and put on `window` before the page script
+  // runs, so the script below is the prototype's, unchanged.
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import Lenis from 'lenis';
+
+  Object.assign(window, { gsap, ScrollTrigger, Lenis });
+
+(function(){
+  'use strict';
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  var hasGsap = !!window.gsap;
+  var hasST = hasGsap && !!window.ScrollTrigger;
+  if (hasST) gsap.registerPlugin(ScrollTrigger);
+  if (hasGsap) gsap.defaults({ ease: 'expo.out' });
+
+  /* shared pointer state */
+  var ptr = { x: -9999, y: -9999, nx: 0, ny: 0, active: false };
+  window.addEventListener('mousemove', function(e){
+    ptr.x = e.clientX; ptr.y = e.clientY;
+    ptr.nx = (e.clientX / window.innerWidth) * 2 - 1;
+    ptr.ny = (e.clientY / window.innerHeight) * 2 - 1;
+    ptr.active = true;
+  }, { passive: true });
+
+  /* ---------- smooth scroll (Lenis) ---------- */
+  var lenis = null;
+  if (!reduced && hasST && window.Lenis) {
+    lenis = new Lenis({ duration: 1.15, easing: function(t){ return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  /* anchor navigation */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if (id.length < 2) { e.preventDefault(); return; }
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(target, { duration: 1.6 });
+      else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ---------- split text ---------- */
+  function splitChars(el){
+    var text = el.textContent;
+    el.textContent = '';
+    var chars = [];
+    for (var i = 0; i < text.length; i++) {
+      var wrap = document.createElement('span');
+      wrap.className = 'ch-wrap'; wrap.setAttribute('aria-hidden', 'true');
+      var ch = document.createElement('span');
+      ch.className = 'ch';
+      ch.textContent = text[i] === ' ' ? ' ' : text[i];
+      wrap.appendChild(ch); el.appendChild(wrap); chars.push(ch);
+    }
+    return chars;
+  }
+
+  /* ---------- preloader ---------- */
+  var pre = document.getElementById('preloader');
+  var plNum = document.getElementById('plNum');
+  var plName = document.getElementById('plName');
+  var heroChars = [];
+
+  function collectHeroChars(){
+    document.querySelector('.hero-name').setAttribute('aria-label', 'The road.');
+    document.querySelectorAll('.hero-name .split').forEach(function(el){
+      heroChars = heroChars.concat(splitChars(el));
+    });
+  }
+  function resolveHash(){
+    if (!location.hash || location.hash.length < 2) return;
+    var h = null;
+    try { h = document.querySelector(location.hash); } catch (err) {}
+    if (!h) return;
+    if (lenis) lenis.scrollTo(h, { immediate: true });
+    else h.scrollIntoView();
+  }
+  function revealHero(){
+    if (!hasGsap) return;
+    var tl = gsap.timeline();
+    tl.to(heroChars, { yPercent: 0, duration: 1.3, stagger: 0.05 }, 0)
+      .from('.hero-id', { autoAlpha: 0, y: 40, duration: 1 }, 0.35)
+      .from('.hero-foot > *', { autoAlpha: 0, y: 40, duration: 1, stagger: 0.08 }, 0.6);
+  }
+
+  if (reduced || !hasGsap) {
+    if (pre) pre.style.display = 'none';
+    if (lenis) lenis.start();
+    resolveHash();
+  } else {
+    collectHeroChars();
+    gsap.set(heroChars, { yPercent: 115 });
+    gsap.set(plName, { opacity: 0, y: 18 });
+    if (lenis) lenis.stop();
+    document.documentElement.style.overflow = 'hidden';
+
+    var seen = false;
+    try { seen = sessionStorage.getItem('road-seen') === '1'; sessionStorage.setItem('road-seen', '1'); } catch (err) {}
+
+    var counter = { v: 0 };
+    var tl = gsap.timeline({
+      onComplete: function(){
+        pre.style.display = 'none';
+        document.documentElement.style.overflow = '';
+        if (lenis) lenis.start();
+        startFieldLoop();
+        if (hasST) ScrollTrigger.refresh();
+        resolveHash();
+      }
+    });
+    tl.to(counter, { v: 100, duration: seen ? 0.3 : 0.5, ease: 'power2.inOut',
+        onUpdate: function(){ plNum.textContent = String(Math.round(counter.v)).padStart(3, '0'); } })
+      .to(plName, { opacity: 1, y: 0, duration: 0.6 }, '-=0.35')
+      .to('.pl-inner', { autoAlpha: 0, y: -30, duration: 0.45, ease: 'expo.in' }, seen ? '+=0.05' : '+=0.1')
+      .to(pre, { yPercent: -100, duration: 0.85, ease: 'expo.inOut' }, '-=0.1')
+      .add(revealHero, '-=0.7');
+
+    var skip = function(){
+      window.removeEventListener('pointerdown', skip);
+      window.removeEventListener('keydown', skip);
+      window.removeEventListener('wheel', skip);
+      if (tl.progress() < 1) tl.progress(1);
+    };
+    window.addEventListener('pointerdown', skip);
+    window.addEventListener('keydown', skip);
+    window.addEventListener('wheel', skip, { passive: true });
+
+    setTimeout(function(){
+      if (pre && pre.style.display !== 'none') {
+        tl.kill(); pre.style.display = 'none';
+        document.documentElement.style.overflow = '';
+        if (lenis) lenis.start(); startFieldLoop();
+        gsap.set(heroChars, { yPercent: 0 });
+        gsap.set(['.hero-id', '.hero-foot > *'], { autoAlpha: 1, y: 0 });
+        if (hasST) ScrollTrigger.refresh(); resolveHash();
+      }
+    }, 8000);
+  }
+
+  /* ---------- custom cursor ---------- */
+  if (!isTouch && !reduced) {
+    var armCursor = function(){ window.removeEventListener('mousemove', armCursor); document.body.classList.add('has-cursor'); };
+    window.addEventListener('mousemove', armCursor, { passive: true });
+    var dot = document.querySelector('.cur-dot');
+    var ring = document.querySelector('.cur-ring');
+    var rx = window.innerWidth / 2, ry = window.innerHeight / 2;
+    var RING = 84;
+    var ringScale = 38 / RING, ringTarget = 38 / RING;
+    function setRingState(state){
+      ring.classList.toggle('is-view', state === 'view');
+      ring.classList.toggle('is-hover', state === 'hover');
+      ringTarget = state === 'view' ? 1 : state === 'hover' ? 58 / RING : 38 / RING;
+    }
+    function stateFor(node){
+      if (node && node.closest) {
+        if (node.closest('[data-cursor="view"]')) return 'view';
+        if (node.closest('a, button, [data-cursor]')) return 'hover';
+      }
+      return '';
+    }
+    (function cursorLoop(){
+      requestAnimationFrame(cursorLoop);
+      if (!ptr.active) return;
+      rx += (ptr.x - rx) * 0.16; ry += (ptr.y - ry) * 0.16;
+      ringScale += (ringTarget - ringScale) * 0.18;
+      dot.style.transform = 'translate(' + (ptr.x - 2.5) + 'px,' + (ptr.y - 2.5) + 'px)';
+      ring.style.transform = 'translate(' + (rx - RING / 2) + 'px,' + (ry - RING / 2) + 'px) scale(' + ringScale.toFixed(4) + ')';
+    })();
+    document.querySelectorAll('a, button, [data-cursor]').forEach(function(el){
+      el.addEventListener('mouseenter', function(){ setRingState(stateFor(el)); });
+      el.addEventListener('mouseleave', function(e){ setRingState(stateFor(e.relatedTarget)); });
+    });
+  }
+
+  /* ---------- magnetic hover ---------- */
+  if (!isTouch && !reduced && hasGsap) {
+    document.querySelectorAll('.magnetic').forEach(function(el){
+      var xTo = gsap.quickTo(el, 'x', { duration: 0.4 });
+      var yTo = gsap.quickTo(el, 'y', { duration: 0.4 });
+      var cx = 0, cy = 0, s = 0.2;
+      el.addEventListener('mouseenter', function(){
+        var r = el.getBoundingClientRect();
+        cx = r.left + r.width / 2 - (parseFloat(gsap.getProperty(el, 'x')) || 0);
+        cy = r.top + r.height / 2 - (parseFloat(gsap.getProperty(el, 'y')) || 0);
+        s = Math.min(0.35, 24 / Math.max(r.width, r.height) + 0.08);
+      });
+      el.addEventListener('mousemove', function(e){ xTo((e.clientX - cx) * s); yTo((e.clientY - cy) * s); });
+      el.addEventListener('mouseleave', function(){ xTo(0); yTo(0); });
+    });
+  }
+
+  /* ---------- scroll reveals ---------- */
+  if (!reduced && hasST) {
+    gsap.utils.toArray('[data-reveal]').forEach(function(el){
+      gsap.from(el, { y: 40, autoAlpha: 0, duration: 1, scrollTrigger: { trigger: el, start: 'top 85%' } });
+    });
+    /* kill-list items tick in one at a time (menace accumulating) */
+    gsap.utils.toArray('.kills ul').forEach(function(ul){
+      gsap.from(ul.children, { y: 20, autoAlpha: 0, duration: .7, stagger: 0.08, scrollTrigger: { trigger: ul, start: 'top 88%' } });
+    });
+  }
+
+  /* ---------- full-bleed scene cross-fade ----------
+     Swaps the fixed backdrop photo as each section crosses the viewport
+     centre. Decoupled from GSAP so it still runs under reduced-motion and
+     no-GSAP (CSS zeroes the fade under reduced-motion). */
+  (function(){
+    var scenes = document.querySelectorAll('[data-scene-el]');
+    var secs = document.querySelectorAll('[data-scene]');
+    if (!scenes.length || !secs.length || !('IntersectionObserver' in window)) return;
+    function show(n){ for (var i = 0; i < scenes.length; i++) scenes[i].classList.toggle('is-visible', i === n); }
+    var obs = new IntersectionObserver(function(entries){
+      for (var i = 0; i < entries.length; i++){
+        if (entries[i].isIntersecting){
+          var n = parseInt(entries[i].target.getAttribute('data-scene'), 10);
+          if (!isNaN(n)) show(n);
+        }
+      }
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    secs.forEach(function(s){ obs.observe(s); });
+  })();
+
+  /* ============================================================
+     THE FIELD · generative particle point cloud
+     Copied from c2-the-machine.html; adds fRoad (form 5) and two
+     scroll-driven dramatic beats (valley clench, ring spin-up).
+     ============================================================ */
+  var canvas = document.getElementById('field');
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, DPR = 1;
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+
+  var N = (isTouch || W < 768) ? 480 : 1300;
+  var GOLD = Math.PI * (3 - Math.sqrt(5));
+  var pts = [];
+  var i;
+  for (i = 0; i < N; i++) {
+    pts.push({ x: (Math.random() - 0.5) * 4, y: (Math.random() - 0.5) * 4, z: (Math.random() - 0.5) * 4, seed: Math.random() * Math.PI * 2 });
+  }
+  /* seed at the vanishing point so the opening "lays the road down" as
+     the curtain lifts (points stream out toward the viewer) */
+  if (!reduced) {
+    for (i = 0; i < N; i++) { pts[i].x = 0; pts[i].y = 0.5; pts[i].z = 3.0; }
+  }
+  var SX = new Float32Array(N), SY = new Float32Array(N);
+  var tmp = { x: 0, y: 0, z: 0 };
+
+  var palette = [];
+  for (i = 0; i < 10; i++) {
+    var k = i / 9;
+    palette.push('rgb(' + Math.round(139 + (123 - 139) * k) + ',' + Math.round(232 + (135 - 232) * k) + ',' + Math.round(210 + (255 - 210) * k) + ')');
+  }
+
+  /* dramatic-beat scalars, driven by ScrollTrigger (default inert) */
+  var valleyTension = 0; /* 0..1 : cortex clenches */
+  var valleyFlash = 0;   /* one-shot alpha lift on the "assembly click" */
+  var ringSpin = 0;      /* 0..~1.3 : flywheel catches then settles */
+
+  /* --- formation 0: breathing sphere --- */
+  function fSphere(idx, t, o){
+    var kk = (idx + 0.5) / N;
+    var phi = Math.acos(1 - 2 * kk);
+    var th = GOLD * idx + t * 0.06;
+    var r = 1 + 0.025 * Math.sin(t * 1.2 + pts[idx].seed * 4);
+    o.x = r * Math.sin(phi) * Math.cos(th); o.y = r * Math.cos(phi); o.z = r * Math.sin(phi) * Math.sin(th);
+  }
+
+  /* --- formation 1: flowing surface (kept in codebase, unused here) --- */
+  var COLS = Math.ceil(Math.sqrt(N * 1.8));
+  var ROWS = Math.ceil(N / COLS);
+  function fWave(idx, t, o){
+    var u = (idx % COLS) / (COLS - 1) - 0.5;
+    var v = Math.floor(idx / COLS) / (ROWS - 1) - 0.5;
+    o.x = u * 2.7; o.z = v * 1.8;
+    o.y = 0.28 * Math.sin(u * 5.2 + t * 0.9) + 0.18 * Math.sin(v * 7.1 - t * 0.7) + 0.10 * Math.sin((u + v) * 11 + t * 0.5);
+  }
+
+  /* --- formation 2: knowledge network --- */
+  var CL = 14;
+  var clusters = [];
+  for (i = 0; i < CL; i++) {
+    var cphi = Math.acos(1 - 2 * (i + 0.5) / CL);
+    var cth = GOLD * i * 7.3;
+    var cr = 0.62 + (i % 3) * 0.14;
+    clusters.push({ x: cr * Math.sin(cphi) * Math.cos(cth), y: cr * Math.cos(cphi) * 0.8, z: cr * Math.sin(cphi) * Math.sin(cth) });
+  }
+  var offs = new Float32Array(N * 3);
+  for (i = 0; i < N; i++) {
+    var oa = Math.random() * Math.PI * 2;
+    var ob = Math.acos(2 * Math.random() - 1);
+    var orr = 0.06 + Math.random() * 0.22;
+    offs[i * 3] = orr * Math.sin(ob) * Math.cos(oa); offs[i * 3 + 1] = orr * Math.cos(ob); offs[i * 3 + 2] = orr * Math.sin(ob) * Math.sin(oa);
+  }
+  function fNet(idx, t, o){
+    var c = clusters[idx % CL];
+    o.x = c.x + offs[idx * 3] + 0.014 * Math.sin(t * 1.1 + idx);
+    o.y = c.y + offs[idx * 3 + 1] + 0.014 * Math.cos(t * 0.9 + idx * 1.7);
+    o.z = c.z + offs[idx * 3 + 2];
+  }
+  var edges = [];
+  var membersPer = Math.floor(N / CL);
+  var e, ca, cb, cc;
+  for (e = 0; e < 220; e++) {
+    cc = Math.floor(Math.random() * CL);
+    ca = cc + Math.floor(Math.random() * membersPer) * CL;
+    cb = cc + Math.floor(Math.random() * membersPer) * CL;
+    if (ca !== cb && ca < N && cb < N) edges.push([ca, cb]);
+  }
+  for (e = 0; e < 60; e++) { edges.push([Math.floor(Math.random() * N), Math.floor(Math.random() * N)]); }
+
+  /* --- formation 3: the cortex (clenches under valleyTension) --- */
+  function brainShell(a, o){
+    var z = Math.cos(a); var y = Math.sin(a) * 0.62;
+    if (y > 0.28) y = 0.28 + (y - 0.28) * 0.5;
+    if (z < -0.4) y *= 1 - 0.22 * (-z - 0.4);
+    o.z = z; o.y = y;
+  }
+  var sh = { z: 0, y: 0 };
+  function fBrain(idx, t, o){
+    var u = idx / N;
+    var s = pts[idx].seed;
+    var jx = Math.sin(s * 37.7), jy = Math.sin(s * 17.3 + 2.1);
+    var a, p, z0, y0, dx;
+    var sway = 1 - 0.7 * valleyTension; /* held breath: sway damps as it clenches */
+    if (u < 0.20) {
+      p = u / 0.20; a = p * Math.PI * 2; brainShell(a, sh);
+      var m = 1 + 0.030 * Math.cos(a * 9 + 0.7) + 0.008 * Math.sin(t * 0.8 + s * 5) * sway;
+      z0 = sh.z * m; y0 = sh.y * m; dx = 0.07;
+    } else if (u < 0.75) {
+      var v = (u - 0.20) / 0.55;
+      var band = Math.floor(Math.sqrt(v) * 7); if (band > 6) band = 6;
+      var lo = (band / 7) * (band / 7), hi = ((band + 1) / 7) * ((band + 1) / 7);
+      p = (v - lo) / (hi - lo);
+      a = p * Math.PI * 2 + band * 0.9 + t * 0.03 * sway;
+      var f = 0.24 + band * 0.105;
+      f += 0.05 * Math.sin(p * Math.PI * 2 * (2 + (band % 3)) + band * 2.4 + t * 0.05 * sway) + 0.012 * jy;
+      f *= (1 - 0.10 * valleyTension); /* fold-bands tighten */
+      brainShell(a, sh); z0 = sh.z * f; y0 = sh.y * f; dx = 0.15;
+    } else if (u < 0.94) {
+      var vc = (u - 0.75) / 0.19;
+      var arc = Math.floor(vc * 4); if (arc > 3) arc = 3;
+      p = vc * 4 - arc;
+      var carc = -0.5 + p * 2.6;
+      var cr2 = (0.10 + arc * 0.068) * (1 + 0.02 * Math.sin(t * 0.7 + arc) * sway);
+      z0 = 0.70 + Math.cos(carc) * cr2 + 0.008 * jx; y0 = 0.47 + Math.sin(carc) * cr2 * 0.66; dx = 0.05;
+    } else {
+      p = (u - 0.94) / 0.06;
+      z0 = 0.42 + p * 0.14 + 0.03 * Math.sin(p * 4 + t * 0.4) * sway; y0 = 0.44 + p * 0.36; dx = 0.04;
+    }
+    /* depth jitter collapses as it clenches — the silhouette sharpens (assembly) */
+    var damp = 1 - 0.5 * valleyTension;
+    o.x = jx * dx * damp; o.y = y0 + jy * 0.012; o.z = z0;
+  }
+
+  /* --- formation 4: tilted ring (spins up under ringSpin) --- */
+  function fRing(idx, t, o){
+    var spin = 0.25 + 0.9 * ringSpin; /* slow until the flywheel catches */
+    var a = (idx / N) * Math.PI * 2 + t * 0.12 * spin;
+    var rr = 0.88 + 0.12 * Math.sin(pts[idx].seed * 7 + t);
+    o.x = Math.cos(a) * rr;
+    o.y = Math.sin(a) * rr * 0.38 + 0.12 * Math.sin(pts[idx].seed * 3 + t * 1.3);
+    o.z = Math.sin(a) * rr * 0.92;
+  }
+
+  /* --- formation 5: the road (new) --- */
+  function fRoad(idx, t, o){
+    var s = idx / N;                         /* 0 near .. 1 far */
+    var rail = (idx % 2) ? 1 : -1;
+    var seed = pts[idx].seed;
+    var xHalf = 0.9 * (1 - s * 0.85);        /* rails pinch toward the vanishing point */
+    var scatter = Math.sin(seed * 12.9) * 0.06 * (1 - s * 0.6) + Math.sin(seed * 4.1) * 0.02;
+    o.x = rail * xHalf + scatter;
+    o.z = -1.2 + s * 4.2;                     /* near -> far */
+    o.y = 0.46 + 0.10 * Math.sin(s * 3.1) + 0.02 * Math.sin(t * 0.5 + seed * 5);
+  }
+
+  var forms = [fSphere, fWave, fNet, fBrain, fRing, fRoad];
+  var form = 5; /* hero opens on the road */
+  var netW = 0;
+  var rotY = 0.4, rotX = -0.12;
+  var msx = 0, msy = 0;
+  var mpx = -9999, mpy = -9999;
+  var cX = 0.5;
+
+  function render(t){
+    if (ptr.active) {
+      msx += (ptr.nx - msx) * 0.06; msy += (ptr.ny - msy) * 0.06;
+      mpx += (ptr.x - mpx) * 0.2; mpy += (ptr.y - mpy) * 0.2;
+      if (mpx < -5000) { mpx = ptr.x; mpy = ptr.y; }
+    }
+    var targetRy, targetRx;
+    if (form === 5) {
+      /* face down the road; gentle pointer parallax; no auto-spin */
+      targetRy = msx * 0.15; targetRx = 0.25 + msy * 0.1;
+    } else if (form === 4) {
+      targetRy = t * 0.02 + msx * 0.2; targetRx = -0.55 + msy * 0.12;
+    } else if (form === 3) {
+      targetRy = 1.45 + Math.sin(t * 0.10) * 0.25 * (1 - 0.6 * valleyTension) + msx * 0.3;
+      targetRx = 0.14 + msy * 0.12;
+    } else {
+      targetRy = t * 0.07 + msx * 0.45 + 0.4; targetRx = -0.12 + msy * 0.22;
+    }
+    rotY += (targetRy - rotY) * 0.05; rotX += (targetRx - rotX) * 0.05;
+    var cxT = form === 3 ? 0.69 : form === 4 ? 0.68 : 0.5;
+    cX += (cxT - cX) * 0.03;
+    netW += ((form === 2 ? 1 : 0) - netW) * 0.05;
+
+    ctx.clearRect(0, 0, W, H);
+    var cy0 = Math.cos(rotY), sy0 = Math.sin(rotY);
+    var cx0 = Math.cos(rotX), sx0 = Math.sin(rotX);
+    var scale = Math.min(W, H) * 0.37;
+    var f = forms[form];
+    var j;
+    var flash = 1 + 0.4 * valleyFlash;
+
+    for (j = 0; j < N; j++) {
+      var p = pts[j];
+      f(j, t, tmp);
+      p.x += (tmp.x - p.x) * 0.05; p.y += (tmp.y - p.y) * 0.05; p.z += (tmp.z - p.z) * 0.05;
+
+      var x1 = p.x * cy0 + p.z * sy0;
+      var z1 = -p.x * sy0 + p.z * cy0;
+      var y1 = p.y * cx0 - z1 * sx0;
+      var z2 = p.y * sx0 + z1 * cx0;
+
+      var pers = 2.4 / (2.4 + z2);
+      var sx = W * cX + x1 * scale * pers;
+      var sy = H * 0.5 + y1 * scale * pers;
+
+      var dx = sx - mpx, dy = sy - mpy;
+      var d2 = dx * dx + dy * dy;
+      if (d2 < 19600 && d2 > 1) {
+        var d = Math.sqrt(d2);
+        var push = 1 - d / 140;
+        sx += dx / d * push * push * 44; sy += dy / d * push * push * 44;
+      }
+      SX[j] = sx; SY[j] = sy;
+
+      var depth = (z2 + 1.3) / 2.6;
+      if (depth < 0) depth = 0; else if (depth > 1) depth = 1;
+      var ci = Math.min(9, (depth * 10) | 0);
+      var ga = (0.85 - depth * 0.62) * flash;
+      ctx.globalAlpha = ga > 1 ? 1 : ga;
+      ctx.fillStyle = palette[ci];
+      var sz = 2.2 * pers - depth; if (sz < 0.7) sz = 0.7;
+      ctx.fillRect(sx, sy, sz, sz);
+    }
+
+    if (netW > 0.02) {
+      ctx.globalAlpha = netW * 0.15; ctx.strokeStyle = '#8BE8D2'; ctx.lineWidth = 1; ctx.beginPath();
+      for (j = 0; j < edges.length; j++) {
+        var a = edges[j][0], b = edges[j][1];
+        var ddx = SX[a] - SX[b], ddy = SY[a] - SY[b];
+        if (ddx * ddx + ddy * ddy > 72900) continue;
+        ctx.moveTo(SX[a], SY[a]); ctx.lineTo(SX[b], SY[b]);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  var fieldRunning = false;
+  function startFieldLoop(){
+    if (fieldRunning || reduced) return;
+    fieldRunning = true;
+    (function loop(now){ requestAnimationFrame(loop); if (document.hidden) return; render(now / 1000); })(0);
+  }
+
+  if (reduced) {
+    /* static single frame: the road, held still */
+    for (i = 0; i < N; i++) { fRoad(i, 0, tmp); pts[i].x = tmp.x; pts[i].y = tmp.y; pts[i].z = tmp.z; }
+    rotX = 0.25;
+    render(0);
+    window.addEventListener('resize', function(){ resize(); render(0); });
+  } else {
+    window.addEventListener('resize', resize);
+    if (!hasGsap) startFieldLoop();
+  }
+
+  /* ---------- chapter transitions + rail + beats ---------- */
+  if (!reduced && hasST) {
+    document.querySelectorAll('[data-form]').forEach(function(sec){
+      var idx = parseInt(sec.getAttribute('data-form'), 10);
+      ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 45%',
+        onEnter: function(){ form = idx; }, onEnterBack: function(){ form = idx; } });
+    });
+
+    /* road rail: active node per section + scroll-linked fill */
+    var railNodes = document.querySelectorAll('.rail-node');
+    var railSecs = document.querySelectorAll('[data-rail-sec]');
+    var railFill = document.getElementById('railFill');
+    function setActive(n){ railNodes.forEach(function(el, i){ el.classList.toggle('is-active', i === n); }); }
+    setActive(0);
+    railSecs.forEach(function(sec, n){
+      ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 45%',
+        onEnter: function(){ setActive(n); }, onEnterBack: function(){ setActive(n); } });
+    });
+    if (railFill) {
+      ScrollTrigger.create({ trigger: 'main', start: 'top top', end: 'bottom bottom',
+        onUpdate: function(self){ railFill.style.transform = 'scaleY(' + self.progress.toFixed(4) + ')'; } });
+    }
+
+    /* BEAT 1 — the valley clenches, then the deadlock clicks into structure */
+    var valleySec = document.getElementById('valley');
+    if (valleySec) {
+      ScrollTrigger.create({ trigger: valleySec, start: 'top 70%', end: 'center 55%', scrub: true,
+        onUpdate: function(self){ valleyTension = self.progress; } });
+      var hinge = document.getElementById('valley-hinge');
+      if (hinge) {
+        ScrollTrigger.create({ trigger: hinge, start: 'top 72%', once: true,
+          onEnter: function(){ gsap.fromTo({ v: 0 }, { v: 0 }, { v: 1, duration: 0.9, ease: 'expo.out',
+            onUpdate: function(){ valleyFlash = this.targets()[0].v; },
+            onComplete: function(){ gsap.to({ v: 1 }, { v: 0, duration: 1.2, ease: 'power2.out', onUpdate: function(){ valleyFlash = this.targets()[0].v; } }); } }); } });
+      }
+    }
+
+    /* BEAT 2 — proven scale: the flywheel catches (overshoot then settle) */
+    var scaleSec = document.getElementById('scale');
+    if (scaleSec) {
+      ScrollTrigger.create({ trigger: scaleSec, start: 'top 60%', once: true,
+        onEnter: function(){ gsap.fromTo({ v: 0 }, { v: 0 }, { v: 1, duration: 2.2, ease: 'back.out(1.5)',
+          onUpdate: function(){ ringSpin = this.targets()[0].v; } }); } });
+    }
+  }
+})();
+</script>

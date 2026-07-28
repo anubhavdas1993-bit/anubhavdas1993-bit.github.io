@@ -1,9 +1,1379 @@
 ---
-// The homepage — the real, indexable landing (no more redirect stub / noindex).
-import Base from '../layouts/Base.astro';
-import TheRoad from '../components/TheRoad.astro';
-
+// The homepage: "The Machine" (C2). Ported verbatim from the standalone
+// prototype at prototypes/c2-the-machine.html in the portfolio workshop repo.
+// Markup, CSS and page script are the prototype's; only the head, the fonts
+// and the script's dependency loading are wired into the Astro build.
+import C2 from '../layouts/C2.astro';
 ---
-<Base image="/og-image.jpg">
-  <TheRoad />
-</Base>
+
+<C2
+  title="Anubhav Das · Climate Capital × AI Systems"
+  description="Anubhav Das · Climate-Tech & Deep-Tech Investor × AI. Full-cycle underwriting of first-of-a-kind climate-tech innovation and infrastructure, and the AI systems that speed the diligence behind it."
+  ogDescription="Climate-Tech & Deep-Tech Investor × AI. Underwriting commercial-scale eSAF at Zaffra (Sasol–Topsoe JV), Berlin. Four AI systems in production."
+>
+  <Fragment slot="head"><noscript><style>#preloader{ display: none; } #field{ display: none; }</style></noscript></Fragment>
+
+<!-- preloader -->
+<div id="preloader" aria-hidden="true">
+  <div class="pl-inner">
+    <p class="pl-mono">Climate capital &middot; AI systems &middot; Berlin</p>
+    <div class="pl-count"><span id="plNum">000</span><em>%</em></div>
+    <p class="pl-name" id="plName">Anubhav Das</p>
+  </div>
+</div>
+
+<!-- generative field -->
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- custom cursor -->
+<div class="cur-dot" aria-hidden="true"></div>
+<div class="cur-ring" aria-hidden="true"><span class="cur-label">VIEW</span></div>
+
+<header class="site-head">
+  <a href="#top" class="brand magnetic">A<span>.</span>Das</a>
+  <nav class="site-nav">
+    <a href="/the-road" class="magnetic">The Road</a>
+    <a href="#systems" class="magnetic nav-tuck">Systems</a>
+    <a href="#experience" class="magnetic">Experience</a>
+    <a href="#writing" class="magnetic nav-tuck">Writing</a>
+    <a href="#contact" class="magnetic nav-contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO · formation: sphere -->
+  <section class="hero shell" data-form="0">
+    <p class="hero-id mono-label"><span class="rule"></span>Climate-Tech &amp; Deep-Tech Investor &times; AI</p>
+    <h1 class="hero-name">
+      <span class="l1 split">Anubhav</span>
+      <span class="l2"><span class="split accent-word">Das</span></span>
+    </h1>
+    <div class="hero-foot">
+      <!-- one owner: the preloader timeline choreographs the hero entrance, no scroll-reveal attrs -->
+
+      <p class="hero-sub">I underwrite first-of-a-kind climate-tech innovation and infrastructure, and build the AI systems that speed the diligence behind it. <em>Currently: commercial-scale eSAF at Zaffra, the Sasol&ndash;Topsoe joint venture, Berlin.</em></p>
+      <a href="#writing" class="link-line magnetic">Read the writing <span class="arr">&rarr;</span></a>
+    </div>
+  </section>
+
+  <!-- marquee: the 10 in-demand skills for VC hiring, interleaved capital + AI.
+       Both .mq-set spans MUST stay identical: the loop seam relies on a -50% shift. -->
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-inner">
+      <span class="mq-set">Deal origination &amp; sourcing<i>&#9670;</i>Agentic research workflows<i>&#9670;</i>Techno-economic analysis<i>&#9670;</i>LLM application development<i>&#9670;</i>Deep-tech diligence, TRL 1&ndash;9<i>&#9670;</i>Market-intelligence automation<i>&#9670;</i>Full-cycle underwriting<i>&#9670;</i>Proprietary databases &amp; scenario engines<i>&#9670;</i>Valuation &amp; scenario modeling<i>&#9670;</i>LP relations &amp; fundraising<i>&#9670;</i></span>
+      <span class="mq-set">Deal origination &amp; sourcing<i>&#9670;</i>Agentic research workflows<i>&#9670;</i>Techno-economic analysis<i>&#9670;</i>LLM application development<i>&#9670;</i>Deep-tech diligence, TRL 1&ndash;9<i>&#9670;</i>Market-intelligence automation<i>&#9670;</i>Full-cycle underwriting<i>&#9670;</i>Proprietary databases &amp; scenario engines<i>&#9670;</i>Valuation &amp; scenario modeling<i>&#9670;</i>LP relations &amp; fundraising<i>&#9670;</i></span>
+    </div>
+  </div>
+
+  <!-- ABOUT · formation: flowing surface -->
+  <section class="about shell" data-form="1">
+    <div class="about-grid">
+      <div>
+        <h2 class="h-section" data-reveal>Working at the intersection of<br><em>capital &amp; code.</em></h2>
+        <div class="about-copy" data-reveal-group>
+          <p>I underwrite first-of-a-kind climate-tech innovation and infrastructure. Right now that means commercial-scale Fischer-Tropsch power-to-liquid eSAF at <strong>Zaffra, the Sasol&ndash;Topsoe joint venture in Berlin</strong>: owning market and commercial intelligence across the full value chain, from green hydrogen to CO&#8322; to synthesis to airline demand, and turning it into the numbers the Executive Committee allocates capital against.</p>
+          <p>The craft is full-cycle: origination, techno-economic analysis, GHG life-cycle assessment, Investment Committee, portfolio. Across a decade and six funds I've screened <strong>800+ deals and taken 20 through to IC approval.</strong> At Climate Endowment I co-led a <strong>$150M+ LP raise.</strong></p>
+          <p>The second discipline is code. I lead firm-wide AI adoption at Zaffra: agentic research workflows, a company-wide web application, the AI usage &amp; IP policy, a seven-week training programme.</p>
+        </div>
+      </div>
+      <div class="stats" data-reveal-group>
+        <div class="stat"><div class="num">800<em>+</em></div><div class="lbl">Deals screened across 6 funds</div></div>
+        <div class="stat"><div class="num">20<em>&nbsp;IC</em></div><div class="lbl">Investment Committee approvals</div></div>
+        <div class="stat"><div class="num">4<em>&nbsp;sys</em></div><div class="lbl">AI systems in production</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE · formation: cortex -->
+  <section class="experience shell" id="experience" data-form="3">
+    <p class="mono-label" data-reveal>Experience &middot; 2016&ndash;2026</p>
+    <h2 class="h-section" data-reveal>A decade in two languages: <em>capital &amp; code.</em></h2>
+    <div class="xp-list"><!-- tall list: per-row reveal triggers live in JS, not data-reveal-group -->
+      <div class="xp">
+        <div class="years">2024 &ndash; Present</div>
+        <div>
+          <div class="role">Market Intelligence &amp; AI Lead <em>&middot; Zaffra (Sasol&ndash;Topsoe JV)</em></div>
+          <p class="blurb">Own the TEA and GHG-LCA models that underwrite commercial-scale FOAK eSAF: levelised cost of fuel, unit economics, feedstock cost tracing, ticket-price impact by fleet archetype. Lead market intelligence across six verticals of the eSAF value chain, feeding ExCo capital allocation and multi-billion-euro grant applications across EU, Americas and APAC. Lead firm-wide AI adoption; co-lead the AI pilot; authored the AI usage &amp; IP policy.</p>
+        </div>
+      </div>
+      <div class="xp">
+        <div class="years">2022 &ndash; 2024</div>
+        <div>
+          <div class="role">Senior Investments &amp; Commercials Associate <em>&middot; Sasol ecoFT</em></div>
+          <p class="blurb">Drove financial and commercial due diligence for the Executive Committee across North America, EU and Asia on <strong>3 investments, ~$3.5B total project value.</strong> Led underwriting on greenfield bPtL SAF in Sweden (~$1.6B), biogenic CO&#8322;-to-SAF in Germany (~$700M), and a brownfield HEFA-to-jet acquisition in the US (~$1.2B). Authored investment theses for TRL 1&ndash;7 deep-tech.</p>
+        </div>
+      </div>
+      <div class="xp">
+        <div class="years">2022</div>
+        <div>
+          <div class="role">Investment Professional <em>&middot; Plus VC (Internship)</em></div>
+          <p class="blurb">Sourced and screened 400+ startups for a $50M+ MENA deep-tech VC fund (500 Startups spin-off); presented 18+ seed deals to IC, 6 approved; supported 24 portfolio companies.</p>
+        </div>
+      </div>
+      <div class="xp">
+        <div class="years">2020 &ndash; 2022</div>
+        <div>
+          <div class="role">Investment Associate <em>&middot; Climate Endowment</em></div>
+          <p class="blurb">Originated 45+ deals in renewables, storage, regenerative ag and forestry across EU, LatAm and ANZ; 12+ to IC, <strong>8 approved at ~$15M average ticket</strong> from a $180M+ AUM fund backed by the Harvard Endowment, ERAFP and AP4. Underwrote via TEA and GHG-LCA; built the fund's investment processes, models and ESG scorecards; co-led a $150M+ LP raise; recruited and trained 3 analysts.</p>
+        </div>
+      </div>
+      <div class="xp">
+        <div class="years">2020 &ndash; 2022</div>
+        <div>
+          <div class="role">External Investment Advisor <em>&middot; EU Innovation Fund &amp; Horizon 2020 (EIB / Bpifrance) &middot; concurrent</em></div>
+          <p class="blurb">Co-led technical and financial diligence on 100+ energy, climate and MedTech companies for a $300M+ AUM grant-stage vehicle; authored TEA, GHG-LCA and diligence memos; 3 IC approvals.</p>
+        </div>
+      </div>
+      <div class="xp">
+        <div class="years">2020 &ndash; 2021</div>
+        <div>
+          <div class="role">External Investment Consultant <em>&middot; Joyance Partners EU &middot; concurrent</em></div>
+          <p class="blurb">Screened 50+ early-stage deals weekly for a $75M+ ESG VC fund; supported the diligence behind 4 IC-approved deals.</p>
+        </div>
+      </div>
+      <div class="xp">
+        <div class="years">2019 &ndash; 2020</div>
+        <div>
+          <div class="role">Investment Analyst <em>&middot; Wermuth Asset Management (Internship)</em></div>
+          <p class="blurb">Sourced and screened a 200+ deal cleantech pipeline for a $130M+ AUM DACH climate VC; supported The Mobility House and NexWafe; contributed to a 72% cut in fund reporting turnaround.</p>
+        </div>
+      </div>
+      <div class="xp">
+        <div class="years">2016 &ndash; 2018</div>
+        <div>
+          <div class="role">Co-founder &amp; COO <em>&middot; AIE Services, Mumbai</em></div>
+          <p class="blurb">Co-founded a B2B media-services venture: 32 cities, 18 FTEs, a 3,000+ vendor network; clients including Flipkart, Amazon, Uber and Oyo; ~$100K revenue in 300 days; founder exit via secondary stake sale. NDTV Startup to Watch, 2016.</p>
+        </div>
+      </div>
+    </div>
+    <div class="edu" data-reveal>
+      <p class="mono-label">Education</p>
+      <div class="edu-rows">
+        <p><strong>ESCP Business School</strong>, Paris &amp; Berlin: MSc Management + MSc Finance &middot; ESCP Merit Scholar, GMAT 710 (2018&ndash;2020)</p>
+        <p><strong>BITS Pilani</strong>, India: BEng Chemical Engineering + MSc Biotechnology (2011&ndash;2016)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEMS · formation: network -->
+  <section class="work" id="systems" data-form="2">
+    <div class="work-track">
+      <div class="work-intro">
+        <p class="mono-label">AI systems</p>
+        <h2 class="h-section">Four systems,<br><em>in production.</em></h2>
+        <p>All real, all internal, built inside the diligence function at Zaffra. Supported by the AI usage &amp; IP policy and a seven-week firm-wide training programme. Detailed walkthroughs are available on request.</p>
+        <a href="#contact" class="link-line magnetic">Request access <span class="arr">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="caps shell">
+    <h2 class="h-section" data-reveal>Two disciplines, <em>one toolkit.</em></h2>
+    <div class="caps-grid">
+      <div class="cap-col" data-reveal-group>
+        <h3>Climate capital<span>.</span></h3>
+        <div class="tags">
+          <span>Full-cycle underwriting</span>
+          <span>Origination &rarr; IC &rarr; portfolio</span>
+          <span>Techno-economic analysis (TEA)</span>
+          <span>GHG life-cycle assessment</span>
+          <span>Deep-tech diligence (TRL 1&ndash;9)</span>
+          <span>Project &amp; infrastructure finance</span>
+          <span>Venture &amp; growth investing</span>
+          <span>M&amp;A / buy-side diligence</span>
+          <span>Valuation &amp; scenario modeling</span>
+          <span>Offtake &amp; commercial structuring</span>
+          <span>Grant &amp; non-dilutive funding (EU/US/APAC)</span>
+          <span>LP relations &amp; fundraising</span>
+          <span>Fund strategy &amp; process design</span>
+          <span>Portfolio value creation</span>
+          <span>ESG &amp; impact assessment</span>
+        </div>
+      </div>
+      <div class="cap-col" data-reveal-group>
+        <h3>AI systems<span>.</span></h3>
+        <div class="tags">
+          <span>AI strategy &amp; roadmap</span>
+          <span>Agentic systems &amp; workflows</span>
+          <span>LLM application development</span>
+          <span>Full-stack web-app delivery</span>
+          <span>Data pipelines &amp; automation</span>
+          <span>Proprietary databases &amp; scenario engines</span>
+          <span>AI governance, policy &amp; IP</span>
+          <span>AI enablement &amp; training</span>
+          <span>Prompt &amp; context engineering</span>
+          <span>Technical due diligence (AI / software)</span>
+          <span>Market-intelligence automation</span>
+          <span>Product &amp; workflow design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING · formation: flowing surface -->
+  <section class="writing shell" id="writing" data-form="1">
+    <p class="mono-label" data-reveal>Writing</p>
+    <h2 class="h-section" data-reveal>Cost curves, <em>written down.</em></h2>
+    <div class="wr-grid" data-reveal-group>
+      <a class="wr-card" href="/writing/crisis-surcharge" data-cursor="view">
+        <div class="wr-meta"><span class="idx">01</span><span>Analysis &middot; Aviation &middot; May 2026</span></div>
+        <h3>The math behind the crisis-surcharge</h3>
+        <p>Across five carriers, a line item labelled &ldquo;fuel&rdquo; came to hold a great deal more than fuel. The hedge-adjusted pass-through math, the 22-year ratchet, and where the argument can be challenged.</p>
+        <span class="wr-read">Read the essay <span class="arr">&rarr;</span></span>
+      </a>
+      <div class="wr-card">
+        <div class="wr-meta"><span class="idx">02</span><span>More soon</span></div>
+        <h3>More essays on the way</h3>
+        <p>New writing on climate and deep-tech underwriting, and AI inside diligence, in the coming weeks.</p>
+        <span class="wr-soon">Coming soon</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEYOND THE DESK -->
+  <section class="beyond shell">
+    <p class="mono-label" data-reveal>Beyond the desk</p>
+    <div class="beyond-grid" data-reveal-group>
+      <div class="beyond-item">
+        <h4>Angel portfolio</h4>
+        <p>Nine early-stage climate and deep-tech companies, ~$15K deployed, independent diligence on each.</p>
+      </div>
+      <div class="beyond-item">
+        <h4>Published analysis</h4>
+        <p>eSAF economics and FT power-to-liquid: TEA and scale-up cost curves translated into an investment thesis.</p>
+      </div>
+      <div class="beyond-item">
+        <h4>Languages</h4>
+        <p>English &amp; Hindi (native), Bengali &amp; Odia (professional), German (A1), French (elementary).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT · formation: sphere (the orb returns) -->
+  <section class="contact shell" id="contact" data-form="0">
+    <h2 class="h-section" data-reveal>Building or backing something <em>first-of-a-kind?</em></h2>
+    <p class="contact-sub" data-reveal>Berlin-based, EU Blue Card. I answer email about climate and deep-tech investing, first-of-a-kind underwriting, and AI inside diligence functions.</p>
+    <a href="mailto:anubhavdas1993@gmail.com" class="contact-mail magnetic" data-reveal>anubhavdas1993@gmail.com</a>
+    <div class="contact-links" data-reveal-group>
+      <a href="https://linkedin.com/in/anubhav-d-71174359" target="_blank" rel="noopener" class="magnetic">LinkedIn</a>
+      <a href="tel:+491742583648" class="magnetic">+49 174 2583648</a>
+      <span>Berlin, Germany &middot; EU Blue Card</span>
+    </div>
+    <div class="foot-bar">
+      <span>&copy; 2026 Anubhav Das</span>
+      <span>Climate capital &times; AI systems</span>
+    </div>
+  </section>
+
+</main>
+</C2>
+
+<style is:global>
+/* ============================================================
+   THE MACHINE · C2 · Anubhav Das
+   Theme lock: dark cinematic, one theme, whole page.
+   Shape lock: all-sharp (radius 0) everywhere.
+   Accent lock: aurora teal #8BE8D2 (canvas depth shades it
+   toward indigo as part of the single iridescent system).
+   Round-2 changes: full CV depth (experience ledger, deal
+   history, writing, beyond-the-desk); every line concrete.
+   The orb and its formations are preserved from round 1.
+   ============================================================ */
+:root{
+  --bg: #05060B;
+  --panel: rgba(10, 12, 19, .86); /* opaque enough to skip backdrop-filter over the live canvas */
+  --ink: #EAE7DE;
+  --dim: rgba(234, 231, 222, .56);
+  --faint: rgba(234, 231, 222, .5); /* ~4.8:1 on #05060B — WCAG AA for the 10px mono labels */
+  --line: rgba(234, 231, 222, .13);
+  --accent: #8BE8D2;
+  --accent-40: rgba(139, 232, 210, .4);
+  --accent-55: rgba(139, 232, 210, .55);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* micro-type scale: two mono sizes (10/11px), three trackings */
+  --track-tight: .06em;
+  --track-mid: .16em;
+  --track-wide: .28em;
+}
+*, *::before, *::after{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:auto; }
+html, body{ background: var(--bg); }
+body{
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body.has-cursor, body.has-cursor a, body.has-cursor button{ cursor: none; }
+::selection{ background: var(--accent); color: var(--bg); }
+img{ max-width: 100%; display:block; }
+a{ color: inherit; text-decoration: none; }
+button{ font: inherit; color: inherit; background: none; border: 0; }
+:focus-visible{ outline: 1px solid var(--accent); outline-offset: 4px; }
+
+/* ---------- canvas field + atmosphere ---------- */
+#field{
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.vignette{
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(5,6,11,.82) 100%),
+    linear-gradient(to bottom, rgba(5,6,11,.5), transparent 18%, transparent 82%, rgba(5,6,11,.6));
+}
+.grain{
+  position: fixed; inset: -50%; z-index: 60; pointer-events: none;
+  width: 200%; height: 200%;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- preloader ---------- */
+#preloader{
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+}
+.pl-inner{ text-align: center; }
+.pl-mono{
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: var(--track-wide); text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 1.4rem;
+}
+.pl-count{
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(4rem, 11vw, 9rem);
+  line-height: 1; letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+/* fixed digit box: Cormorant has no tnum table, so pin the width */
+.pl-count span{ display: inline-block; min-width: 3ch; text-align: right; }
+.pl-count em{ font-style: italic; color: var(--accent); }
+.pl-name{
+  font-family: var(--serif); font-weight: 300; font-style: italic;
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  letter-spacing: .02em;
+  margin-top: 1.2rem;
+  opacity: 0;
+}
+
+/* ---------- custom cursor ---------- */
+.cur-dot, .cur-ring{
+  position: fixed; top: 0; left: 0; z-index: 90;
+  pointer-events: none;
+  border-radius: 50%; /* cursor is the one circular element by design: it orbits, everything else is sharp */
+  transform: translate(-100px, -100px);
+}
+.cur-dot{
+  width: 5px; height: 5px;
+  background: var(--accent);
+}
+.cur-ring{
+  /* fixed box; JS scales via transform (38/58/84px states) so the rAF
+     loop never reads layout and the ring stays perfectly centered */
+  width: 84px; height: 84px;
+  border: 1.5px solid var(--accent-55);
+  display: flex; align-items: center; justify-content: center;
+  transition: background-color .35s var(--ease), border-color .35s var(--ease);
+}
+.cur-label{
+  font-family: var(--mono); font-size: 10px; letter-spacing: var(--track-mid);
+  color: var(--bg); opacity: 0;
+  transition: opacity .35s var(--ease);
+}
+.cur-ring.is-hover{ border-color: var(--accent); }
+.cur-ring.is-view{ background: var(--accent); border-color: var(--accent); }
+.cur-ring.is-view .cur-label{ opacity: 1; }
+
+/* ---------- header ---------- */
+.site-head{
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.6rem clamp(1.2rem, 4vw, 3.4rem);
+  /* scrim: same as the article header, keeps brand/nav legible over scrolling content */
+  background: linear-gradient(to bottom, rgba(5,6,11,.85), transparent);
+}
+.brand{
+  font-family: var(--serif); font-weight: 500; font-style: italic;
+  font-size: 1.25rem; letter-spacing: .02em;
+}
+.brand span{ color: var(--accent); }
+.site-nav{ display: flex; gap: 2.2rem; }
+.site-nav a{
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: var(--track-mid); text-transform: uppercase;
+  color: var(--dim);
+  transition: color .3s var(--ease);
+  display: inline-block;
+}
+.site-nav a:hover{ color: var(--ink); }
+
+/* ---------- shared layout ---------- */
+main{ position: relative; z-index: 2; }
+section{ position: relative; }
+.shell{
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-left: clamp(1.2rem, 5vw, 4rem);
+  padding-right: clamp(1.2rem, 5vw, 4rem);
+}
+.h-section{
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(2.4rem, 6vw, 5.2rem);
+  line-height: 1.04; letter-spacing: -.01em;
+}
+.h-section em{ font-style: italic; color: var(--accent); }
+.mono-label{
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: var(--track-wide); text-transform: uppercase;
+  color: var(--faint);
+}
+.ch-wrap{ display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .04em .08em; margin: 0 -.04em -.08em; }
+.ch{ display: inline-block; will-change: transform; }
+
+/* ---------- hero ---------- */
+.hero{
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-top: 5rem; padding-bottom: 4rem;
+}
+.hero-id{
+  margin-bottom: 2.4rem; display: flex; align-items: center; gap: 1.1rem;
+  /* the positioning line is a credential, not furniture: one size up, --dim not --faint */
+  font-size: 11px; color: var(--dim);
+}
+.hero-id .rule{ width: 4.5rem; height: 1px; background: var(--accent); display: inline-block; flex-shrink: 0; }
+.hero-name{
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(4rem, 13.5vw, 12.5rem);
+  line-height: .92; letter-spacing: -.02em;
+}
+.hero-name .l2{
+  display: block; font-style: italic; font-weight: 300;
+  margin-left: clamp(2rem, 14vw, 14rem);
+  color: var(--ink);
+  padding-bottom: .08em;
+}
+.hero-name .l2 .accent-word{ color: var(--accent); }
+.hero-foot{
+  margin-top: 3rem;
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem;
+}
+.hero-sub{
+  max-width: 40ch;
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  line-height: 1.5; color: var(--dim);
+}
+.hero-sub em{ font-style: italic; color: var(--ink); }
+.link-line{
+  display: inline-flex; align-items: baseline; gap: .8rem;
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .45rem;
+  transition: border-color .4s var(--ease), color .4s var(--ease);
+}
+.link-line .arr{ font-family: var(--mono); font-style: normal; font-size: .8em; color: var(--accent); transition: transform .4s var(--ease); display:inline-block; }
+.link-line:hover{ border-color: var(--accent); }
+.link-line:hover .arr{ transform: translateX(6px); }
+
+/* ---------- marquee ---------- */
+.marquee{
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  padding: 1.15rem 0;
+  background: rgba(5,6,11,.4);
+}
+.mq-inner{ display: flex; width: max-content; will-change: transform; animation: mq 36s linear infinite; }
+.mq-set{
+  display: flex; align-items: center; white-space: nowrap;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: var(--track-wide); text-transform: uppercase;
+  color: var(--dim);
+}
+.mq-set i{ font-style: normal; color: var(--accent); font-size: 8px; margin: 0 2.2rem; }
+@keyframes mq{ to{ transform: translateX(-50%); } }
+
+/* ---------- about ---------- */
+.about{ padding: clamp(7rem, 14vh, 11rem) 0; }
+.about-grid{
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+.about-copy{ margin-top: 4rem; max-width: 58ch; }
+.about-copy p{
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  color: var(--dim); line-height: 1.65;
+}
+.about-copy p + p{ margin-top: 1.4rem; }
+.about-copy strong{ font-weight: 500; color: var(--ink); }
+.stats{
+  display: grid; gap: 2.2rem;
+  padding-top: .6rem;
+}
+.stat{ border-top: 1px solid var(--line); padding-top: 1.3rem; }
+.stat .num{
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(2.6rem, 4.5vw, 4rem); line-height: 1;
+  letter-spacing: -.01em;
+}
+.stat .num em{ font-style: italic; color: var(--accent); }
+.stat .lbl{
+  font-family: var(--mono); font-size: 10px; letter-spacing: var(--track-mid);
+  text-transform: uppercase; color: var(--faint); margin-top: .7rem;
+}
+
+/* ---------- experience ---------- */
+.experience{ padding: clamp(7rem, 14vh, 11rem) 0; }
+.experience .h-section{ margin-top: 1.4rem; max-width: 22ch; }
+.xp-list{ margin-top: 4rem; }
+.xp{
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  padding: 2.2rem 0;
+}
+.xp + .xp{ border-top: 1px solid var(--line); }
+.xp .years{
+  font-family: var(--mono); font-size: 11px; letter-spacing: var(--track-mid);
+  color: var(--accent); padding-top: .7rem;
+}
+.xp .role{
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.15;
+}
+.xp .role em{ font-style: italic; color: var(--dim); }
+.xp .blurb{
+  margin-top: .7rem; color: var(--dim); max-width: 66ch;
+  font-size: 1.08rem;
+}
+.xp .blurb strong{ font-weight: 500; color: var(--ink); }
+.edu{
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+  display: grid; grid-template-columns: 180px minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+}
+.edu .mono-label{ padding-top: .35rem; }
+.edu-rows p{
+  color: var(--dim); font-size: 1.08rem; max-width: 66ch;
+}
+.edu-rows p + p{ margin-top: .8rem; }
+.edu-rows strong{ font-weight: 500; color: var(--ink); }
+
+/* ---------- systems ----------
+   A single vertical statement block. Works with no JS, no GSAP, and
+   under prefers-reduced-motion. */
+.work{ overflow: hidden; }
+.work-track{
+  display: flex; flex-direction: column; align-items: stretch;
+  padding: clamp(5rem, 10vh, 7rem) clamp(1.2rem, 5vw, 3rem);
+  gap: 2rem;
+}
+.work-intro{ margin-bottom: 1rem; }
+.work-intro .h-section{ margin-top: 1.4rem; }
+.work-intro p{
+  margin-top: 1.6rem; max-width: 34ch;
+  color: var(--dim); font-size: 1.1rem;
+}
+/* ---------- capabilities ---------- */
+.caps{ padding: clamp(7rem, 14vh, 11rem) 0; }
+.caps-grid{
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  margin-top: 4rem;
+}
+.cap-col h3{
+  font-family: var(--serif); font-weight: 300; font-style: italic;
+  font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.1;
+  padding-bottom: 1.4rem; margin-bottom: 1.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.cap-col h3 span{ color: var(--accent); }
+.tags{ display: flex; flex-wrap: wrap; gap: .6rem; }
+.tags span{
+  font-family: var(--mono); font-size: 11px; letter-spacing: var(--track-tight);
+  color: var(--dim);
+  border: 1px solid var(--line);
+  padding: .55em 1.05em;
+  transition: color .35s var(--ease), border-color .35s var(--ease);
+}
+.tags span:hover{ color: var(--ink); border-color: var(--accent-40); }
+
+/* ---------- writing ---------- */
+.writing{ padding: clamp(7rem, 14vh, 11rem) 0; }
+.writing .h-section{ margin-top: 1.4rem; max-width: 18ch; }
+.wr-grid{
+  margin-top: 4rem;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+.wr-card{
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: clamp(1.6rem, 2.6vw, 2.6rem);
+  display: flex; flex-direction: column;
+  min-height: 100%;
+  transition: border-color .5s var(--ease);
+}
+.wr-card:hover{ border-color: var(--accent-40); }
+a.wr-card:hover{ border-color: var(--accent); }
+.wr-meta{
+  display: flex; justify-content: space-between; gap: 1rem;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: var(--track-mid); text-transform: uppercase; color: var(--faint);
+}
+.wr-meta .idx{ color: var(--accent); }
+.wr-card h3{
+  font-family: var(--serif); font-weight: 300; font-style: italic;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.15;
+  margin: 1.2rem 0 .8rem;
+}
+.wr-card p{
+  color: var(--dim); font-size: 1.02rem; max-width: 46ch;
+}
+.wr-read{
+  margin-top: auto; padding-top: 1.6rem;
+  display: inline-flex; align-items: baseline; gap: .7rem;
+  font-family: var(--serif); font-style: italic; font-size: 1.1rem;
+}
+.wr-read .arr{ font-family: var(--mono); font-style: normal; color: var(--accent); font-size: .85em; transition: transform .4s var(--ease); display: inline-block; }
+a.wr-card:hover .wr-read .arr{ transform: translateX(6px); }
+.wr-soon{
+  margin-top: auto; padding-top: 1.6rem;
+  font-family: var(--mono); font-size: 10px; letter-spacing: var(--track-mid);
+  text-transform: uppercase; color: var(--faint);
+}
+
+/* ---------- beyond the desk ---------- */
+.beyond{ padding-bottom: clamp(4rem, 8vh, 7rem); }
+.beyond-grid{
+  margin-top: 2.4rem;
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: clamp(1.4rem, 3vw, 3rem);
+}
+.beyond-item{ border-top: 1px solid var(--line); padding-top: 1.3rem; }
+.beyond-item h4{
+  font-family: var(--serif); font-weight: 400; font-style: italic;
+  font-size: 1.3rem; margin-bottom: .6rem;
+}
+.beyond-item p{ color: var(--dim); font-size: 1rem; max-width: 40ch; }
+
+/* ---------- contact / footer ---------- */
+.contact{
+  min-height: 90vh;
+  min-height: 90dvh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-top: 6rem;
+}
+.contact .h-section{ max-width: 18ch; }
+.contact-sub{
+  margin-top: 1.8rem; max-width: 48ch;
+  color: var(--dim); font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+}
+.contact-mail{
+  display: inline-block;
+  margin-top: 3rem;
+  font-family: var(--serif); font-weight: 300; font-style: italic;
+  font-size: clamp(1.5rem, 4.8vw, 4.1rem);
+  line-height: 1.15; letter-spacing: -.01em;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .18em;
+  transition: color .45s var(--ease), border-color .45s var(--ease);
+  align-self: flex-start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.contact-mail:hover{ color: var(--accent); border-color: var(--accent); }
+.contact-links{
+  margin-top: 3rem; display: flex; flex-wrap: wrap; gap: 1.4rem 2.4rem;
+}
+.contact-links a, .contact-links span{
+  font-family: var(--mono); font-size: 11px; letter-spacing: var(--track-mid);
+  text-transform: uppercase; color: var(--dim);
+  display: inline-block;
+  transition: color .35s var(--ease);
+}
+.contact-links a:hover{ color: var(--accent); }
+.foot-bar{
+  margin-top: clamp(5rem, 12vh, 9rem);
+  border-top: 1px solid var(--line);
+  padding: 1.6rem 0 2rem;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+  font-family: var(--mono); font-size: 10px; letter-spacing: var(--track-mid);
+  text-transform: uppercase; color: var(--faint);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 767px){
+  .site-nav{ gap: 1.1rem; }
+  .about-grid{ grid-template-columns: 1fr; }
+  .stats{ grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+  .caps-grid{ grid-template-columns: 1fr; }
+  .xp{ grid-template-columns: 1fr; gap: .4rem; padding: 1.8rem 0; }
+  .xp .years{ padding-top: 0; }
+  .edu{ grid-template-columns: 1fr; gap: 1rem; }
+  .hero-name .l2{ margin-left: clamp(1rem, 8vw, 4rem); }
+  .hero-foot{ flex-direction: column; align-items: flex-start; }
+  .wr-grid{ grid-template-columns: 1fr; }
+  .beyond-grid{ grid-template-columns: 1fr; }
+}
+@media (max-width: 480px){
+  .site-nav .nav-tuck{ display: none; }
+  .stats{ grid-template-columns: 1fr; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  .mq-inner{ animation: none; }
+  .cur-dot, .cur-ring{ display: none; }
+  *, *::before, *::after{
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+</style>
+
+<script>
+  // @ts-nocheck -- vendored verbatim from the prototype; plain ES5-style JS,
+  // not written to type-check. Keep it that way so the two stay diffable.
+  // The prototype loaded GSAP, ScrollTrigger and Lenis from a CDN and the page
+  // script feature-detects them on `window`. Here they are bundled from npm
+  // instead (no third-party CDN) and put on `window` before the page script
+  // runs, so the script below is the prototype's, unchanged.
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import Lenis from 'lenis';
+
+  Object.assign(window, { gsap, ScrollTrigger, Lenis });
+
+(function(){
+  'use strict';
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  var hasGsap = !!window.gsap;
+
+  var hasST = hasGsap && !!window.ScrollTrigger;
+  if (hasST) gsap.registerPlugin(ScrollTrigger);
+  /* one easing voice: expo.out is the JS twin of the CSS --ease token */
+  if (hasGsap) gsap.defaults({ ease: 'expo.out' });
+
+  /* shared pointer state (canvas + cursor read from here) */
+  var ptr = { x: -9999, y: -9999, nx: 0, ny: 0, active: false };
+  window.addEventListener('mousemove', function(e){
+    ptr.x = e.clientX; ptr.y = e.clientY;
+    ptr.nx = (e.clientX / window.innerWidth) * 2 - 1;
+    ptr.ny = (e.clientY / window.innerHeight) * 2 - 1;
+    ptr.active = true;
+  }, { passive: true });
+
+  /* ============================================================
+     SMOOTH SCROLL (Lenis)
+     ============================================================ */
+  var lenis = null;
+  if (!reduced && hasST && window.Lenis) {
+    lenis = new Lenis({
+      duration: 1.15,
+      easing: function(t){ return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }
+    });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  /* anchor navigation */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if (id.length < 2) { e.preventDefault(); return; } /* bare "#" must never scroll-jump */
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(target, { duration: 1.6 });
+      else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ============================================================
+     SPLIT TEXT helper
+     ============================================================ */
+  function splitChars(el){
+    var text = el.textContent;
+    el.textContent = '';
+    var chars = [];
+    for (var i = 0; i < text.length; i++) {
+      var wrap = document.createElement('span');
+      wrap.className = 'ch-wrap';
+      wrap.setAttribute('aria-hidden', 'true');
+      var ch = document.createElement('span');
+      ch.className = 'ch';
+      ch.textContent = text[i] === ' ' ? ' ' : text[i];
+      wrap.appendChild(ch);
+      el.appendChild(wrap);
+      chars.push(ch);
+    }
+    return chars;
+  }
+
+  /* ============================================================
+     PRELOADER · film-opening counter, then curtain lift
+     ============================================================ */
+  var pre = document.getElementById('preloader');
+  var plNum = document.getElementById('plNum');
+  var plName = document.getElementById('plName');
+  var heroChars = [];
+
+  function collectHeroChars(){
+    /* the accessible name lives on the h1 itself (aria-label is valid on
+       headings, unreliable on generic spans); char spans are aria-hidden */
+    document.querySelector('.hero-name').setAttribute('aria-label', 'Anubhav Das');
+    document.querySelectorAll('.hero-name .split').forEach(function(el){
+      heroChars = heroChars.concat(splitChars(el));
+    });
+  }
+
+  /* re-resolve a #fragment after the pin-spacers exist: the browser's native
+     fragment scroll happens pre-pin, pre-refresh, so deep links land offset */
+  function resolveHash(){
+    if (!location.hash || location.hash.length < 2) return;
+    var h = null;
+    try { h = document.querySelector(location.hash); } catch (err) {}
+    if (!h) return;
+    if (lenis) lenis.scrollTo(h, { immediate: true });
+    else h.scrollIntoView();
+  }
+
+  function revealHero(){
+    if (!hasGsap) return;
+    var tl = gsap.timeline();
+    tl.to(heroChars, { yPercent: 0, duration: 1.3, stagger: 0.035 }, 0)
+      .from('.hero-id', { autoAlpha: 0, y: 40, duration: 1 }, 0.35)
+      .from('.hero-foot > *', { autoAlpha: 0, y: 40, duration: 1, stagger: 0.08 }, 0.6);
+  }
+
+  if (reduced || !hasGsap) {
+    if (pre) pre.style.display = 'none';
+    if (lenis) lenis.start();
+    resolveHash();
+  } else {
+    collectHeroChars();
+    gsap.set(heroChars, { yPercent: 115 });
+    gsap.set(plName, { opacity: 0, y: 18 }); /* pre-seed so the name rises, not just fades */
+    if (lenis) lenis.stop();
+    document.documentElement.style.overflow = 'hidden';
+
+    /* repeat visits in the same session get a fast cut */
+    var seen = false;
+    try {
+      seen = sessionStorage.getItem('tm2-seen') === '1';
+      sessionStorage.setItem('tm2-seen', '1');
+    } catch (err) {}
+
+    var counter = { v: 0 };
+    var tl = gsap.timeline({
+      onComplete: function(){
+        pre.style.display = 'none';
+        document.documentElement.style.overflow = '';
+        if (lenis) lenis.start();
+        startFieldLoop(); /* the canvas only starts burning frames once it can be seen */
+        if (hasST) ScrollTrigger.refresh();
+        resolveHash();
+      }
+    });
+    /* short count, deep curtain/hero overlap: the wow budget goes to the name, not the % */
+    tl.to(counter, {
+        v: 100, duration: seen ? 0.3 : 0.5, ease: 'power2.inOut',
+        onUpdate: function(){
+          plNum.textContent = String(Math.round(counter.v)).padStart(3, '0');
+        }
+      })
+      .to(plName, { opacity: 1, y: 0, duration: 0.6 }, '-=0.35')
+      .to('.pl-inner', { autoAlpha: 0, y: -30, duration: 0.45, ease: 'expo.in' }, seen ? '+=0.05' : '+=0.1')
+      .to(pre, { yPercent: -100, duration: 0.85, ease: 'expo.inOut' }, '-=0.1')
+      .add(revealHero, '-=0.7');
+
+    /* scroll intent, click, or a key skips the curtain */
+    var skip = function(){
+      window.removeEventListener('pointerdown', skip);
+      window.removeEventListener('keydown', skip);
+      window.removeEventListener('wheel', skip);
+      if (tl.progress() < 1) tl.progress(1);
+    };
+    window.addEventListener('pointerdown', skip);
+    window.addEventListener('keydown', skip);
+    window.addEventListener('wheel', skip, { passive: true });
+
+    /* safety: never trap the user behind the curtain */
+    setTimeout(function(){
+      if (pre && pre.style.display !== 'none') {
+        tl.kill();
+        pre.style.display = 'none';
+        document.documentElement.style.overflow = '';
+        if (lenis) lenis.start();
+        startFieldLoop();
+        gsap.set(heroChars, { yPercent: 0 });
+        gsap.set(['.hero-id', '.hero-foot > *'], { autoAlpha: 1, y: 0 });
+        if (hasST) ScrollTrigger.refresh();
+        resolveHash();
+      }
+    }, 8000);
+  }
+
+  /* ============================================================
+     CUSTOM CURSOR
+     ============================================================ */
+  if (!isTouch && !reduced) {
+    /* hide the native cursor only once the custom one knows where the
+       pointer is — otherwise there is no cursor at all until first move */
+    var armCursor = function(){
+      window.removeEventListener('mousemove', armCursor);
+      document.body.classList.add('has-cursor');
+    };
+    window.addEventListener('mousemove', armCursor, { passive: true });
+    var dot = document.querySelector('.cur-dot');
+    var ring = document.querySelector('.cur-ring');
+    var rx = window.innerWidth / 2, ry = window.innerHeight / 2;
+
+    /* fixed 84px box scaled by transform: no layout reads in the loop,
+       exact centering at every state (38 / 58 / 84px) */
+    var RING = 84;
+    var ringScale = 38 / RING, ringTarget = 38 / RING;
+
+    function setRingState(state){
+      ring.classList.toggle('is-view', state === 'view');
+      ring.classList.toggle('is-hover', state === 'hover');
+      ringTarget = state === 'view' ? 1 : state === 'hover' ? 58 / RING : 38 / RING;
+    }
+    /* derive state from wherever the pointer actually is, so leaving a
+       nested link inside a [data-cursor="view"] panel keeps the VIEW ring */
+    function stateFor(node){
+      if (node && node.closest) {
+        if (node.closest('[data-cursor="view"]')) return 'view';
+        if (node.closest('a, button, [data-cursor]')) return 'hover';
+      }
+      return '';
+    }
+
+    (function cursorLoop(){
+      requestAnimationFrame(cursorLoop);
+      if (!ptr.active) return;
+      rx += (ptr.x - rx) * 0.16;
+      ry += (ptr.y - ry) * 0.16;
+      ringScale += (ringTarget - ringScale) * 0.18;
+      dot.style.transform = 'translate(' + (ptr.x - 2.5) + 'px,' + (ptr.y - 2.5) + 'px)';
+      ring.style.transform = 'translate(' + (rx - RING / 2) + 'px,' + (ry - RING / 2) + 'px) scale(' + ringScale.toFixed(4) + ')';
+    })();
+
+    document.querySelectorAll('a, button, [data-cursor]').forEach(function(el){
+      el.addEventListener('mouseenter', function(){ setRingState(stateFor(el)); });
+      el.addEventListener('mouseleave', function(e){ setRingState(stateFor(e.relatedTarget)); });
+    });
+  }
+
+  /* ============================================================
+     MAGNETIC HOVER
+     ============================================================ */
+  if (!isTouch && !reduced && hasGsap) {
+    document.querySelectorAll('.magnetic').forEach(function(el){
+      var xTo = gsap.quickTo(el, 'x', { duration: 0.4 });
+      var yTo = gsap.quickTo(el, 'y', { duration: 0.4 });
+      /* cache the untransformed center on enter: no layout read per mousemove,
+         and the pull is computed against a fixed target, not the moving element */
+      var cx = 0, cy = 0, s = 0.2;
+      el.addEventListener('mouseenter', function(){
+        var r = el.getBoundingClientRect();
+        cx = r.left + r.width / 2 - (parseFloat(gsap.getProperty(el, 'x')) || 0);
+        cy = r.top + r.height / 2 - (parseFloat(gsap.getProperty(el, 'y')) || 0);
+        /* size-aware pull: big targets (the contact mail) drift a few px,
+           small nav links get the full magnetic feel */
+        s = Math.min(0.35, 24 / Math.max(r.width, r.height) + 0.08);
+      });
+      el.addEventListener('mousemove', function(e){
+        xTo((e.clientX - cx) * s);
+        yTo((e.clientY - cy) * s);
+      });
+      el.addEventListener('mouseleave', function(){ xTo(0); yTo(0); });
+    });
+  }
+
+  /* ============================================================
+     SCROLL REVEALS
+     ============================================================ */
+  /* two tiers only: hero chars are the signature; everything else
+     shares one reveal voice (y:40, 1s, expo.out, top 85%) */
+  if (!reduced && hasST) {
+    gsap.utils.toArray('[data-reveal]').forEach(function(el){
+      gsap.from(el, {
+        y: 40, autoAlpha: 0, duration: 1,
+        scrollTrigger: { trigger: el, start: 'top 85%' }
+      });
+    });
+    gsap.utils.toArray('[data-reveal-group]').forEach(function(group){
+      gsap.from(group.children, {
+        y: 40, autoAlpha: 0, duration: 1, stagger: 0.08,
+        scrollTrigger: { trigger: group, start: 'top 85%' }
+      });
+    });
+    /* tall lists (experience, deal ledger) reveal per row with individual
+       triggers, so motion happens where the user is actually looking —
+       a single group tween would finish while rows 3+ are below the fold */
+    gsap.utils.toArray('.xp-list > .xp').forEach(function(el){
+      gsap.from(el, {
+        y: 40, autoAlpha: 0, duration: 1,
+        scrollTrigger: { trigger: el, start: 'top 88%' }
+      });
+    });
+  }
+
+  /* Systems is now a single statement block (no horizontal gallery).
+     It reveals via the standard scroll-reveal path like other sections. */
+
+  /* ============================================================
+     THE MACHINE · generative particle field (signature moment)
+     A 3D-projected point cloud that morphs formation per chapter:
+     sphere -> flowing surface -> network -> cortex -> ring.
+     Hand-written 2D canvas, no libraries.
+     ============================================================ */
+  var canvas = document.getElementById('field');
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, DPR = 1;
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+
+  var N = (isTouch || W < 768) ? 480 : 1300;
+  var GOLD = Math.PI * (3 - Math.sqrt(5));
+  var pts = [];
+  var i;
+  for (i = 0; i < N; i++) {
+    pts.push({
+      x: (Math.random() - 0.5) * 4,
+      y: (Math.random() - 0.5) * 4,
+      z: (Math.random() - 0.5) * 4,
+      seed: Math.random() * Math.PI * 2
+    });
+  }
+  var SX = new Float32Array(N), SY = new Float32Array(N);
+  var tmp = { x: 0, y: 0, z: 0 };
+
+  /* iridescent palette: teal near, indigo deep */
+  var palette = [];
+  for (i = 0; i < 10; i++) {
+    var k = i / 9;
+    palette.push('rgb(' +
+      Math.round(139 + (123 - 139) * k) + ',' +
+      Math.round(232 + (135 - 232) * k) + ',' +
+      Math.round(210 + (255 - 210) * k) + ')');
+  }
+
+  /* --- formation 0: breathing sphere --- */
+  function fSphere(idx, t, o){
+    var kk = (idx + 0.5) / N;
+    var phi = Math.acos(1 - 2 * kk);
+    var th = GOLD * idx + t * 0.06;
+    var r = 1 + 0.025 * Math.sin(t * 1.2 + pts[idx].seed * 4);
+    o.x = r * Math.sin(phi) * Math.cos(th);
+    o.y = r * Math.cos(phi);
+    o.z = r * Math.sin(phi) * Math.sin(th);
+  }
+
+  /* --- formation 1: flowing surface --- */
+  var COLS = Math.ceil(Math.sqrt(N * 1.8));
+  var ROWS = Math.ceil(N / COLS);
+  function fWave(idx, t, o){
+    var u = (idx % COLS) / (COLS - 1) - 0.5;
+    var v = Math.floor(idx / COLS) / (ROWS - 1) - 0.5;
+    o.x = u * 2.7;
+    o.z = v * 1.8;
+    o.y = 0.28 * Math.sin(u * 5.2 + t * 0.9)
+        + 0.18 * Math.sin(v * 7.1 - t * 0.7)
+        + 0.10 * Math.sin((u + v) * 11 + t * 0.5);
+  }
+
+  /* --- formation 2: knowledge network --- */
+  var CL = 14;
+  var clusters = [];
+  for (i = 0; i < CL; i++) {
+    var cphi = Math.acos(1 - 2 * (i + 0.5) / CL);
+    var cth = GOLD * i * 7.3;
+    var cr = 0.62 + (i % 3) * 0.14;
+    clusters.push({
+      x: cr * Math.sin(cphi) * Math.cos(cth),
+      y: cr * Math.cos(cphi) * 0.8,
+      z: cr * Math.sin(cphi) * Math.sin(cth)
+    });
+  }
+  var offs = new Float32Array(N * 3);
+  for (i = 0; i < N; i++) {
+    var oa = Math.random() * Math.PI * 2;
+    var ob = Math.acos(2 * Math.random() - 1);
+    var orr = 0.06 + Math.random() * 0.22;
+    offs[i * 3]     = orr * Math.sin(ob) * Math.cos(oa);
+    offs[i * 3 + 1] = orr * Math.cos(ob);
+    offs[i * 3 + 2] = orr * Math.sin(ob) * Math.sin(oa);
+  }
+  function fNet(idx, t, o){
+    var c = clusters[idx % CL];
+    o.x = c.x + offs[idx * 3]     + 0.014 * Math.sin(t * 1.1 + idx);
+    o.y = c.y + offs[idx * 3 + 1] + 0.014 * Math.cos(t * 0.9 + idx * 1.7);
+    o.z = c.z + offs[idx * 3 + 2];
+  }
+  var edges = [];
+  var membersPer = Math.floor(N / CL);
+  var e, ca, cb, cc;
+  for (e = 0; e < 220; e++) {
+    cc = Math.floor(Math.random() * CL);
+    ca = cc + Math.floor(Math.random() * membersPer) * CL;
+    cb = cc + Math.floor(Math.random() * membersPer) * CL;
+    if (ca !== cb && ca < N && cb < N) edges.push([ca, cb]);
+  }
+  for (e = 0; e < 60; e++) {
+    edges.push([Math.floor(Math.random() * N), Math.floor(Math.random() * N)]);
+  }
+
+  /* --- formation 3: the cortex (a mind built from the same dots) ---
+     A stylized brain in profile: dotted silhouette, nested fold-bands the
+     dots slowly crawl along, cerebellum arcs, brainstem. Lives in the yz
+     plane with x as depth jitter; screen +y is down, the back is +z. */
+  function brainShell(a, o){
+    /* profile silhouette: ellipse with a flatter base and a tapered front */
+    var z = Math.cos(a);
+    var y = Math.sin(a) * 0.62;
+    if (y > 0.28) y = 0.28 + (y - 0.28) * 0.5;      /* flat underside */
+    if (z < -0.4) y *= 1 - 0.22 * (-z - 0.4);        /* frontal taper */
+    o.z = z; o.y = y;
+  }
+  var sh = { z: 0, y: 0 };
+  function fBrain(idx, t, o){
+    var u = idx / N;
+    var s = pts[idx].seed;
+    var jx = Math.sin(s * 37.7), jy = Math.sin(s * 17.3 + 2.1);
+    var a, p, z0, y0, dx;
+
+    if (u < 0.20) {
+      /* dotted silhouette, gently corrugated like the folds it contains */
+      p = u / 0.20;
+      a = p * Math.PI * 2;
+      brainShell(a, sh);
+      var m = 1 + 0.030 * Math.cos(a * 9 + 0.7) + 0.008 * Math.sin(t * 0.8 + s * 5);
+      z0 = sh.z * m; y0 = sh.y * m;
+      dx = 0.07;
+    } else if (u < 0.75) {
+      /* fold-bands: nested wandering loops that echo the silhouette */
+      var v = (u - 0.20) / 0.55;
+      var band = Math.floor(Math.sqrt(v) * 7);
+      if (band > 6) band = 6;
+      var lo = (band / 7) * (band / 7), hi = ((band + 1) / 7) * ((band + 1) / 7);
+      p = (v - lo) / (hi - lo);
+      a = p * Math.PI * 2 + band * 0.9 + t * 0.03;
+      var f = 0.24 + band * 0.105;
+      f += 0.05 * Math.sin(p * Math.PI * 2 * (2 + (band % 3)) + band * 2.4 + t * 0.05)
+         + 0.012 * jy;
+      brainShell(a, sh);
+      z0 = sh.z * f; y0 = sh.y * f;
+      dx = 0.15;
+    } else if (u < 0.94) {
+      /* cerebellum: four nested arcs tucked under the back */
+      var vc = (u - 0.75) / 0.19;
+      var arc = Math.floor(vc * 4);
+      if (arc > 3) arc = 3;
+      p = vc * 4 - arc;
+      var ca = -0.5 + p * 2.6;
+      var cr = (0.10 + arc * 0.068) * (1 + 0.02 * Math.sin(t * 0.7 + arc));
+      z0 = 0.70 + Math.cos(ca) * cr + 0.008 * jx;
+      y0 = 0.47 + Math.sin(ca) * cr * 0.66;
+      dx = 0.05;
+    } else {
+      /* brainstem: a short dotted curve dropping from the underside */
+      p = (u - 0.94) / 0.06;
+      z0 = 0.42 + p * 0.14 + 0.03 * Math.sin(p * 4 + t * 0.4);
+      y0 = 0.44 + p * 0.36;
+      dx = 0.04;
+    }
+    o.x = jx * dx;
+    o.y = y0 + jy * 0.012;
+    o.z = z0;
+  }
+
+  /* --- formation 4: tilted ring (the ledger) --- */
+  function fRing(idx, t, o){
+    var a = (idx / N) * Math.PI * 2 + t * 0.12;
+    var rr = 0.88 + 0.12 * Math.sin(pts[idx].seed * 7 + t);
+    o.x = Math.cos(a) * rr;
+    o.y = Math.sin(a) * rr * 0.38 + 0.12 * Math.sin(pts[idx].seed * 3 + t * 1.3);
+    o.z = Math.sin(a) * rr * 0.92;
+  }
+
+  var forms = [fSphere, fWave, fNet, fBrain, fRing];
+  var form = 0;
+  var netW = 0;
+  var rotY = 0.4, rotX = -0.12;
+  var msx = 0, msy = 0;
+  var mpx = -9999, mpy = -9999;
+  var cX = 0.5; /* eased projection-center (fraction of W), per-formation */
+
+  function render(t){
+    /* eased pointer */
+    if (ptr.active) {
+      msx += (ptr.nx - msx) * 0.06;
+      msy += (ptr.ny - msy) * 0.06;
+      mpx += (ptr.x - mpx) * 0.2;
+      mpy += (ptr.y - mpy) * 0.2;
+      if (mpx < -5000) { mpx = ptr.x; mpy = ptr.y; }
+    }
+    /* per-formation presentation: the ring (ledger) opens face-on under a
+       slow orbit instead of drifting edge-on into a diagonal streak */
+    var targetRy, targetRx;
+    if (form === 4) {
+      targetRy = t * 0.02 + msx * 0.2;
+      targetRx = -0.55 + msy * 0.12;
+    } else if (form === 3) {
+      /* the cortex holds its profile — the recognizable silhouette —
+         swaying gently instead of spinning */
+      targetRy = 1.45 + Math.sin(t * 0.10) * 0.25 + msx * 0.3;
+      targetRx = 0.14 + msy * 0.12;
+    } else {
+      targetRy = t * 0.07 + msx * 0.45 + 0.4;
+      targetRx = -0.12 + msy * 0.22;
+    }
+    rotY += (targetRy - rotY) * 0.05;
+    rotX += (targetRx - rotX) * 0.05;
+    /* the cortex frames right of the experience column; ring frames right of
+       the ledger's value columns; everything else stays centered */
+    var cxT = form === 3 ? 0.69 : form === 4 ? 0.68 : 0.5;
+    cX += (cxT - cX) * 0.03;
+    netW += ((form === 2 ? 1 : 0) - netW) * 0.05;
+
+    ctx.clearRect(0, 0, W, H);
+    var cy0 = Math.cos(rotY), sy0 = Math.sin(rotY);
+    var cx0 = Math.cos(rotX), sx0 = Math.sin(rotX);
+    var scale = Math.min(W, H) * 0.37;
+    var f = forms[form];
+    var j;
+
+    for (j = 0; j < N; j++) {
+      var p = pts[j];
+      f(j, t, tmp);
+      p.x += (tmp.x - p.x) * 0.05;
+      p.y += (tmp.y - p.y) * 0.05;
+      p.z += (tmp.z - p.z) * 0.05;
+
+      var x1 = p.x * cy0 + p.z * sy0;
+      var z1 = -p.x * sy0 + p.z * cy0;
+      var y1 = p.y * cx0 - z1 * sx0;
+      var z2 = p.y * sx0 + z1 * cx0;
+
+      var pers = 2.4 / (2.4 + z2);
+      var sx = W * cX + x1 * scale * pers;
+      var sy = H * 0.5 + y1 * scale * pers;
+
+      /* cursor repulsion in screen space */
+      var dx = sx - mpx, dy = sy - mpy;
+      var d2 = dx * dx + dy * dy;
+      if (d2 < 19600 && d2 > 1) {
+        var d = Math.sqrt(d2);
+        var push = 1 - d / 140;
+        sx += dx / d * push * push * 44;
+        sy += dy / d * push * push * 44;
+      }
+      SX[j] = sx; SY[j] = sy;
+
+      var depth = (z2 + 1.3) / 2.6;
+      if (depth < 0) depth = 0; else if (depth > 1) depth = 1;
+      var ci = Math.min(9, (depth * 10) | 0);
+      ctx.globalAlpha = 0.85 - depth * 0.62;
+      ctx.fillStyle = palette[ci];
+      var sz = 2.2 * pers - depth;
+      if (sz < 0.7) sz = 0.7;
+      ctx.fillRect(sx, sy, sz, sz);
+    }
+
+    /* network edges, faded in only during the network chapter */
+    if (netW > 0.02) {
+      ctx.globalAlpha = netW * 0.15;
+      ctx.strokeStyle = '#8BE8D2';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (j = 0; j < edges.length; j++) {
+        var a = edges[j][0], b = edges[j][1];
+        var ddx = SX[a] - SX[b], ddy = SY[a] - SY[b];
+        if (ddx * ddx + ddy * ddy > 72900) continue;
+        ctx.moveTo(SX[a], SY[a]);
+        ctx.lineTo(SX[b], SY[b]);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* the rAF loop is kicked off lazily — from the preloader's onComplete /
+     safety timeout — so the heaviest canvas work never runs while the
+     opaque preloader hides every pixel of it */
+  var fieldRunning = false;
+  function startFieldLoop(){
+    if (fieldRunning || reduced) return;
+    fieldRunning = true;
+    (function loop(now){
+      requestAnimationFrame(loop);
+      if (document.hidden) return;
+      render(now / 1000);
+    })(0);
+  }
+
+  if (reduced) {
+    /* static single frame: quiet sphere, no loop */
+    for (i = 0; i < N; i++) {
+      fSphere(i, 0, tmp);
+      pts[i].x = tmp.x; pts[i].y = tmp.y; pts[i].z = tmp.z;
+    }
+    render(0);
+    window.addEventListener('resize', function(){ resize(); render(0); });
+  } else {
+    window.addEventListener('resize', resize);
+    /* no GSAP means no preloader timeline to hand off from: start now */
+    if (!hasGsap) startFieldLoop();
+  }
+
+  /* chapter transitions: each section hands the field its formation */
+  if (!reduced && hasST) {
+    document.querySelectorAll('[data-form]').forEach(function(sec){
+      var idx = parseInt(sec.getAttribute('data-form'), 10);
+      ScrollTrigger.create({
+        trigger: sec,
+        start: 'top 55%',
+        end: 'bottom 45%',
+        onEnter: function(){ form = idx; },
+        onEnterBack: function(){ form = idx; }
+      });
+    });
+  }
+})();
+</script>

@@ -17,6 +17,8 @@ interface Props {
   /** OG/Twitter share image (absolute or site-relative). */
   image?: string;
   noindex?: boolean;
+  /** Pages that carry their own header (the C2 world) opt out of SiteNav. */
+  nav?: boolean;
 }
 
 const {
@@ -25,6 +27,7 @@ const {
     'Hard technology lives or dies on the commercial reality around it, not the merit inside it. The road from idea to proven scale, worked from four seats.',
   image = '/og-image.jpg',
   noindex = false,
+  nav = true,
 } = Astro.props;
 
 // Canonical + absolute OG image resolved against the configured `site`.
@@ -57,7 +60,7 @@ const ogImage = new URL(image, Astro.site ?? Astro.url).href;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteNav />
+    {nav && <SiteNav />}
     <slot />
   </body>
 </html>

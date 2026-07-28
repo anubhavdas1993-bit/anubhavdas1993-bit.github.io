@@ -1,0 +1,74 @@
+---
+// Global HTML shell for the C2 pages (dark cinematic world, aurora teal,
+// Cormorant Garamond + JetBrains Mono).
+//
+// Deliberately does NOT pull in global.css or SiteNav: C2 is a self-contained
+// design system with its own reset, its own tokens and its own header. Sharing
+// the warm-amber base would fight it. See Base.astro for the older amber world,
+// still used by the writing article and the 404.
+//
+// Fonts are self-hosted like everywhere else on this site: no third-party CDN,
+// GDPR-friendly for an EU site. The prototypes loaded these off Google Fonts;
+// the weights below are exactly the ones those pages requested.
+import '@fontsource/cormorant-garamond/300.css';
+import '@fontsource/cormorant-garamond/300-italic.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/jetbrains-mono/400.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Social title, when it should read differently from the page title. */
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: string;
+  /** OG/Twitter share image (absolute or site-relative). */
+  image?: string;
+}
+
+const {
+  title,
+  description,
+  ogTitle,
+  ogDescription,
+  ogType = 'website',
+  image = '/og-image.jpg',
+} = Astro.props;
+
+// Canonical + absolute OG image resolved against the configured `site`.
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const ogImage = new URL(image, Astro.site ?? Astro.url).href;
+const socialTitle = ogTitle ?? title;
+const socialDescription = ogDescription ?? description;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={socialDescription} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={socialDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
