@@ -1,12 +1,13 @@
 ---
-// Shared footer for the sub-pages (Work / Writing / Contact).
-// The landing has its own bespoke footer inside TheRoad.astro.
+// Shared footer for the Markdown reading pages and the 404. The C2 pages carry
+// their own footers. Links point at the homepage sections, since Work, Writing
+// and Contact are now sections of it rather than standalone routes.
 const email = 'anubhavdas1993@gmail.com';
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/work', label: 'Work' },
-  { href: '/writing', label: 'Writing' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/the-road', label: 'The Road' },
+  { href: '/#writing', label: 'Writing' },
+  { href: '/#contact', label: 'Contact' },
 ];
 ---
 <footer class="site-footer">

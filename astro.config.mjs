@@ -15,5 +15,7 @@ export default defineConfig({
     '/work': '/#systems',
     '/writing': '/#writing',
     '/contact': '/#contact',
+    // the essay's slug lost its date prefix when it got a card on the homepage
+    '/writing/2026-06-energy-sovereignty': '/writing/energy-sovereignty',
   },
 });

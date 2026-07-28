@@ -1,7 +1,44 @@
-# DESIGN.md — "The Road" design system (locked)
+# DESIGN.md — the design systems
 
-The single source of visual truth. Reference build: `prototypes/01-valley/the-road.html` (approved).
-Every page inherits this system. Amber restraint is a hard law, not a preference.
+The site runs **two** systems. Read this section before either.
+
+## C2 (governing) — dark cinematic
+
+C2 is what a visitor sees. It covers the homepage, The Road, the crisis-surcharge
+article, the Markdown posts and the 404. Reference builds are the standalone
+prototypes `c2-the-machine.html` and `the-road.html` in the workshop repo; the
+Astro pages are ported from them verbatim, so **the prototype is the source of
+visual truth and the `.astro` file follows it**, never the other way round.
+
+The locks:
+
+```
+--ink      #05060B   cool near-black, the world
+--paper    #EAE7DE   off-white body text
+--accent   #8BE8D2   aurora teal, the ONLY accent
+--serif    Cormorant Garamond (300/400/500 + italics)
+--mono     JetBrains Mono (400)
+```
+
+- **One theme.** No light mode, no per-section palette shifts.
+- **All-sharp.** `border-radius: 0` everywhere. No exceptions, including the favicon.
+- **Teal is the accent and nothing else is.** It carries the italic display word, the
+  micro-rules, hover states and the orb. It is never a background or a button fill.
+- **The orb is the signature.** A live canvas particle field sits behind every C2 page;
+  reading pages get a quiet corner of it (`components/C2Skin.astro`).
+- **No third-party runtime.** Self-hosted fonts, npm-bundled GSAP/Lenis, no trackers,
+  no cookies, no external player chrome.
+
+## The amber world (substrate)
+
+Everything below describes the earlier warm-amber system. It is no longer what the
+site looks like, but it has not been deleted: it still supplies the layout, prose
+rhythm and scoped styles underneath the reading pages, which `C2Skin.astro` then
+re-tokenises into C2. So when the sections below say `--amber`, on a live page that
+value resolves to teal `#8BE8D2` and `--serif` resolves to Cormorant.
+
+Treat it as the substrate spec, not the visual truth. Reference build:
+`prototypes/01-valley/the-road.html` (superseded).
 
 ## The one law: amber lives in EXACTLY three places
 `--amber #F5A623` may appear only as:
@@ -67,9 +104,11 @@ On mobile the road is hidden — mobile stays clean and legible.
   keeps a graceful fallback (a warm graded gradient panel) so a failed image never shows a broken icon.
 
 ## Content architecture (maintainability)
-- Editable content lives in `src/content/**` collections (`experience`, `projects`, `site`, `writing`) as Markdown + frontmatter.
-- The landing's locked narrative is the deliberate exception: it stays in `src/lib/road.ts` (handle with care, not casual edits).
+- Markdown posts live in `src/content/writing/` and render through `writing/[...slug].astro`.
+- The C2 pages are hand-authored, not content-driven. Their copy lives in the prototype
+  and reaches the site by re-porting. `src/lib/road.ts` held the old landing narrative
+  and was retired with the amber landing; its copy survives inside `the-road.html`.
 
-## Bans (in addition to the amber law)
-No em/en dashes · no dollar/deal figures · no CTA language · no side-stripe borders · no gradient text · amber never leaks
-outside its three homes.
+## Bans (both systems)
+No em/en dashes · no dollar/deal figures · no CTA language · no side-stripe borders ·
+no gradient text · the accent never leaks outside its homes · no third-party CDN at runtime.

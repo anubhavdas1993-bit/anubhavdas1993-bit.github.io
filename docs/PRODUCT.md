@@ -14,8 +14,10 @@
 - **No deal/dollar figures anywhere.** Experience is shown by scope, never by amount.
 - **No em dashes or en dashes** in copy (hairline markers / commas instead).
 - **No CTA-speak** ("Get in touch!", "Let's chat"). The tone is quiet and confident.
-- Copy on the landing is **LOCKED and verbatim** — it lives in `src/lib/road.ts` / the approved `prototypes/01-valley/the-road.html` and changes only deliberately.
+- Copy on the C2 pages is **LOCKED and verbatim** — it lives in the standalone prototypes (`c2-the-machine.html`, `the-road.html`) in the workshop repo and reaches the site by re-porting, never by editing the `.astro` file directly.
 
-**Pages (target):** Landing ("The Road") · Work (experience, recruiter-clear) · Writing (blog) · Contact. Connected by a global nav.
+**Pages:** the homepage ("The Machine") is a one-pager carrying systems, experience, writing and contact as sections. The Road is its own route. Writing pieces get their own pages. `/work`, `/writing` and `/contact` survive as redirects into the matching homepage section.
 
-**Tech / hosting:** Static Astro, deployed free to GitHub Pages (public repo, root user page `<username>.github.io`). Editable content lives in Astro Content Collections so profile/blog updates are one-file edits. See `DESIGN.md` for the locked visual system.
+**Note on the narrative:** the four-seat road story is still the spine of the argument, but since the C2 redesign it lives on `/the-road` rather than on the landing. The homepage opens on the work itself.
+
+**Tech / hosting:** Static Astro, deployed free to GitHub Pages (public repo, root user page `<username>.github.io`). Markdown posts live in Astro Content Collections; the C2 pages are hand-authored. See `DESIGN.md` for both visual systems and which one governs.

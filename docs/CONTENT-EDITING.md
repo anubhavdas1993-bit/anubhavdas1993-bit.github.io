@@ -32,13 +32,17 @@ Write your post here as normal paragraphs.
 
 ## A subheading
 
-> A line starting with a > becomes an amber pull-quote.
+> A line starting with a > becomes a teal pull-quote.
 ```
 
-5. Click **Commit changes**. Done — it appears on your Writing page.
+5. Click **Commit changes**. The post goes live at `/writing/<filename>` in about two minutes.
+
+> **One extra step now:** the homepage's Writing section is hand-built, so a new post does
+> not appear there on its own. To feature it, add a card for it in the prototype's writing
+> grid and re-port. Without that the post is live but only reachable by its direct link.
 
 > There's a ready-made copy at `src/content/writing/_template.md` you can duplicate.
-> An example post already lives there (`2026-06-energy-sovereignty.md`) that you can copy, edit, or delete.
+> A real post lives alongside it (`energy-sovereignty.md`) you can use as a worked example.
 >
 > **Two kinds of post:** simple text essays are Markdown files here in `src/content/writing/` (easy, no coding).
 > Rich data articles with custom charts (like "The math behind the crisis-surcharge") are hand-built pages in
@@ -63,19 +67,29 @@ an `order:` number (lower numbers show first, so `order: 1` is most recent).
 
 ---
 
-## ✉️ Change contact details or page intros
+## ✉️ Change contact details, experience or homepage copy
 
-- **Contact links + email:** `src/pages/contact.astro` (near the top, the `email` and `channels`).
-- **Page intros** (the big line under each page title): the `masthead__dek` text in
-  `src/pages/work.astro`, `src/pages/writing/index.astro`, `src/pages/contact.astro`.
-- **Education & "Beyond the desk":** the lists near the top of `src/pages/work.astro`.
+All of this now lives **on the homepage**, which is hand-built rather than assembled
+from Markdown. Its copy has a source of truth outside this repo: the standalone
+prototype `prototypes/c2-the-machine.html` in the portfolio workshop folder.
+
+Edit the prototype, re-port it, and push. Editing `src/pages/index.astro` directly
+works but puts the two out of sync, which is how the site drifts from its design. If
+you're not re-porting, ask for help rather than hand-editing that file.
+
+The same applies to `/the-road` and its prototype `the-road.html`.
 
 ---
 
-## 🖼️ Swap the homepage photos
+## 🖼️ Swap The Road's photos
 
 Run `node scripts/optimize-images.mjs` locally to regenerate the optimized images in
 `public/road/`, or replace the `.webp` files there directly (keep the same file names).
+
+## 🔗 Regenerate the link-preview card
+
+`node scripts/make-og.mjs` re-renders `public/og-image.jpg` from `scripts/og-card.html`.
+Run it if your title, firm or the site URL changes.
 
 ---
 
@@ -83,7 +97,7 @@ Run `node scripts/optimize-images.mjs` locally to regenerate the optimized image
 
 These are code, not content. Editing them can break the build:
 
-- `src/lib/road.ts` — the homepage narrative. It's deliberately kept as code; change it carefully.
+- `src/pages/index.astro` and `src/pages/the-road.astro` — ported files, see above.
 - Anything ending in `.astro`, `.ts`, `.css`, `.js`, or `astro.config.mjs`.
 
 ## 3 rules that keep the site from breaking

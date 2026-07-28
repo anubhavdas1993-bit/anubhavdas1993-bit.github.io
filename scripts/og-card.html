@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#05060B; --paper:#EAE7DE; --accent:#8BE8D2;
+    --dim:rgba(234,231,222,.62); --faint:rgba(234,231,222,.40);
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ width:1200px; height:630px; overflow:hidden; }
+  body{ background:var(--ink); color:var(--paper); position:relative; }
+
+  #orb{ position:absolute; inset:0; z-index:0; }
+
+  /* vignette + grain, same treatment as the page */
+  .vignette{
+    position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:
+      radial-gradient(ellipse 120% 92% at 62% 48%, transparent 44%, rgba(5,6,11,.86) 100%),
+      linear-gradient(to right, rgba(5,6,11,.94) 22%, rgba(5,6,11,.30) 58%, transparent 78%);
+  }
+  .grain{
+    position:absolute; inset:0; z-index:2; pointer-events:none; opacity:.16;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  }
+
+  .wrap{ position:relative; z-index:3; height:100%; padding:74px 84px; display:flex; flex-direction:column; justify-content:center; }
+
+  .kicker{ display:flex; align-items:center; gap:20px; margin-bottom:34px; }
+  .kicker .rule{ width:76px; height:1px; background:var(--accent); flex-shrink:0; }
+  .kicker span{ font-family:var(--mono); font-size:15px; letter-spacing:.26em; text-transform:uppercase; color:var(--dim); }
+
+  .name{ font-family:var(--serif); font-weight:300; font-size:158px; line-height:.90; letter-spacing:-.022em; }
+  .name em{ font-style:italic; font-weight:300; color:var(--accent); display:block; }
+
+  .foot{ margin-top:44px; display:flex; align-items:center; gap:18px; font-family:var(--mono); font-size:15px; letter-spacing:.2em; text-transform:uppercase; color:var(--faint); }
+  .foot b{ font-weight:400; color:var(--dim); }
+  .foot i{ font-style:normal; color:var(--accent); }
+</style>
+</head>
+<body>
+<canvas id="orb" width="1200" height="630"></canvas>
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<div class="wrap">
+  <div class="kicker"><span class="rule"></span><span>Climate-tech &amp; deep-tech investor &times; AI</span></div>
+  <h1 class="name">Anubhav<em>Das</em></h1>
+  <div class="foot"><b>Zaffra</b><i>&middot;</i><b>Berlin</b><i>&middot;</i><b>anubhavdas1993-bit.github.io</b></div>
+</div>
+
+<script>
+/* the homepage orb, held at one frame: golden-angle sphere, teal to indigo by depth */
+(function(){
+  var c = document.getElementById('orb'), ctx = c.getContext('2d');
+  var W = 1200, H = 630, N = 2200, GOLD = Math.PI * (3 - Math.sqrt(5));
+  var palette = [];
+  for (var i = 0; i < 10; i++){
+    var k = i/9;
+    palette.push('rgb(' + Math.round(139+(123-139)*k) + ',' + Math.round(232+(135-232)*k) + ',' + Math.round(210+(255-210)*k) + ')');
+  }
+  var t = 2.35;                                  // a frame chosen for an open, legible face
+  var cy0 = Math.cos(t*0.05+0.4), sy0 = Math.sin(t*0.05+0.4);
+  var cx0 = Math.cos(-0.14), sx0 = Math.sin(-0.14);
+  var scale = 268, ox = W*0.735, oy = H*0.47;
+  for (var j = 0; j < N; j++){
+    var kk = (j+0.5)/N, phi = Math.acos(1-2*kk), th = GOLD*j + t*0.06;
+    var r = 1 + 0.03*Math.sin(t*1.1+j);
+    var x = r*Math.sin(phi)*Math.cos(th), y = r*Math.cos(phi), z = r*Math.sin(phi)*Math.sin(th);
+    var x1 = x*cy0 + z*sy0, z1 = -x*sy0 + z*cy0;
+    var y1 = y*cx0 - z1*sx0, z2 = y*sx0 + z1*cx0;
+    var pers = 2.4/(2.4+z2), sx = ox + x1*scale*pers, sy = oy + y1*scale*pers;
+    var depth = (z2+1.3)/2.6; if (depth<0) depth=0; else if (depth>1) depth=1;
+    ctx.globalAlpha = (0.92 - depth*0.62) * 0.86;
+    ctx.fillStyle = palette[Math.min(9,(depth*10)|0)];
+    var sz = 3.0*pers - depth*1.1; if (sz < 0.8) sz = 0.8;
+    ctx.fillRect(sx, sy, sz, sz);
+  }
+  ctx.globalAlpha = 1;
+  document.documentElement.setAttribute('data-orb-ready', '1');
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,11 @@
 ---
+// Markdown posts from the writing collection. The prose layout below was built
+// in the warm-amber world and still holds; <C2Skin /> moves it into C2, so every
+// var(--amber) home on this page (the reading thread, the pull-quote) comes out
+// aurora teal and the body sets in Cormorant.
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import C2Skin from '../../components/C2Skin.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 
 export async function getStaticPaths() {
@@ -12,12 +17,13 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Base title={`${post.data.title} · Anubhav Das`} description={post.data.dek}>
+<Base title={`${post.data.title} · Anubhav Das`} description={post.data.dek} nav={false}>
+  <C2Skin />
   <div class="progress" id="progress" aria-hidden="true"></div>
 
   <main id="main" class="article page-enter">
     <article class="prose-wrap">
-      <a class="back" href="/writing">Writing</a>
+      <a class="back" href="/#writing">Writing</a>
       <header class="art-head">
         <p class="art-date">{fmt(post.data.date)}{post.data.readingMinutes ? ` · ${post.data.readingMinutes} min read` : ''}</p>
         <h1 class="art-title">{post.data.title}</h1>
@@ -33,8 +39,8 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 </Base>
 
 <style>
-  /* the amber reading-progress thread (an amber home on this page) */
-  .progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: var(--z-nav); background: var(--amber); box-shadow: 0 0 10px rgba(245,166,35,.6); }
+  /* the reading-progress thread (an accent home on this page) */
+  .progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: var(--z-nav); background: var(--amber); box-shadow: 0 0 10px rgba(139,232,210,.55); }
 
   .article { padding-top: clamp(104px, 15vh, 168px); padding-inline: var(--gut); }
   .prose-wrap { max-width: 40rem; margin: 0 auto; }
