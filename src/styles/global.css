@@ -28,7 +28,17 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--ink); }
+html {
+  -webkit-text-size-adjust: 100%;
+  /* without this iOS boosts some blocks and not others after a rotation,
+     and the serif-against-mono hierarchy stops holding */
+  text-size-adjust: 100%;
+  /* every page on this stylesheet is rendered dark (the amber world here, or
+     the cool C2 world once C2Skin overrides the tokens) */
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  background: var(--ink);
+}
 body {
   background: var(--ink);
   color: var(--paper);

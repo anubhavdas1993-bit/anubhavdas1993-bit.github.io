@@ -189,8 +189,10 @@ import C2 from '../layouts/C2.astro';
   --bg: #05060B;
   --panel: rgba(10, 12, 19, .86);
   --ink: #EAE7DE;
-  --dim: rgba(234, 231, 222, .56);
-  --faint: rgba(234, 231, 222, .5);
+  --dim: rgba(234, 231, 222, .62);   /* 6.47:1 on #05060B */
+  --faint: rgba(234, 231, 222, .58); /* 5.75:1 on #05060B. Was .5, which measured
+                                        4.49:1 and did not clear AA despite the
+                                        old comment here claiming it did. */
   --line: rgba(234, 231, 222, .13);
   --accent: #8BE8D2;
   --accent-40: rgba(139, 232, 210, .4);
@@ -204,7 +206,14 @@ import C2 from '../layouts/C2.astro';
   --track-wide: .28em;
 }
 *, *::before, *::after{ margin:0; padding:0; box-sizing:border-box; }
-html{ scroll-behavior:auto; }
+html{
+  scroll-behavior:auto;
+  color-scheme: dark;
+  /* without this iOS boosts some blocks and not others after a rotation,
+     and the serif-against-mono hierarchy stops holding */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 html, body{ background: var(--bg); }
 body{
   color: var(--ink);
@@ -418,8 +427,24 @@ section{ position: relative; }
   .road-rail{ display: none; }
 }
 @media (max-width: 767px){
-  .stage{ min-height: 100vh; min-height: 100dvh; padding: 6rem 0; }
+  .stage{ min-height: 100vh; min-height: 100dvh; padding-block: 6rem; }
   .stage-panel, .stage:nth-of-type(even) .stage-panel{ max-width: 100%; }
+  /* the panel is full width on a phone, so the scrim dips in the middle where
+     no text sits and comes back up at both ends where characters actually land */
+  .stage::before{
+    background: linear-gradient(to right, rgba(5,6,11,.90) 0%, rgba(5,6,11,.80) 45%, rgba(5,6,11,.74) 80%, rgba(5,6,11,.80) 96%, rgba(5,6,11,.84) 100%);
+  }
+  .stage:nth-of-type(even)::before{
+    background: linear-gradient(to left, rgba(5,6,11,.90) 0%, rgba(5,6,11,.80) 45%, rgba(5,6,11,.74) 80%, rgba(5,6,11,.80) 96%, rgba(5,6,11,.84) 100%);
+  }
+}
+
+/* 768 to 1024: the phone query does not fire, and the 80ch cap resolves to
+   roughly 650px, so an 820px tablet is already effectively full width.
+   Narrow the panel instead so the desktop gradient's 68% stop still clears it.
+   Capped in rem, not ch, so it does not reflow when the webfont swaps in. */
+@media (min-width: 768px) and (max-width: 1024px){
+  .stage-panel{ max-width: 24rem; }
 }
 
 /* ---------- reduced motion ---------- */
@@ -672,11 +697,20 @@ section{ position: relative; }
   var canvas = document.getElementById('field');
   var ctx = canvas.getContext('2d');
   var W = 0, H = 0, DPR = 1;
+  /* Measure the element, not the window. #field is position:fixed inset:0, so
+     its box resolves against the large viewport while window.innerHeight
+     reports the small one while the toolbar is showing. Sizing the buffer from
+     the window stretched the bitmap into the box and turned the sphere into an
+     egg. Measuring the element makes buffer and box agree by construction. */
   function resize(){
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
+    var r = canvas.getBoundingClientRect();
+    var w = Math.round(r.width), h = Math.round(r.height);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (w === W && h === H && dpr === DPR) return false; /* iOS fires this on every toolbar transition */
+    W = w; H = h; DPR = dpr;
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return true;
   }
   resize();
 
@@ -851,7 +885,11 @@ section{ position: relative; }
       targetRy = t * 0.07 + msx * 0.45 + 0.4; targetRx = -0.12 + msy * 0.22;
     }
     rotY += (targetRy - rotY) * 0.05; rotX += (targetRx - rotX) * 0.05;
-    var cxT = form === 3 ? 0.69 : form === 4 ? 0.68 : 0.5;
+    /* the 0.69 and 0.68 offsets frame the orb right of the experience column
+       on the homepage layout this file was copied from. Below 900px that
+       column does not exist here either: .road-rail is hidden, so the offset
+       pushes the formation off the glass. Centre it instead. */
+    var cxT = W < 900 ? 0.5 : (form === 3 ? 0.69 : form === 4 ? 0.68 : 0.5);
     cX += (cxT - cX) * 0.03;
     netW += ((form === 2 ? 1 : 0) - netW) * 0.05;
 
@@ -921,8 +959,12 @@ section{ position: relative; }
     for (i = 0; i < N; i++) { fRoad(i, 0, tmp); pts[i].x = tmp.x; pts[i].y = tmp.y; pts[i].z = tmp.z; }
     rotX = 0.25;
     render(0);
-    window.addEventListener('resize', function(){ resize(); render(0); });
+    /* ResizeObserver covers box changes, including the iOS toolbar case; the window
+       listener covers a devicePixelRatio change that leaves the box identical. */
+    new ResizeObserver(function(){ if (resize()) render(0); }).observe(canvas);
+    window.addEventListener('resize', function(){ if (resize()) render(0); });
   } else {
+    new ResizeObserver(function(){ resize(); }).observe(canvas);
     window.addEventListener('resize', resize);
     if (!hasGsap) startFieldLoop();
   }

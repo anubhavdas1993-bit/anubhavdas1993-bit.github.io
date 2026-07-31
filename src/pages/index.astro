@@ -288,14 +288,22 @@ import C2 from '../layouts/C2.astro';
   --bg: #05060B;
   --panel: rgba(10, 12, 19, .86); /* opaque enough to skip backdrop-filter over the live canvas */
   --ink: #EAE7DE;
-  --dim: rgba(234, 231, 222, .56);
-  --faint: rgba(234, 231, 222, .5); /* ~4.8:1 on #05060B — WCAG AA for the 10px mono labels */
+  --dim: rgba(234, 231, 222, .62);   /* 6.47:1 on #05060B */
+  --faint: rgba(234, 231, 222, .58); /* 5.75:1 on #05060B. Was .5, which measured
+                                        4.49:1 and did not clear AA despite the
+                                        old comment here claiming it did. */
   --line: rgba(234, 231, 222, .13);
   --accent: #8BE8D2;
   --accent-40: rgba(139, 232, 210, .4);
   --accent-55: rgba(139, 232, 210, .55);
   --serif: "Cormorant Garamond", Georgia, serif;
   --mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  /* Five running-copy rules hard-code rem values that disagree with each other
+     for no stated reason (1rem, 1.02rem, 1.08rem, 1.08rem, 1.1rem) and do not
+     scale at all, so a phone gets 16px of a serif whose x-height is about
+     0.43em against Georgia's 0.48. One token, floored at 17px for the phone
+     and ceilinged at the largest value already in use so desktop holds. */
+  --fs-body: clamp(17px, 1rem + 0.3vw, 17.6px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   /* micro-type scale: two mono sizes (10/11px), three trackings */
   --track-tight: .06em;
@@ -303,7 +311,14 @@ import C2 from '../layouts/C2.astro';
   --track-wide: .28em;
 }
 *, *::before, *::after{ margin:0; padding:0; box-sizing:border-box; }
-html{ scroll-behavior:auto; }
+html{
+  scroll-behavior:auto;
+  color-scheme: dark;
+  /* without this iOS boosts some blocks and not others after a rotation,
+     and the serif-against-mono hierarchy stops holding */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 html, body{ background: var(--bg); }
 body{
   color: var(--ink);
@@ -512,7 +527,7 @@ section{ position: relative; }
 @keyframes mq{ to{ transform: translateX(-50%); } }
 
 /* ---------- about ---------- */
-.about{ padding: clamp(7rem, 14vh, 11rem) 0; }
+.about{ padding-block: clamp(7rem, 14vh, 11rem); }
 .about-grid{
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(2.5rem, 6vw, 6rem);
@@ -542,7 +557,7 @@ section{ position: relative; }
 }
 
 /* ---------- experience ---------- */
-.experience{ padding: clamp(7rem, 14vh, 11rem) 0; }
+.experience{ padding-block: clamp(7rem, 14vh, 11rem); }
 .experience .h-section{ margin-top: 1.4rem; max-width: 22ch; }
 .xp-list{ margin-top: 4rem; }
 .xp{
@@ -563,7 +578,7 @@ section{ position: relative; }
 .xp .role em{ font-style: italic; color: var(--dim); }
 .xp .blurb{
   margin-top: .7rem; color: var(--dim); max-width: 66ch;
-  font-size: 1.08rem;
+  font-size: var(--fs-body);
 }
 .xp .blurb strong{ font-weight: 500; color: var(--ink); }
 .edu{
@@ -575,7 +590,7 @@ section{ position: relative; }
 }
 .edu .mono-label{ padding-top: .35rem; }
 .edu-rows p{
-  color: var(--dim); font-size: 1.08rem; max-width: 66ch;
+  color: var(--dim); font-size: var(--fs-body); max-width: 66ch;
 }
 .edu-rows p + p{ margin-top: .8rem; }
 .edu-rows strong{ font-weight: 500; color: var(--ink); }
@@ -593,10 +608,10 @@ section{ position: relative; }
 .work-intro .h-section{ margin-top: 1.4rem; }
 .work-intro p{
   margin-top: 1.6rem; max-width: 34ch;
-  color: var(--dim); font-size: 1.1rem;
+  color: var(--dim); font-size: var(--fs-body);
 }
 /* ---------- capabilities ---------- */
-.caps{ padding: clamp(7rem, 14vh, 11rem) 0; }
+.caps{ padding-block: clamp(7rem, 14vh, 11rem); }
 .caps-grid{
   display: grid; grid-template-columns: 1fr 1fr;
   gap: clamp(2.5rem, 6vw, 6rem);
@@ -620,7 +635,7 @@ section{ position: relative; }
 .tags span:hover{ color: var(--ink); border-color: var(--accent-40); }
 
 /* ---------- writing ---------- */
-.writing{ padding: clamp(7rem, 14vh, 11rem) 0; }
+.writing{ padding-block: clamp(7rem, 14vh, 11rem); }
 .writing .h-section{ margin-top: 1.4rem; max-width: 18ch; }
 .wr-grid{
   margin-top: 4rem;
@@ -649,7 +664,7 @@ a.wr-card:hover{ border-color: var(--accent); }
   margin: 1.2rem 0 .8rem;
 }
 .wr-card p{
-  color: var(--dim); font-size: 1.02rem; max-width: 46ch;
+  color: var(--dim); font-size: var(--fs-body); max-width: 46ch;
 }
 .wr-read{
   margin-top: auto; padding-top: 1.6rem;
@@ -676,7 +691,7 @@ a.wr-card:hover .wr-read .arr{ transform: translateX(6px); }
   font-family: var(--serif); font-weight: 400; font-style: italic;
   font-size: 1.3rem; margin-bottom: .6rem;
 }
-.beyond-item p{ color: var(--dim); font-size: 1rem; max-width: 40ch; }
+.beyond-item p{ color: var(--dim); font-size: var(--fs-body); max-width: 40ch; }
 
 /* ---------- contact / footer ---------- */
 .contact{
@@ -722,6 +737,13 @@ a.wr-card:hover .wr-read .arr{ transform: translateX(6px); }
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
   font-family: var(--mono); font-size: 10px; letter-spacing: var(--track-mid);
   text-transform: uppercase; color: var(--faint);
+}
+
+/* The wide-tracked 10px mono label is a signature of the system, but at .28em
+   each 6px glyph gets 2.8px of air. Keep it from 601px up. These are the only
+   three selectors that carry --track-wide; everything else is already at .16em. */
+@media (max-width: 600px){
+  .mono-label, .mq-set, .pl-mono{ letter-spacing: .18em; }
 }
 
 /* ---------- responsive ---------- */
@@ -1061,12 +1083,21 @@ a.wr-card:hover .wr-read .arr{ transform: translateX(6px); }
   var ctx = canvas.getContext('2d');
   var W = 0, H = 0, DPR = 1;
 
+  /* Measure the element, not the window. #field is position:fixed inset:0, so
+     its box resolves against the large viewport while window.innerHeight
+     reports the small one while the toolbar is showing. Sizing the buffer from
+     the window stretched the bitmap into the box and turned the sphere into an
+     egg. Measuring the element makes buffer and box agree by construction. */
   function resize(){
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
+    var r = canvas.getBoundingClientRect();
+    var w = Math.round(r.width), h = Math.round(r.height);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (w === W && h === H && dpr === DPR) return false; /* iOS fires this on every toolbar transition */
+    W = w; H = h; DPR = dpr;
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    return true;
   }
   resize();
 
@@ -1269,7 +1300,10 @@ a.wr-card:hover .wr-read .arr{ transform: translateX(6px); }
     rotX += (targetRx - rotX) * 0.05;
     /* the cortex frames right of the experience column; ring frames right of
        the ledger's value columns; everything else stays centered */
-    var cxT = form === 3 ? 0.69 : form === 4 ? 0.68 : 0.5;
+    /* the 0.69 and 0.68 offsets frame the orb right of the experience column.
+       Below 900px that column does not exist: .about-grid and .xp are 1fr, so
+       the offset pushes the formation off the glass. Centre it instead. */
+    var cxT = W < 900 ? 0.5 : (form === 3 ? 0.69 : form === 4 ? 0.68 : 0.5);
     cX += (cxT - cX) * 0.03;
     netW += ((form === 2 ? 1 : 0) - netW) * 0.05;
 
@@ -1356,8 +1390,12 @@ a.wr-card:hover .wr-read .arr{ transform: translateX(6px); }
       pts[i].x = tmp.x; pts[i].y = tmp.y; pts[i].z = tmp.z;
     }
     render(0);
-    window.addEventListener('resize', function(){ resize(); render(0); });
+    /* ResizeObserver covers box changes, including the iOS toolbar case; the window
+       listener covers a devicePixelRatio change that leaves the box identical. */
+    new ResizeObserver(function(){ if (resize()) render(0); }).observe(canvas);
+    window.addEventListener('resize', function(){ if (resize()) render(0); });
   } else {
+    new ResizeObserver(function(){ resize(); }).observe(canvas);
     window.addEventListener('resize', resize);
     /* no GSAP means no preloader timeline to hand off from: start now */
     if (!hasGsap) startFieldLoop();
