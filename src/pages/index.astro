@@ -750,6 +750,11 @@ a.wr-card:hover .wr-read .arr{ transform: translateX(6px); }
    Desktop is untouched: this never fires above 600px. */
 @media (max-width: 600px){
   :root{ --fs-body: 19px; }
+  /* These three set their own size rather than consuming --fs-body, and their
+     clamp floors (17.6px, 18.4px, 17.6px) were tuned for desktop. Lift them to
+     match the running copy so the phone reads as one coherent size. */
+  .about-copy p, .contact-sub{ font-size: 19px; }
+  .hero-sub{ font-size: 19.5px; }
 }
 
 /* ---------- responsive ---------- */
