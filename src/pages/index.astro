@@ -298,12 +298,11 @@ import C2 from '../layouts/C2.astro';
   --accent-55: rgba(139, 232, 210, .55);
   --serif: "Cormorant Garamond", Georgia, serif;
   --mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
-  /* Five running-copy rules hard-code rem values that disagree with each other
-     for no stated reason (1rem, 1.02rem, 1.08rem, 1.08rem, 1.1rem) and do not
-     scale at all, so a phone gets 16px of a serif whose x-height is about
-     0.43em against Georgia's 0.48. One token, floored at 17px for the phone
-     and ceilinged at the largest value already in use so desktop holds. */
-  --fs-body: clamp(17px, 1rem + 0.3vw, 17.6px);
+  /* Five running-copy rules used to hard-code rem values that disagreed with
+     each other (1rem, 1.02rem, 1.08rem, 1.08rem, 1.1rem). This unifies them at
+     the largest of the five, so desktop holds exactly, and the phone override
+     below lifts them where the small x-height of the serif actually bites. */
+  --fs-body: 17.6px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   /* micro-type scale: two mono sizes (10/11px), three trackings */
   --track-tight: .06em;
@@ -744,6 +743,13 @@ a.wr-card:hover .wr-read .arr{ transform: translateX(6px); }
    three selectors that carry --track-wide; everything else is already at .16em. */
 @media (max-width: 600px){
   .mono-label, .mq-set, .pl-mono{ letter-spacing: .18em; }
+}
+
+/* Cormorant Garamond has an x-height around 0.43em against Georgia's 0.48,
+   so 17.6px of it reads like about 15px of a UI sans. Phones get more size.
+   Desktop is untouched: this never fires above 600px. */
+@media (max-width: 600px){
+  :root{ --fs-body: 19px; }
 }
 
 /* ---------- responsive ---------- */
