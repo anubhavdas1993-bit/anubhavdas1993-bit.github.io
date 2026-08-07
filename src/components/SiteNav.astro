@@ -11,7 +11,13 @@ const isHere = (href: string) => path === href;
 ---
 
 <header class="site-nav" id="site-nav" data-at-top="true">
-  <a class="site-nav__mark" href="/" aria-label="Anubhav Das, home">Anubhav Das</a>
+  <!-- `/` is the film, not a homepage. The old label said "home", which is true of the URL
+       and tells a reader nothing about the fact that clicking a name starts a forty-second
+       flight through 10,541 objects. No fourth nav LINK, though: at the 460px breakpoint
+       this row runs 11px mono at .1em with 15px gaps, and WORK + WRITING + CONTACT is
+       already 18 characters. A ten-character addition puts it near 372px against a 360px
+       phone. The named way in lives in the footer and on /about. -->
+  <a class="site-nav__mark" href="/" aria-label="Intake — a fifteen year record, by Anubhav Das">Anubhav Das</a>
   <nav class="site-nav__links" aria-label="Primary">
     {links.map((l) => (
       <a href={l.href} class:list={['site-nav__link', { 'is-current': isHere(l.href) }]} aria-current={isHere(l.href) ? 'page' : undefined}>

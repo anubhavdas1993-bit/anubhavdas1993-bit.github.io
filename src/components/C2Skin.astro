@@ -27,7 +27,12 @@ interface Props {
   backLabel?: string;
 }
 
-const { backHref = '/#writing', backLabel = 'Back to writing' } = Astro.props;
+// The THIRD instance of the same dead exit, and the one that hides behind a default
+// argument. "Back to writing" on every article pointed at `/#writing`; a fragment never
+// reaches the server, so the /writing redirect could not catch it and the reader landed
+// on the film with parseInt('writing') = NaN. Every article had a back button that went
+// somewhere else entirely.
+const { backHref = '/about#writing', backLabel = 'Back to writing' } = Astro.props;
 ---
 
 <header class="site-head">

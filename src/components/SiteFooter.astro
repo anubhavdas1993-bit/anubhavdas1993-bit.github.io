@@ -1,13 +1,27 @@
 ---
-// Shared footer for the Markdown reading pages and the 404. The C2 pages carry
-// their own footers. Links point at the homepage sections, since Work, Writing
-// and Contact are now sections of it rather than standalone routes.
+// Shared footer for the Markdown reading pages and the 404. The C2 pages carry their own
+// footers.
+//
+// TWO DEAD EXITS LIVED HERE, on every Markdown page and the 404, since the day ONE FALL
+// took the front door. Writing and Contact pointed at `/#writing` and `/#contact`, which
+// was correct when `/` was the portfolio and its sections were anchors on it. `/` is the
+// film now. A FRAGMENT NEVER REACHES THE SERVER, so the /writing and /contact redirects in
+// astro.config.mjs could not catch these two and never did -- they are different URLs. The
+// film parses location.hash with parseInt (app.js:336) and parseInt('writing') is NaN, so
+// a reader who clicked Contact got a forty-second space film from the beginning.
+//
+// astro.config.mjs documents this exact defect at length and calls it fixed. It was fixed
+// for the nav, which uses the redirect paths, and missed here.
+//
+// `/` is also now labelled for what it is. "Home" is true of the URL and useless to a
+// reader deciding whether to click it.
 const email = 'anubhavdas1993@gmail.com';
 const links = [
-  { href: '/', label: 'Home' },
+  { href: '/', label: 'Intake' },
+  { href: '/about', label: 'About' },
   { href: '/the-road', label: 'The Road' },
-  { href: '/#writing', label: 'Writing' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '/about#writing', label: 'Writing' },
+  { href: '/about#contact', label: 'Contact' },
 ];
 ---
 <footer class="site-footer">

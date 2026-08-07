@@ -253,6 +253,21 @@ import C2 from '../layouts/C2.astro';
     </div>
   </section>
 
+  <!-- INTAKE · the way back in.
+       The loop was one-way. The film at `/` closes with links to about, writing and
+       contact, all of which land here, and nothing here sent anyone back. The two doors
+       that did exist -- the nav wordmark and the footer's `/` -- were both labelled as an
+       ordinary homepage, so nothing told a reader that a name is a forty-second flight
+       through 10,541 objects.
+       Built out of this page's own mono-label / h-section / link-line vocabulary, so it
+       needs one rule of its own rather than a new component. -->
+  <section class="intake shell" id="intake" data-form="4">
+    <p class="mono-label" data-reveal>Intake &middot; 2010&ndash;2026</p>
+    <h2 class="h-section" data-reveal>Fifteen years of <em>what I paid attention to.</em></h2>
+    <p class="intake-sub" data-reveal>515 books, 9,264 people, 640 courses and 122 places, each one placed by the domain it belongs to and played back across fifteen years. Real records, names withheld. It runs in the browser, with sound.</p>
+    <a href="/" class="link-line magnetic" data-reveal>Fly through it <span class="arr">&rarr;</span></a>
+  </section>
+
   <!-- CONTACT · formation: sphere (the orb returns) -->
   <section class="contact shell" id="contact" data-form="0">
     <h2 class="h-section" data-reveal>Building or backing something <em>first-of-a-kind?</em></h2>
@@ -679,6 +694,14 @@ a.wr-card:hover .wr-read .arr{ transform: translateX(6px); }
 }
 
 /* ---------- beyond the desk ---------- */
+/* ---------- intake (the way back into the film) ---------- */
+.intake{ padding-bottom: clamp(4rem, 8vh, 7rem); }
+.intake .h-section{ margin-top: 1.4rem; max-width: 20ch; }
+.intake-sub{
+  color: var(--dim); font-size: var(--fs-body);
+  max-width: 52ch; margin-top: 1.4rem; margin-bottom: 2.2rem;
+}
+
 .beyond{ padding-bottom: clamp(4rem, 8vh, 7rem); }
 .beyond-grid{
   margin-top: 2.4rem;
