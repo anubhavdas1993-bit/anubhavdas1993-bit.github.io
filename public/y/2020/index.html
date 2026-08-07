@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--og-->
+<base href="../../">
+<link rel="canonical" href="https://anubhavdas1993-bit.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2020 in a fifteen year record of what I paid attention to">
+<meta property="og:description" content="515 books, 9,264 people, fifteen years of real records. Names withheld.">
+<meta property="og:image" content="https://anubhavdas1993-bit.github.io/og/y-2020.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dark star map of ten labelled domains of interest, drawn from books, people, courses and places as it stood in 2020, with a timeline along the bottom edge.">
+<meta name="twitter:card" content="summary_large_image">
+<script>history.replaceState(null,'','#2020')</script>
+<!--/og-->
+
+<!--og-->
+<link rel="canonical" href="https://anubhavdas1993-bit.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A fifteen year record of what I paid attention to">
+<meta property="og:description" content="515 books, 9,264 people, fifteen years of real records. Names withheld.">
+<meta property="og:image" content="https://anubhavdas1993-bit.github.io/og/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dark star map of ten labelled domains of interest, drawn from books, people, courses and places, with a timeline along the bottom edge.">
+<meta name="twitter:card" content="summary_large_image">
+<!--/og-->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A fifteen year record of what I paid attention to</title>
+<meta name="description" content="Fifteen years of books, people, courses and places, arranged by the domains they belong to.">
+<link rel="preload" href="./fonts/b612-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/b612mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* B612 — drawn by Airbus for cockpit displays. Instrumentation type, not terminal costume.
+     Self-hosted, 71KB for four faces. It used to come from a CDN with display=swap, which
+     meant that on a cold cache the page's ONE sentence rendered in Helvetica -- and because
+     the dust caption is sampled from that raster, the wrong letterforms were not merely
+     shown for a moment, they were built out of light and then dissolved. block, not swap:
+     this page would rather show nothing for 300ms than show the wrong thing. */
+  @font-face{font-family:'B612';font-style:normal;font-weight:400;font-display:block;
+    src:url(./fonts/b612-regular.woff2) format('woff2')}
+  @font-face{font-family:'B612';font-style:italic;font-weight:400;font-display:block;
+    src:url(./fonts/b612-italic.woff2) format('woff2')}
+  @font-face{font-family:'B612 Mono';font-style:normal;font-weight:400;font-display:block;
+    src:url(./fonts/b612mono-regular.woff2) format('woff2')}
+  @font-face{font-family:'B612 Mono';font-style:normal;font-weight:700;font-display:block;
+    src:url(./fonts/b612mono-bold.woff2) format('woff2')}
+  :root{
+    --bg:#060606;
+    --bone:#EFE7DA;
+    --amber:#C09660;
+    --slate:#7E93AD;
+    --rust:#B4623C;
+    --sage:#66B08A;
+    --teal:#5E9490;
+    --ink-1:rgba(239,231,218,.92);
+    --ink-2:rgba(239,231,218,.72);
+    /* was .34, which computed to 2.65:1 on #060606 and failed AA on every label that used
+       it. .52 measures 4.81:1. --hair stays low because it is never text. */
+    --ink-3:rgba(239,231,218,.52);
+    --hair:rgba(239,231,218,.13);
+    --sans:'B612','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --mono:'B612 Mono',ui-monospace,'SF Mono',Menlo,monospace;
+    --z-canvas:0; --z-axis:10; --z-key:20; --z-gate:40;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink-1);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ---------------------------------------------------------------- the long page
+
+     The piece used to run on a virtual scroll integrator: wheel and touch events added to
+     a velocity, the velocity decayed by a per-frame constant, and T was the integral. Three
+     things were wrong with that and only one of them was a bug.
+
+     It reimplemented the operating system's hand, and lost. Momentum, rubber-band, trackpad
+     inertia, the precise feel of a flick: those are tuned by people who do nothing else, per
+     device, and nobody has ever shipped JS inertia that beats them.
+
+     It decayed per FRAME, so the same flick travelled a different distance at 60Hz and at
+     120Hz.
+
+     And it was a second source of truth. T could be written by the integrator, by autoplay,
+     and by the slider, which is exactly how you get the bug where scrubbing and then pressing
+     space snaps the piece back to wherever autoplay last was.
+
+     So: a real element, 12,000 real pixels tall, with the stage stuck to the top of it. The
+     browser scrolls it. T is READ from the scroll position once per frame and written by
+     nobody. Every input - slider, arrow key, deep link, the attract loop - moves the scroll
+     position and nothing else, which makes the desync class of bug unrepresentable rather
+     than fixed.
+
+     lvh, not vh: on iOS the URL bar collapses mid-gesture and vh would rescale the stage
+     underneath the reader's finger. */
+  html{scroll-snap-type:y proximity}
+  #reel{position:relative;height:calc(100lvh + 12000px)}
+  #stage{position:sticky;top:0;height:100lvh;overflow:hidden;z-index:var(--z-canvas)}
+  #stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+  /* the canvas lets vertical scrolling through untouched and claims nothing else. The
+     TRACK claims none, because the slider is a horizontal gesture inside a vertical page. */
+  #c{touch-action:pan-y}
+  #l{pointer-events:none}
+  /* One proximity snap, at the very end, so the rest state catches gently instead of
+     leaving the reader parked three pixels short of the reveal. Proximity, not mandatory:
+     a magnet inside a gesture is the thing this engine exists to avoid. */
+  #restsnap{position:absolute;bottom:0;left:0;width:1px;height:1px;scroll-snap-align:end}
+  /* Reduced motion and hard failure collapse the track. A 12,000 pixel empty shaft under a
+     parked image is the single worst failure mode this design has. */
+  body.reduced #reel,body.failed #reel{height:100lvh}
+  body.reduced #restsnap,body.failed #restsnap{display:none}
+
+
+  :focus-visible{outline:1px solid rgba(239,231,218,.75);outline-offset:4px}
+
+  /* ---------------------------------------------------------------- axis
+     Chrome lives INSIDE the pinned stage and is absolute, not fixed. Fixed elements are
+     positioned against the viewport, so in a 12,000 pixel document they would keep painting
+     after the stage had scrolled away, which is how a timeline ends up floating over the
+     next section of somebody's portfolio. */
+  #axis{
+    position:absolute;z-index:var(--z-axis);left:0;right:0;bottom:0;
+    padding:0 clamp(18px,3.4vw,52px) 18px;
+    opacity:0;visibility:hidden;
+    transition:opacity 1.4s var(--ease) .5s,visibility 0s linear .5s;
+  }
+  body.live #axis{opacity:1;visibility:visible;transition-delay:.5s,0s}
+  #track{
+    position:relative;height:30px;cursor:ew-resize;touch-action:none;
+  }
+  #ticks{position:absolute;inset:auto 0 0 0;height:30px}
+  #ticks i{position:absolute;bottom:0;width:1px;height:6px;background:var(--hair)}
+  #ticks i.major{height:11px;background:rgba(239,231,218,.30)}
+  #ticks span{
+    position:absolute;bottom:14px;transform:translateX(-50%);
+    font-family:var(--mono);font-size:.62rem;color:var(--ink-3);
+    font-variant-numeric:tabular-nums;letter-spacing:.03em;
+  }
+  #head{
+    position:absolute;bottom:-3px;width:1px;height:26px;
+    background:var(--bone);box-shadow:0 0 14px rgba(239,231,218,.7);
+    will-change:transform;
+  }
+  /* the year rides the head: position and readout are one object, not two the eye
+     has to reconcile across the screen */
+  #year{
+    position:absolute;bottom:34px;
+    font-family:var(--mono);font-weight:700;font-size:1.5rem;
+    color:var(--bone);font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+    text-shadow:0 0 22px rgba(6,6,6,.95),0 0 40px rgba(6,6,6,.8);
+    will-change:transform;pointer-events:none;white-space:nowrap;
+  }
+  /* chapters sit UNDER the axis. Same words as the old rail, but on the timeline they
+     read as context for the graph rather than as a CV in a column. The 2010-2016 gap
+     is visible because the labels start in 2016 and the motes start in 2010. */
+  #chapters{position:absolute;top:30px;left:0;right:0;height:34px}
+  /* ---- THE LIT FUSE.
+
+     Three states, and the eye is meant to find the current one in a single saccade without
+     being told which it is: the future is dim, the past is an ember, and NOW is bone with
+     an amber bar filling along it. That amber is the only amber on the glass, which is the
+     whole trick: one hue used once is a signal, and used twice it is a colour scheme. */
+  #chapters i{
+    position:absolute;height:2px;top:0;background:rgba(126,147,173,.28);border-radius:1px;
+    transition:background .6s var(--ease),opacity .6s var(--ease);
+  }
+  #chapters i.past{background:rgba(192,150,96,.42)}
+  #chapters i.now{background:rgba(239,231,218,.34)}
+  /* the fill rides INSIDE the current chapter's bar, so progress is read against the thing
+     it is progress through rather than against the whole timeline */
+  #chapters i.now::after{
+    content:'';position:absolute;inset:0 auto 0 0;width:var(--fill,0%);
+    background:var(--amber);border-radius:1px;
+  }
+  #chapters b{
+    position:absolute;font-weight:400;
+    font-family:var(--mono);font-size:.58rem;letter-spacing:.06em;
+    color:rgba(239,231,218,.28);white-space:nowrap;
+    transition:color .6s var(--ease);
+  }
+  #chapters b.past{color:rgba(239,231,218,.52)}
+  #chapters b.now{color:rgba(239,231,218,.92)}
+  /* the gap is drawn ABOVE the axis, in the same band as the motes it refers to, so the
+     absence reads against the field rather than against the career bars */
+  /* clear of the year readout, which occupies the band immediately above the track */
+  #gapmark{
+    position:absolute;top:-62px;height:1px;
+    background:repeating-linear-gradient(90deg,rgba(239,231,218,.34) 0 2px,transparent 2px 6px);
+  }
+  #gaplabel{
+    position:absolute;top:-79px;font-family:var(--mono);font-size:.58rem;
+    letter-spacing:.06em;color:var(--ink-3);white-space:nowrap;
+  }
+
+  /* ---------------------------------------------------------------- the readout
+
+     A cockpit block, and this page has been asking for one since it chose B612: a typeface
+     drawn by Airbus for instrument displays wants to be used as an instrument display.
+
+     Two things worth naming. The glyph key became the LEGEND OF THE TABLE, so the diamond
+     and the number of books are one row instead of two facts in opposite corners that the
+     eye has to reconcile. And the counts are LIVE: they climb as the flight runs, from four
+     objects in 2010 to ten and a half thousand, which is the piece's whole claim rendered as
+     arithmetic instead of as adjectives. Nobody has to be told that it compounds if they can
+     watch the number do it. */
+  #meta{
+    position:absolute;z-index:var(--z-key);left:clamp(18px,3.4vw,52px);top:clamp(18px,3vh,34px);
+    opacity:0;transition:opacity 1.4s var(--ease) 1s;
+    font-family:var(--mono);color:var(--ink-3);
+    font-size:.62rem;letter-spacing:.05em;line-height:1.8;
+    text-shadow:0 0 14px rgba(6,6,6,.92);pointer-events:none;
+  }
+  body.live #meta{opacity:1}
+  #hudTitle{color:var(--ink-2);letter-spacing:.16em;text-transform:uppercase}
+  #hudSub{max-width:27ch;letter-spacing:.035em;line-height:1.65;margin-top:.2rem}
+  #meta hr{border:0;border-top:1px solid var(--hair);margin:.65rem 0 .5rem}
+  #hudRows{display:grid;grid-template-columns:11px auto 4.6em;gap:.1rem .55rem;align-items:center}
+  #hudRows b{font-weight:400;color:var(--ink-3)}
+  #hudRows i{
+    font-style:normal;text-align:right;color:var(--ink-1);
+    font-variant-numeric:tabular-nums;letter-spacing:.02em;
+  }
+  #hudRows svg{display:block;overflow:visible}
+  #hudFoot{margin-top:.45rem;letter-spacing:.05em}
+  /* the second person, in the same instrument voice as every other line the machine writes */
+  #youline{margin-top:.35rem;letter-spacing:.05em;color:var(--ink-2);
+    opacity:0;transition:opacity 1.6s var(--ease)}
+  #youline.on{opacity:1}
+  body.still #youline{transition:none}
+  #hudFoot em{font-style:normal;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  @media (max-width:820px){
+    #meta{font-size:.55rem;line-height:1.65}
+    #hudSub{display:none}
+  }
+  #sound{
+    position:absolute;z-index:var(--z-key);right:clamp(18px,3.4vw,52px);bottom:126px;
+    font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-indent:.18em;
+    text-transform:uppercase;color:var(--ink-3);
+    background:none;border:0;padding:6px 2px;cursor:pointer;
+    /* visibility, not just opacity: an invisible control that still takes Tab focus is a
+       trap for anyone navigating by keyboard before the page has started */
+    opacity:0;visibility:hidden;
+    transition:opacity 1.4s var(--ease) 1s,visibility 0s linear 1s,color .3s ease;
+  }
+  body.live #sound{opacity:1;visibility:visible;transition-delay:1s,0s,0s}
+  #sound:hover,#sound:focus-visible{color:var(--ink-1)}
+
+  /* ---------------------------------------------------------------- the index word
+
+     D4. One mono word beside `sound`, on the same licence and in the same voice, whose only
+     job is that a five-second visitor has a door. Tap jumps to the exits.
+
+     It is gated on body.opened as well as body.live, and that is the difference from
+     #sound. body.live is added at init, so it is already true while the cold open is
+     running -- the plan's assumption that it is false during cap is not how begin() works.
+     body.opened is added when the caption phase finishes, so the diamond burns alone
+     against black with nothing else on the glass, which is the one shot in this piece that
+     has to be uninterrupted. */
+  #index{
+    position:absolute;z-index:var(--z-key);left:clamp(18px,3.4vw,52px);bottom:126px;
+    font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-indent:.18em;
+    text-transform:uppercase;color:var(--ink-3);
+    background:none;border:0;padding:6px 2px;cursor:pointer;
+    opacity:0;visibility:hidden;
+    transition:opacity 1.4s var(--ease) 1s,visibility 0s linear 1s,color .3s ease;
+  }
+  body.live.opened #index{opacity:1;visibility:visible;transition-delay:1s,0s,0s}
+  #index:hover,#index:focus-visible{color:var(--ink-1)}
+  body.kiosk #index{display:none}
+
+  /* ---------------------------------------------------------------- the signature
+
+     Line B condenses out of borrowed dust and then HANDS OFF to this: crisp, selectable,
+     and it stays. The piece opens by becoming a sentence and ends by signing it, and a
+     signature that dissolves is not a signature. Selectable matters: the last thing on
+     screen should be something a reader can copy, which dust cannot be. */
+  /* The type sits in the LOWER THIRD, not the middle. Centred, it landed on top of the
+     field: "still being written." over "geopolitics & security", and a colophon in 9.5px
+     mono across a bright cluster is not small type, it is no type. The lower third is also
+     where a reader's eye goes after it has finished with the picture, which is the order
+     these two things are meant to be read in.
+
+     The scrim is a single radial wash of the page's own near-black, not a panel. A panel
+     would be a card sitting on a photograph; a wash is the picture getting quieter where
+     the words are. */
+  #sign{
+    position:absolute;z-index:var(--z-key);left:0;right:0;bottom:9.5rem;
+    text-align:center;pointer-events:none;
+    padding:5.5rem 1rem 3.5rem;
+    background:radial-gradient(ellipse 34% 62% at 50% 50%,
+      rgba(6,6,6,.88) 0%,rgba(6,6,6,.62) 34%,rgba(6,6,6,.24) 58%,rgba(6,6,6,0) 80%);
+    opacity:0;transition:opacity 1.2s var(--ease);
+  }
+  #sign.on{opacity:1}
+  #signB{
+    font-family:var(--sans);font-size:clamp(15px,1.55vw,20px);color:var(--ink-1);
+    letter-spacing:.005em;pointer-events:auto;
+    text-shadow:0 0 18px rgba(6,6,6,.95),0 0 34px rgba(6,6,6,.8);
+  }
+  #colophon{
+    margin-top:1.15rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.045em;
+    color:var(--ink-2);line-height:2.0;pointer-events:auto;
+    text-shadow:0 0 12px rgba(6,6,6,.95),0 0 26px rgba(6,6,6,.85);
+  }
+  #colophon b{display:block;font-weight:400;color:var(--ink-1);letter-spacing:.10em;margin-top:.15rem}
+  /* The only link on the page. It used to point at #about-this, an id that existed in no
+     shipped file, and it used to hide itself with visibility:hidden.
+
+     Both were the same mistake in two costumes: the page was written for an eye that had
+     already scrolled. visibility:hidden removes an element from the accessibility tree, so
+     a screen reader met a page with no navigation at all, and Googlebot -- which renders at
+     scroll 0 and never scrolls -- indexed a document whose one outbound link was invisible
+     and pointed nowhere. opacity:0 with pointer-events:none hides it from the eye and from
+     the finger while leaving it in the tree and in the raw HTML, which is the distinction
+     that matters: the reveal is a piece of cinema, not a permission. */
+  /* ---------------------------------------------------------------- THE CLOSING RHYME
+
+     Three exits, born inside the piece rather than bolted under it. The sentence arrived by
+     condensing out of dust word by word; these condense the same way, letter-spacing
+     collapsing from .40em to .18em, one after another. The page opens by becoming a
+     sentence, signs it, and then -- only then -- admits there is somewhere to go.
+
+     It amends HANDOFF-3's law 10 by design: "ONE link" becomes "the three exits, and nothing
+     else". Recorded in HANDOFF-4 s.5 so the law does not silently rot.
+
+     Same crawlable-hiding rule as the single link it replaces: opacity and pointer-events,
+     never visibility, so all three are in the static HTML and the accessibility tree from
+     the first byte. */
+  #keys{
+    margin-top:1.15rem;
+    display:flex;align-items:center;justify-content:center;gap:.62rem;
+    pointer-events:none;
+  }
+  #keys a{
+    font-family:var(--mono);font-size:.62rem;
+    text-transform:uppercase;color:var(--ink-3);text-decoration:none;
+    letter-spacing:.40em;text-indent:.40em;
+    opacity:0;pointer-events:none;
+    transition:opacity .9s var(--ease),letter-spacing .9s var(--ease),
+               text-indent .9s var(--ease),color .3s ease;
+  }
+  #keys a.on{opacity:1;letter-spacing:.18em;text-indent:.18em;pointer-events:auto}
+  /* staggered, so they arrive as a sequence rather than as a menu appearing */
+  #key-writing{transition-delay:120ms}
+  #key-contact{transition-delay:240ms}
+  #keys a:hover,#keys a:focus-visible{color:var(--ink-1)}
+  /* the 9px diamond from the HUD rows, at 0.4, so the separator belongs to the same
+     instrument as the legend rather than being a bullet character */
+  #keys .kd{
+    width:5px;height:5px;flex:0 0 5px;
+    background:var(--bone);opacity:0;
+    transform:rotate(45deg);
+    transition:opacity .9s var(--ease);
+  }
+  #keys.on .kd{opacity:.4}
+  @media (prefers-reduced-motion:reduce){#sign,#keys a,#keys .kd{transition:none}}
+  body.reduced #sign{opacity:1}
+  body.reduced #keys a{opacity:1;letter-spacing:.18em;text-indent:.18em;pointer-events:auto}
+  body.reduced #keys .kd{opacity:.4}
+  /* kiosk: a screen in a lobby has nowhere to navigate to */
+  body.kiosk #keys{display:none}
+
+  /* ---------------------------------------------------------------- the skip control
+
+     The axis comment above says fixed positioning is wrong inside a 12,000 pixel document,
+     and it is -- for chrome that belongs to the pinned stage. This is the opposite kind of
+     object: it belongs to the DOCUMENT, and it has to be reachable from wherever the reader
+     currently is, which is precisely what fixed means. It is the one element on the page
+     that is allowed to outlive the stage.
+
+     Off-canvas rather than display:none, because a skip link that is not in the tab order
+     is not a skip link. It is the first tab stop and it is the only thing on this page that
+     announces itself in words. */
+  #skipend{
+    position:fixed;top:-3rem;left:.75rem;z-index:60;
+    font:400 .62rem/1 "B612 Mono",monospace;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);
+    background:#060606;border:0;padding:.55rem .8rem;cursor:pointer;
+    outline:1px solid var(--ink-3);outline-offset:-1px;
+    transition:top .18s var(--ease),color .3s ease;
+  }
+  #skipend:focus-visible{top:.6rem;color:var(--ink-1)}
+  @media (prefers-reduced-motion:reduce){#skipend{transition:none}}
+
+  #err{
+    position:absolute;inset:auto 0 50% 0;z-index:var(--z-gate);text-align:center;
+    font-size:.9rem;color:var(--ink-2);padding:0 24px;display:none;
+  }
+
+  @media (max-width:820px){
+    #sign{bottom:8rem;padding:4rem .8rem 2.6rem}
+    #colophon{font-size:.55rem;line-height:1.9}
+    /* 390px portrait: three words plus two diamonds must hold one line. At .55rem with
+       .18em settled tracking that measures about 150px of the 358px available. */
+    #keys{margin-top:.9rem;gap:.5rem}
+    #keys a{font-size:.55rem}
+    #meta{bottom:auto;top:clamp(14px,3vh,26px);left:clamp(14px,4vw,20px);gap:12px}
+    #key{gap:11px;flex-wrap:wrap}
+    #key span{font-size:.56rem}
+    #sound{bottom:auto;top:clamp(14px,3vh,26px);right:clamp(14px,4vw,20px)}
+    /* stacks with the top group, directly under #sound, because bottom-left on a phone is
+       where the axis and the year readout already live */
+    #index{bottom:auto;left:auto;top:calc(clamp(14px,3vh,26px) + 1.5rem);
+      right:clamp(14px,4vw,20px)}
+    #year{font-size:1.15rem;bottom:30px}
+    #chapters b{display:none}
+    #gaplabel{display:none}
+    #axis{padding-bottom:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #gate,#axis,#meta,#sound{transition:none}
+  }
+  /* body.still -- set by __still, cleared by __live and by any real input.
+     A still is a frame nothing is allowed to draw over, and since the chrome moved inside
+     the pinned stage that has to include the chrome's own fade-ins. These transitions are
+     delayed 0.5 to 1 second, so whether one had begun depended on how fast the page booted:
+     the same T rendered twice under load produced two different cards. Frozen here at the
+     settled state, which is what the still is claiming to show. */
+  body.still #axis,body.still #meta,body.still #sound,body.still #index,
+  body.still #sign,body.still #keys a,body.still #keys .kd{transition:none !important}
+  body.failed #axis,body.failed #meta,body.failed #sound,body.failed #index{display:none}
+  @media (prefers-reduced-motion:reduce){#index{transition:none}}
+</style>
+</head>
+<body>
+  <button id="skipend">skip to the end</button>
+  <section id="reel">
+  <div id="stage">
+    <canvas id="c" role="img"
+      aria-label="A flight through fifteen years of books, people, courses and places, grouped into ten domains that grow and connect over time."></canvas>
+    <canvas id="l" aria-hidden="true"></canvas>
+
+  <p id="err" role="alert"></p>
+    <div id="insYear"></div>
+
+  <!-- EVERYTHING BELOW IS INSIDE #stage, AND UNTIL NOW IT WAS NOT.
+
+       #stage used to close on this line, which put the signature, the readout, the sound
+       toggle and the whole axis outside the sticky element and made them children of #reel
+       instead -- a 12,736 pixel box. An absolutely positioned child of that is placed
+       against the DOCUMENT, not the viewport, so #meta at top:18px sat at document y=18 and
+       was gone by the time the reader had scrolled 800 pixels, while #axis at bottom:0 sat
+       12,736 pixels down and did not appear until the very end. Measured at T=0.4, every
+       one of meta, sound, index, axis and sign reported visible:false. The film ran for
+       forty seconds as bare canvas.
+
+       The stray </div> further down, after #axis, was always the one meant to close #stage.
+       Closing it here as well was the whole bug, and the CSS comment beside #axis has
+       described the correct arrangement the entire time: chrome lives INSIDE the pinned
+       stage and is absolute, not fixed. Now it does. -->
+
+  <div id="sign" aria-live="off">
+    <div id="signB">still being written.</div>
+    <div id="colophon">
+      515 books, 9,264 people, fifteen years of real records. Names withheld.
+      <b>Anubhav Das. Berlin.</b>
+    </div>
+    <nav id="keys" aria-label="site">
+      <a id="key-about" href="/about">about</a><span class="kd" aria-hidden="true"></span>
+      <a id="key-writing" href="/writing">writing</a><span class="kd" aria-hidden="true"></span>
+      <a id="key-contact" href="/contact">contact</a>
+    </nav>
+  </div>
+
+  <div id="meta" aria-hidden="true">
+    <div id="hudTitle">intake</div>
+    <div id="hudSub">every book, person, course and place, placed by domain</div>
+    <hr>
+    <div id="hudRows">
+      <svg width="9" height="9" viewBox="-5 -5 10 10"><path d="M0-4.2 3-0 0 4.2-3 0Z" fill="#EFE7DA"/></svg>
+      <b>books</b><i id="cBook">0</i>
+      <svg width="9" height="9" viewBox="-5 -5 10 10"><rect x="-1.4" y="-1.4" width="2.8" height="2.8" fill="#EFE7DA" opacity=".62"/></svg>
+      <b>people</b><i id="cPerson">0</i>
+      <svg width="9" height="9" viewBox="-5 -5 10 10"><rect x="-2" y="-2" width="4" height="4" fill="#EFE7DA" opacity=".3"/></svg>
+      <b>courses</b><i id="cCourse">0</i>
+      <svg width="9" height="9" viewBox="-5 -5 10 10"><circle r="2.6" fill="none" stroke="#EFE7DA" stroke-width="1"/></svg>
+      <b>places</b><i id="cPlace">0</i>
+    </div>
+    <hr>
+    <div id="hudFoot">domains <em id="cGal">0</em> of 10 &nbsp;&nbsp; threads <em id="cFil">0</em></div>
+    <!-- D6, the second person. Written by the rest clock, never baked, never stored, and
+         absent from meta.counts and from every og card because __still pins it to null. -->
+    <div id="youline"></div>
+  </div>
+  <button id="sound" aria-pressed="false">sound off</button>
+  <button id="index">index</button>
+
+  <div id="axis">
+    <div id="track" role="slider" tabindex="0"
+         aria-label="Timeline, 2010 to now" aria-valuemin="2010" aria-valuemax="2026" aria-valuenow="2010">
+      <div id="ticks"></div>
+      <div id="chapters"></div>
+      <div id="head"></div>
+      <div id="year">2010</div>
+    </div>
+  </div>
+  </div>
+  <div id="restsnap"></div>
+  </section>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>

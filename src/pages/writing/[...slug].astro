@@ -23,7 +23,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 
   <main id="main" class="article page-enter">
     <article class="prose-wrap">
-      <a class="back" href="/#writing">Writing</a>
+      <a class="back" href="/about#writing">Writing</a>
       <header class="art-head">
         <p class="art-date">{fmt(post.data.date)}{post.data.readingMinutes ? ` · ${post.data.readingMinutes} min read` : ''}</p>
         <h1 class="art-title">{post.data.title}</h1>

@@ -1,0 +1,80 @@
+{
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "23ed97a74dcfc38687cd322a1ab35aba34d6b03eff12eee9e5e8f5c094ce4b06",
+      "bytes": 26680
+    },
+    {
+      "path": "app.js",
+      "sha256": "9f3cf24ea376645bc479e8baabd4cd303d20613b9b5612976bbc05bc449fbfb8",
+      "bytes": 101466
+    },
+    {
+      "path": "glx.js",
+      "sha256": "89ef1aeccd894560c0b6ac5a2f3fe00d5a6e2f212971956abe4d13effaa7bee0",
+      "bytes": 6733
+    },
+    {
+      "path": "camera.js",
+      "sha256": "ff47f96e964bc1eeb75d49cd3ffd74e62182ae5bd2300157b2be5121bc087101",
+      "bytes": 15192
+    },
+    {
+      "path": "field.js",
+      "sha256": "736bcff359e4476c883c7a1adc3fb7f6c2d7599b7a362d2af3679b1a9b599c2d",
+      "bytes": 37514
+    },
+    {
+      "path": "post.js",
+      "sha256": "4630facc45deec8cead1dd5b5db256618bf4c22bf38340aab8409c716e59d791",
+      "bytes": 12222
+    },
+    {
+      "path": "labels.js",
+      "sha256": "f7d379067ebd94ee24ffdc0a75c64ed1c261140ef802184467d9a274d93933df",
+      "bytes": 16991
+    },
+    {
+      "path": "backdrop.js",
+      "sha256": "ac7fc96ea495dba334c9149f9d05ea5cbadf1af6d7b1d0e3b8f4763702eaea46",
+      "bytes": 36304
+    },
+    {
+      "path": "audio.js",
+      "sha256": "ed20281cdeded644544297566ec743d4878242360ce920c38bf1186c33ac72a2",
+      "bytes": 48248
+    },
+    {
+      "path": "fonts/b612-regular.woff2",
+      "sha256": "a96e47feaec40f5b53b6c8e941e87ba7732d7935d47f2a554223585f36c6785d",
+      "bytes": 21160
+    },
+    {
+      "path": "fonts/b612-italic.woff2",
+      "sha256": "47ec3f57f35c10d9282edbaee999b05b9eb6d49d253814625f81c6ea3622b604",
+      "bytes": 14592
+    },
+    {
+      "path": "fonts/b612mono-regular.woff2",
+      "sha256": "36316fb226f98c51db117b8ba357316013a610a1d0f7607d2af73ea3f9194848",
+      "bytes": 19048
+    },
+    {
+      "path": "fonts/b612mono-bold.woff2",
+      "sha256": "4994d0b2f403b6805d8b918c01b0d5122808373373795f8149ccc231ebd197f3",
+      "bytes": 18984
+    },
+    {
+      "path": "fonts/README.txt",
+      "sha256": "1bb370add4c7ea761c1fda776a68e4c399fa0ae47ce5136c85502916e45f4fd3",
+      "bytes": 731
+    },
+    {
+      "path": "data/graph.json",
+      "sha256": "75f619ad9f4fddcac9f55ad37b32c3189e21c67f8dfc72e477e3140baa96b29c",
+      "bytes": 778134
+    }
+  ],
+  "payload_mb": 1.154
+}
