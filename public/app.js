@@ -401,7 +401,7 @@ async function loadScore() {
 
    Only used if the bake has not emitted meta.campath yet, so the renderer can be exercised
    during development. The shipped path is baked offline and verified there. */
-const ROUTE = ['Narrative & craft', 'Empire & history', 'Geopolitics & security', 'Capital markets',
+const ROUTE = ['Media & culture', 'Empire & history', 'Geopolitics & security', 'Capital markets',
   'Climate tech', 'Private capital', 'Startups & founders', 'Energy',
   'Talent & organisation', 'AI & deep tech'];
 function synthPath() {

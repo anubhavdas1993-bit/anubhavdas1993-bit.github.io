@@ -24,12 +24,12 @@
 <meta property="og:image" content="https://anubhavdas1993-bit.github.io/og/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A dark star map of ten labelled domains of interest, drawn from books, people, courses and places, with a timeline along the bottom edge.">
+<meta property="og:image:alt" content="A dark star map of ten labelled domains of interest, drawn from a personal library, a network, courses and travel, with a timeline along the bottom edge.">
 <meta name="twitter:card" content="summary_large_image">
 <!--/og-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A fifteen year record of what I paid attention to</title>
-<meta name="description" content="Fifteen years of books, people, courses and places, arranged by the domains they belong to.">
+<meta name="description" content="Fifteen years of a personal library, a network, courses and travel, arranged by the domains they belong to.">
 <link rel="preload" href="./fonts/b612-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/b612mono-regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -222,6 +222,9 @@
   #meta hr{border:0;border-top:1px solid var(--hair);margin:.65rem 0 .5rem}
   #hudRows{display:grid;grid-template-columns:11px auto 4.6em;gap:.1rem .55rem;align-items:center}
   #hudRows b{font-weight:400;color:var(--ink-3)}
+  /* The source, not the noun. Dimmer than the word it qualifies, because it answers a
+     question the reader has not asked yet: where did this number come from. */
+  #hudRows b .src{color:rgba(239,231,218,.34);letter-spacing:.02em}
   #hudRows i{
     font-style:normal;text-align:right;color:var(--ink-1);
     font-variant-numeric:tabular-nums;letter-spacing:.02em;
@@ -433,7 +436,7 @@
   <section id="reel">
   <div id="stage">
     <canvas id="c" role="img"
-      aria-label="A flight through fifteen years of books, people, courses and places, grouped into ten domains that grow and connect over time."></canvas>
+      aria-label="A flight through fifteen years of a personal library, a network, courses and travel, grouped into ten domains that grow and connect over time."></canvas>
     <canvas id="l" aria-hidden="true"></canvas>
 
   <p id="err" role="alert"></p>
@@ -459,7 +462,7 @@
     <div id="signB">still being written.</div>
     <div id="colophon">
       515 books, 9,264 people, fifteen years of real records. Names withheld.
-      <b>Anubhav Das. Berlin.</b>
+      <b>Anubhav Das.</b>
     </div>
     <nav id="keys" aria-label="site">
       <a id="key-about" href="/about">about</a><span class="kd" aria-hidden="true"></span>
@@ -470,17 +473,21 @@
 
   <div id="meta" aria-hidden="true">
     <div id="hudTitle">intake</div>
-    <div id="hudSub">every book, person, course and place, placed by domain</div>
+    <div id="hudSub">every book, contact, course and place, placed by domain</div>
     <hr>
     <div id="hudRows">
       <svg width="9" height="9" viewBox="-5 -5 10 10"><path d="M0-4.2 3-0 0 4.2-3 0Z" fill="#EFE7DA"/></svg>
-      <b>books</b><i id="cBook">0</i>
-      <svg width="9" height="9" viewBox="-5 -5 10 10"><rect x="-1.4" y="-1.4" width="2.8" height="2.8" fill="#EFE7DA" opacity=".62"/></svg>
-      <b>people</b><i id="cPerson">0</i>
-      <svg width="9" height="9" viewBox="-5 -5 10 10"><rect x="-2" y="-2" width="4" height="4" fill="#EFE7DA" opacity=".3"/></svg>
-      <b>courses</b><i id="cCourse">0</i>
+      <b>books <span class="src">(personal library)</span></b><i id="cBook">0</i>
+      <!-- These two glyphs used to be squares, and the renderer drew neither of them: person,
+           course and dust all fell through to one soft dot, so half this key described shapes
+           that existed nowhere. The dot is now what a contact actually looks like, and the
+           square is now a shape field.js actually draws. -->
+      <svg width="9" height="9" viewBox="-5 -5 10 10"><circle r="2.2" fill="#EFE7DA" opacity=".62"/></svg>
+      <b>network <span class="src">(LinkedIn)</span></b><i id="cPerson">0</i>
+      <svg width="9" height="9" viewBox="-5 -5 10 10"><rect x="-2.2" y="-2.2" width="4.4" height="4.4" fill="none" stroke="#EFE7DA" stroke-width="1" opacity=".72"/></svg>
+      <b>courses <span class="src">(learning)</span></b><i id="cCourse">0</i>
       <svg width="9" height="9" viewBox="-5 -5 10 10"><circle r="2.6" fill="none" stroke="#EFE7DA" stroke-width="1"/></svg>
-      <b>places</b><i id="cPlace">0</i>
+      <b>travel</b><i id="cPlace">0</i>
     </div>
     <hr>
     <div id="hudFoot">domains <em id="cGal">0</em> of 10 &nbsp;&nbsp; threads <em id="cFil">0</em></div>

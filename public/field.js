@@ -225,6 +225,19 @@ void main() {
   } else if (v_type == 3) {
     // place: ring. filled versus hollow is carried in the colour alpha at bake time
     a = 1.0 - smoothstep(0.62, 1.0, r);
+  } else if (v_type == 1) {
+    /* course: an open square. THE FOURTH MARK, and it exists because the key has always
+       promised four and this shader has always drawn three -- person, course and dust all
+       fell through to the soft dot below, so two of the four rows in #hudRows described a
+       shape that appeared nowhere on screen. A legend is a contract about what the reader
+       is looking at, and half of this one was fiction.
+
+       Square rather than a second ring: places already own hollow-and-round, and at
+       SIZE.course 3.4 against place 5.0 a small ring beside a smaller ring is one shape
+       twice. The two products give a band -- outside edge minus inside edge -- so it reads
+       as an outline at the settled size instead of filling into a blob. */
+    float d = max(abs(q.x), abs(q.y));
+    a = (1.0 - smoothstep(0.60, 0.96, d)) * smoothstep(0.30, 0.52, d);
   } else {
     // everything else: soft round falloff, no hard edge
     a = 1.0 - smoothstep(0.0, 1.0, r);
@@ -446,10 +459,44 @@ void main() {
 
 /* ---------------------------------------------------------------- build */
 
+/* TEN DOMAINS THAT ARE TEN COLOURS.
+
+   The defect was not low saturation, which is what it looks like. It was hue CROWDING:
+   five of the ten sat inside the 41 degree arc from 48 to 90, while 138 degrees of the
+   wheel went unused, and AI & deep tech landed FOUR DEGREES from Geopolitics & security.
+   Four of the forty-five pairs were under 20 dE. On a black additive field under a bright
+   pass, that is one colour wearing two names, and no amount of extra chroma fixes a
+   spacing problem.
+
+   Buying the separation out of the empty part of the wheel instead means the closest pair
+   goes 10.1 -> 27.7 dE while the palette gets QUIETER doing it: max C* falls 46.8 -> 40.0
+   and nothing is darker than what already shipped. The register is unchanged. Only the
+   spacing is.
+
+   The L* floor is a property of this renderer and not a taste. The field is additive on
+   black and 96% of motes draw at emit 0.11-0.21 (see the emit ramp below), so Lab's
+   cheapest way to buy separation -- go dark -- is exactly the one trade unavailable here.
+   A dark domain is an invisible one.
+
+   All three constraints live in tools/check_palette.py, and they are measured at SOURCE:
+   on screen these are mixed toward BONE by up to 0.7 on arrival and then graded, so the
+   rendered separation is lower than 26.1. The contact sheet is the real check.
+
+   THREE DECIMALS, NOT TWO, and the reason is measured. The design was solved in LCh and
+   first written here at 2dp like the palette it replaces; quantisation alone cost 1.6 dE
+   and pushed one domain 0.3 over the chroma ceiling. Precision is free and the gate is
+   not, so the shipped numbers are quantised FIRST and measured after. */
 const GC = [
-  [0.40, 0.69, 0.54], [0.75, 0.59, 0.38], [0.49, 0.58, 0.68], [0.94, 0.91, 0.85],
-  [0.37, 0.58, 0.56], [0.71, 0.38, 0.24], [0.42, 0.48, 0.56], [0.66, 0.48, 0.36],
-  [0.54, 0.61, 0.46], [0.79, 0.73, 0.66],
+  [0.479, 0.782, 0.618],   // 0  Climate tech            #7AC79E
+  [0.809, 0.674, 0.413],   // 1  Energy                  #CEAC69
+  [0.470, 0.695, 0.870],   // 2  AI & deep tech          #78B1DE
+  [0.680, 0.853, 0.869],   // 3  Capital markets         #ADDADE
+  [0.280, 0.571, 0.542],   // 4  Private capital         #47928A
+  [0.869, 0.508, 0.496],   // 5  Startups & founders     #DE827E
+  [0.517, 0.493, 0.596],   // 6  Geopolitics & security  #847E98
+  [0.627, 0.475, 0.365],   // 7  Empire & history        #A0795D
+  [0.533, 0.592, 0.399],   // 8  Talent & organisation   #889766
+  [0.894, 0.713, 0.732],   // 9  Media & culture         #E4B6BB
 ];
 const DUSTC = [0.66, 0.64, 0.60];
 

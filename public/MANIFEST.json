@@ -2,13 +2,13 @@
   "files": [
     {
       "path": "index.html",
-      "sha256": "23ed97a74dcfc38687cd322a1ab35aba34d6b03eff12eee9e5e8f5c094ce4b06",
-      "bytes": 26680
+      "sha256": "4d4d49dead5aa99b31aedebde87b428b40cec1f5f517b3fa9454fed8cb29c9cc",
+      "bytes": 27431
     },
     {
       "path": "app.js",
-      "sha256": "9f3cf24ea376645bc479e8baabd4cd303d20613b9b5612976bbc05bc449fbfb8",
-      "bytes": 101466
+      "sha256": "2c3d716794dc38a40b0a1cac7f76b8b14307c2990cf0a9d24d8e4a1bb7980603",
+      "bytes": 99413
     },
     {
       "path": "glx.js",
@@ -22,8 +22,8 @@
     },
     {
       "path": "field.js",
-      "sha256": "736bcff359e4476c883c7a1adc3fb7f6c2d7599b7a362d2af3679b1a9b599c2d",
-      "bytes": 37514
+      "sha256": "8f8a5631f54bd7dbb29fa1ff81984d50b0df1864bb6bf18a0ef836f164050aa1",
+      "bytes": 40596
     },
     {
       "path": "post.js",
@@ -72,9 +72,9 @@
     },
     {
       "path": "data/graph.json",
-      "sha256": "75f619ad9f4fddcac9f55ad37b32c3189e21c67f8dfc72e477e3140baa96b29c",
-      "bytes": 778134
+      "sha256": "ad026b8b3f1681edd162d6318e92d6478e49e9b73e61f5c0649d639dd516cd63",
+      "bytes": 778130
     }
   ],
-  "payload_mb": 1.154
+  "payload_mb": 1.156
 }
