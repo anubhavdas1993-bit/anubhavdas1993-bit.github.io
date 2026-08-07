@@ -1,0 +1,34 @@
+# ONE FALL's dropped bytes are never to be normalised.
+#
+# This repo runs with core.autocrlf=true, which is the right default for a Windows checkout
+# of hand-written source: commit CRLF as LF, restore CRLF on checkout. It is exactly wrong
+# for public/, because public/ is not source. It is 51 sealed files copied verbatim out of
+# the piece's dist/ by tools/deploy_site.py, after a byte-level privacy scan and a set of
+# gates that assert determinism down to the byte.
+#
+# Without the rules below, git normalised them on the way in: the stored blobs for app.js,
+# index.html and all seventeen year stubs were measurably NOT the files that were sealed.
+# The deployed site would then be built from bytes that no gate in either repo ever saw.
+# Nothing would visibly break -- JavaScript does not care how its lines end -- which is
+# precisely why it needed catching by measurement rather than by symptom.
+#
+# Two specific properties die under normalisation:
+#   og.stub.bytediff  asserts a year stub IS index.html with one block inserted, byte for
+#                     byte. Rewrite either file's line endings independently and that stops
+#                     being true of the artefacts that actually ship.
+#   the determinism   two identical __still calls produce a bit-identical frame. That claim
+#                     is about the code that runs, and the code that runs is whatever git
+#                     handed the runner.
+#
+# It also silently defeats verify_drop, in the worst way a gate can fail: it compares the
+# site's BUILD OUTPUT against dist/, and the build output comes from the working copy, which
+# still holds the original bytes. It passes locally and forever, while a fresh clone -- the
+# GitHub Actions runner, every time -- gets something else. Measure the thing that ships.
+
+/public/index.html      -text
+/public/MANIFEST.json   -text
+/public/*.js            -text
+/public/data/**         -text
+/public/fonts/**        -text
+/public/og/**           -text
+/public/y/**            -text
