@@ -222,10 +222,16 @@
     opacity:0;transition:opacity 1.6s var(--ease)}
   #youline.on{opacity:1}
   body.still #youline{transition:none}
+  /* S18 §5b: the instrument voice testifies to the climate/energy act. Same look as
+     #youline -- another line the machine writes, not a caption. */
+  #eventline{margin-top:.35rem;letter-spacing:.05em;color:var(--ink-2);
+    opacity:0;transition:opacity 1.6s var(--ease)}
+  #eventline.on{opacity:1}
+  body.still #eventline{transition:none}
   #hudFoot em{font-style:normal;color:var(--ink-2);font-variant-numeric:tabular-nums}
   @media (max-width:820px){
     #meta{font-size:.55rem;line-height:1.65}
-    #hudSub{display:none}
+    #hudSub{max-width:24ch;font-size:.55rem;line-height:1.55}
   }
   #sound{
     position:absolute;z-index:var(--z-key);right:clamp(18px,3.4vw,52px);bottom:126px;
@@ -382,6 +388,82 @@
     font-size:.9rem;color:var(--ink-2);padding:0 24px;display:none;
   }
 
+  /* ------------------------------------------------------------------ S18: the vessel */
+  /* Sealed-cabin chrome sits ABOVE the pre-existing HUD (#axis z10, #meta/#sound/#index
+     z-key=20): "the HUD comes online behind the lines" (spec §1) is a z-order claim, not
+     just a mood -- the checklist has to actually be the thing in front and legible, or a
+     reader gets both texts interleaved. #err (z-gate=40) still tops everything.
+
+     But that claim is about the BOOT, and the elevation has to be scoped to it. #vessel is
+     the only piece of this chrome that renders unconditionally -- #canopy/#boot/#bootReady
+     are visibility:hidden or display:none outside the boot states, so their z-index is
+     inert once the film starts, while the vessel's was not. Left at 22 it also sat above
+     #axis (z10) for the whole film and hid the year-track: a plain dark bar with the
+     timeline buried under it. Base is back at 7 (below #axis, its pre-b5007b3 value); the
+     boot states raise it. */
+  #vessel{position:absolute;left:0;right:0;bottom:0;width:100%;height:9%;
+    z-index:7;pointer-events:none}
+  @media (max-width:820px){#vessel{height:5%}#vessel #vesselRim{display:none}}
+  body.failed #vessel{display:none}
+  body.sealed #vessel,body.opening #vessel,body.boot #vessel{z-index:22}
+  /* the canopy: covers the sky while sealed. visibility, not display, so the lift
+     can transition; transform, not height, so it costs nothing to animate. */
+  #canopy{position:absolute;inset:0;z-index:21;background:#030303;
+    transform:translateY(-101%);visibility:hidden;pointer-events:none;
+    transition:transform 2s var(--ease),visibility 0s linear 2s}
+  body.sealed #canopy{transform:translateY(0);visibility:visible;transition:none}
+  body.opening #canopy{transform:translateY(-101%);visibility:visible;
+    transition:transform 2s var(--ease)}
+  /* boot chrome sits above the canopy: the checklist is IN the cabin */
+  #boot{position:absolute;z-index:23;left:clamp(18px,3.4vw,52px);top:clamp(18px,3vh,34px);
+    font-family:var(--mono);font-size:.66rem;letter-spacing:.05em;line-height:2.1;
+    color:var(--ink-3)}
+  #boot .bl{opacity:0;transition:opacity .45s var(--ease);display:block;
+    background:none;border:0;padding:0;margin:0;color:var(--ink-2);
+    font:inherit;letter-spacing:inherit;text-align:left}
+  #boot .bl.on{opacity:1}
+  #boot .bl .bk{color:var(--ink-4);display:inline-block;min-width:5.2em}
+  #boot .bl.reg{color:var(--ink-1);letter-spacing:.1em}
+  #boot .bl svg{vertical-align:-1px;margin-right:.35em}
+  #boot #bl5{cursor:pointer}
+  #boot #bl5:hover #bsv,#boot #bl5:focus-visible #bsv{color:var(--ink-1)}
+  #bootReady{position:absolute;z-index:23;left:clamp(18px,3.4vw,52px);bottom:16%;
+    opacity:0;visibility:hidden;transition:opacity .6s var(--ease)}
+  body.boot #bootReady.on{opacity:1;visibility:visible}
+  #readyWord{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-3);margin-bottom:.7rem}
+  #launch{font-family:var(--mono);font-size:.72rem;letter-spacing:.26em;text-indent:.26em;
+    text-transform:uppercase;color:var(--ink-1);background:none;cursor:pointer;border:0;
+    outline:1px solid var(--ink-3);outline-offset:-1px;padding:.72rem 1.6rem}
+  #launch:hover,#launch:focus-visible{outline-color:var(--ink-1)}
+  /* boot chrome exists only while body.boot; stills and skips never show it */
+  #boot{display:none}
+  body.boot #boot{display:block}
+  body.still #boot,body.still #bootReady,body.still #canopy{display:none !important}
+  body.failed #boot,body.failed #bootReady,body.failed #canopy{display:none}
+  @media (prefers-reduced-motion:reduce){#canopy,#boot .bl,#bootReady{transition:none}}
+  #inst{pointer-events:none;z-index:4}
+  #vel{position:absolute;bottom:16px;transform:translateX(-50%);
+    font-family:var(--mono);font-size:.62rem;color:var(--ink-3);
+    font-variant-numeric:tabular-nums;letter-spacing:.05em;white-space:nowrap;
+    pointer-events:none}
+  #vtick{display:inline-block;width:2px;height:9px;background:var(--amber);
+    margin-right:7px;vertical-align:-1px;opacity:0;transition:opacity .3s}
+  #vtick.on{opacity:1}
+  /* #stage #vu, not #vu: the stage carries a blanket `#stage canvas{inset:0;width:100%;
+     height:100%}` from S0, for the three canvases that really are full-bleed (#c, #l,
+     #inst). Specificity (1,0,1) beats a bare #vu's (1,0,0), so the VU -- the one canvas in
+     there that is a 56x12 corner mark -- was being stretched over the whole viewport and
+     drawing its flat hairline right across the middle of the picture. top/left are pinned
+     back to auto explicitly: the cascade resolves per-longhand, so without them inset:0's
+     top:0/left:0 survive, and an absolutely positioned box with left, right AND width all
+     set drops `right` and lands in the wrong corner. */
+  #stage #vu{position:absolute;z-index:var(--z-key);top:auto;left:auto;
+    right:clamp(18px,3.4vw,52px);
+    bottom:calc(126px + 2.2rem);width:56px;height:12px;pointer-events:none}
+  @media (max-width:820px){#stage #vu{bottom:auto;top:calc(clamp(14px,3vh,26px) + 3rem);
+    right:clamp(14px,4vw,20px)}}
+
   @media (max-width:820px){
     #sign{bottom:8rem;padding:4rem .8rem 2.6rem}
     #colophon{font-size:.55rem;line-height:1.9}
@@ -424,6 +506,7 @@
     <canvas id="c" role="img"
       aria-label="A flight through fifteen years of a personal library, a network, courses and travel, grouped into ten domains that grow and connect over time."></canvas>
     <canvas id="l" aria-hidden="true"></canvas>
+    <canvas id="inst" aria-hidden="true"></canvas>
 
   <p id="err" role="alert"></p>
     <div id="insYear"></div>
@@ -448,18 +531,20 @@
     <div id="signB">still being written.</div>
     <div id="colophon">
       515 books, 9,264 people, fifteen years of real records. Names withheld.
-      <b>Anubhav Das.</b>
+      built by hand, from the raw exports.
+      this page is one record from a larger site &mdash;
+      <b>end of record &mdash; a. das</b>
     </div>
     <nav id="keys" aria-label="site">
-      <a id="key-about" href="/about">about</a><span class="kd" aria-hidden="true"></span>
+      <a id="key-about" href="/about">about me</a><span class="kd" aria-hidden="true"></span>
       <a id="key-writing" href="/writing">writing</a><span class="kd" aria-hidden="true"></span>
       <a id="key-contact" href="/contact">contact</a>
     </nav>
   </div>
 
   <div id="meta" aria-hidden="true">
-    <div id="hudTitle">intake</div>
-    <div id="hudSub">every book, contact, course and place, placed by domain</div>
+    <div id="hudTitle">intake · 15 years</div>
+    <div id="hudSub">one life's real records — 515 books, 9,264 people, courses, travel — placed by domain. names withheld. per field, the books tend to arrive before the people.</div>
     <hr>
     <div id="hudRows">
       <svg width="9" height="9" viewBox="-5 -5 10 10"><path d="M0-4.2 3-0 0 4.2-3 0Z" fill="#EFE7DA"/></svg>
@@ -480,8 +565,10 @@
     <!-- D6, the second person. Written by the rest clock, never baked, never stored, and
          absent from meta.counts and from every og card because __still pins it to null. -->
     <div id="youline"></div>
+    <div id="eventline"></div>
   </div>
   <button id="sound" aria-pressed="false">sound off</button>
+  <canvas id="vu" aria-hidden="true"></canvas>
   <button id="index">index</button>
 
   <div id="axis">
@@ -491,7 +578,42 @@
       <div id="chapters"></div>
       <div id="head"></div>
       <div id="year">2010</div>
+      <div id="vel"><span id="vtick"></span><span id="vv"></span></div>
     </div>
+  </div>
+
+  <!-- S18. The vessel. An occlusion, not an object (spec §2): one continuous
+       near-black shape, zero detail, one rim hairline. aria-hidden because it is
+       scenery; the reader is the pilot and is never shown. -->
+  <svg id="vessel" aria-hidden="true" viewBox="0 0 100 9" preserveAspectRatio="none">
+    <path d="M0,9 L0,1.5 Q12,4.6 30,5.2 Q50,5.8 70,5.2 Q88,4.6 100,1.5 L100,9 Z"
+          fill="#050505"/>
+    <path id="vesselRim" d="M0,1.5 Q12,4.6 30,5.2 Q50,5.8 70,5.2 Q88,4.6 100,1.5"
+          fill="none" stroke="rgba(239,231,218,.13)" stroke-width=".18"/>
+  </svg>
+
+  <!-- S18. The canopy: a shade over the SKY, not over the cabin. Present only
+       while body.sealed; LAUNCH lifts it. -->
+  <div id="canopy" aria-hidden="true"></div>
+
+  <!-- S18. The boot checklist. Real numbers only; the counts line is written by
+       boot.js from meta so a stale HTML copy cannot drift from the data. -->
+  <div id="boot" aria-hidden="true">
+    <div class="bl reg" id="bl0">A. DAS — intake record · 2010 → now</div>
+    <div class="bl" id="bl1"><span class="bk">sources</span><span id="blSources"></span></div>
+    <div class="bl" id="bl2"><span class="bk">glyphs</span>
+      <svg width="9" height="9" viewBox="-5 -5 10 10"><path d="M0-4.2 3-0 0 4.2-3 0Z" fill="#EFE7DA"/></svg>
+      <svg width="9" height="9" viewBox="-5 -5 10 10"><circle r="2.2" fill="#EFE7DA" opacity=".62"/></svg>
+      <svg width="9" height="9" viewBox="-5 -5 10 10"><rect x="-2.2" y="-2.2" width="4.4" height="4.4" fill="none" stroke="#EFE7DA" stroke-width="1" opacity=".72"/></svg>
+      <svg width="9" height="9" viewBox="-5 -5 10 10"><circle r="2.6" fill="none" stroke="#EFE7DA" stroke-width="1"/></svg>
+      <span>4/4</span></div>
+    <div class="bl" id="bl3"><span class="bk">privacy</span>names withheld — a person is theme, year, type</div>
+    <div class="bl" id="bl4"><span class="bk">claim</span>the books arrive years before the people. watch for it.</div>
+    <button class="bl" id="bl5"><span class="bk">sound</span><span id="bsv">off</span></button>
+  </div>
+  <div id="bootReady">
+    <div id="readyWord">ready</div>
+    <button id="launch">launch</button>
   </div>
   </div>
   <div id="restsnap"></div>

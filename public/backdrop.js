@@ -72,6 +72,26 @@ const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 
 /* ------------------------------------------------------------------ shaders ------------- */
 
+/* S18 §5. The lens: screen-space radial displacement r' = r - k/r-shaped pull toward the
+ * mass. Applied to invented atmosphere only -- these two snippets are shared by every
+ * layer's vertex shader (VS_WORLD covers the gas/deep/medium world-space points, VS_SKY
+ * covers haze+star), so "the same law everywhere" (Task 8) is one definition, not four
+ * copies that could drift apart. Data (field.js) never receives this uniform at all. */
+const LENS_UNIFORM = 'uniform vec3 uLens;   // x,y in 0..1 screen space, z = strength k (0 disables)';
+const LENS_WARP = `
+  if (uLens.z > 0.0) {
+    vec2 ndc = gl_Position.xy / gl_Position.w;
+    vec2 c = uLens.xy * 2.0 - 1.0;
+    vec2 d = ndc - c;
+    float r = length(d) + 1e-4;
+    float R = 0.42;                       // lens radius in NDC
+    if (r < R) {
+      float s = 1.0 - uLens.z * (1.0 - r / R) * (1.0 - r / R);
+      ndc = c + d * s;
+      gl_Position.xy = ndc * gl_Position.w;
+    }
+  }`;
+
 /* World-space soft primitive (layers 2 and 3). Full parallax; layer 2 gets very little of it
  * simply by being ten times further out than the field. */
 const VS_WORLD = `#version 300 es
@@ -83,6 +103,7 @@ uniform mat4 uView, uProj;
 uniform float uHalfH;                // half the height of the CURRENT render target, in px
 uniform float uMinPx, uMaxPx, uSoftPx;
 uniform float uTime, uDrift, uIntensity;
+${LENS_UNIFORM}
 out vec3 vCol;
 out float vAlpha;
 void main(){
@@ -102,6 +123,7 @@ void main(){
   // still have w<0 and are still clipped.
   clip.z = clamp(clip.z, -abs(clip.w)*0.99999, abs(clip.w)*0.99999);
   gl_Position = clip;
+${LENS_WARP}
   float px = 2.0 * aParam.x * uProj[1][1] * uHalfH / d;
   gl_PointSize = clamp(px, uMinPx, uMaxPx);
   // Fade out anything the camera is inside, so gas never washes the frame.
@@ -130,12 +152,14 @@ uniform mat4 uView, uProj;
 uniform float uHalfH, uPixelScale, uMinPx, uMaxPx;
 uniform float uTime, uTwinkle, uIntensity;
 uniform float uAngular;              // 0: size is device px (stars). 1: size is radians (haze).
+${LENS_UNIFORM}
 out vec3 vCol;
 out float vAlpha;
 void main(){
   vec3 d = mat3(uView) * aDir;                 // rotation only. translation is structurally absent.
   vec4 clip = uProj * vec4(d, 0.0);
   gl_Position = vec4(clip.xy, clip.w*0.99999, clip.w);
+${LENS_WARP}
   float px = mix(aParam.x * uPixelScale, 2.0 * aParam.x * uProj[1][1] * uHalfH, uAngular);
   gl_PointSize = clamp(px, uMinPx, uMaxPx);
   float tw = 1.0 + uTwinkle * aParam.z * sin(uTime * aParam.w + aCol.a);
@@ -493,9 +517,9 @@ export function createBackdrop(gl, opts = {}) {
 
   for (const s of [shWorld, shSky, shFull, shSoft, shStar, shComp]) gl.deleteShader(s);
 
-  const uGas = uniforms(gl, pGas, ['uView', 'uProj', 'uHalfH', 'uMinPx', 'uMaxPx', 'uSoftPx', 'uTime', 'uDrift', 'uIntensity']);
-  const uHaze = uniforms(gl, pHaze, ['uView', 'uProj', 'uHalfH', 'uPixelScale', 'uMinPx', 'uMaxPx', 'uTime', 'uTwinkle', 'uIntensity', 'uAngular']);
-  const uStar = uniforms(gl, pStar, ['uView', 'uProj', 'uHalfH', 'uPixelScale', 'uMinPx', 'uMaxPx', 'uTime', 'uTwinkle', 'uIntensity', 'uAngular']);
+  const uGas = uniforms(gl, pGas, ['uView', 'uProj', 'uHalfH', 'uMinPx', 'uMaxPx', 'uSoftPx', 'uTime', 'uDrift', 'uIntensity', 'uLens']);
+  const uHaze = uniforms(gl, pHaze, ['uView', 'uProj', 'uHalfH', 'uPixelScale', 'uMinPx', 'uMaxPx', 'uTime', 'uTwinkle', 'uIntensity', 'uAngular', 'uLens']);
+  const uStar = uniforms(gl, pStar, ['uView', 'uProj', 'uHalfH', 'uPixelScale', 'uMinPx', 'uMaxPx', 'uTime', 'uTwinkle', 'uIntensity', 'uAngular', 'uLens']);
   const uComp = uniforms(gl, pComp, ['uTex', 'uInvRes', 'uOrigin']);
 
   /* ---- geometry ---- */
@@ -688,6 +712,10 @@ export function createBackdrop(gl, opts = {}) {
     const I = o.intensity;
     const vp = p.viewport || [0, 0, W, H];
     if (p.resync) snapped = false;
+    /* S18 §5. lensAt(T) in app.js already zeroes this under reduced motion and outside
+       its authored window; read once here and apply identically to every program. */
+    const lens = p.lens || null;
+    const setLens = u => gl.uniform3f(u.uLens, lens ? lens.x : 0, lens ? lens.y : 0, lens ? lens.k : 0);
 
     save(vp);
 
@@ -720,6 +748,7 @@ export function createBackdrop(gl, opts = {}) {
         gl.uniform1f(uHaze.uTwinkle, 0);
         gl.uniform1f(uHaze.uIntensity, I);
         gl.uniform1f(uHaze.uAngular, 1);
+        setLens(uHaze);
         gl.drawArrays(gl.POINTS, 0, o.hazeCount);
       }
 
@@ -733,6 +762,7 @@ export function createBackdrop(gl, opts = {}) {
         gl.uniform1f(uGas.uMaxPx, maxPointSize);
         gl.uniform1f(uGas.uTime, time);
         gl.uniform1f(uGas.uIntensity, I);
+        setLens(uGas);
         if (wantDeep) {
           gl.uniform1f(uGas.uDrift, 0);
           gl.uniform1f(uGas.uSoftPx, fbH * 1.2);       // the deep is already unresolvable
@@ -772,6 +802,7 @@ export function createBackdrop(gl, opts = {}) {
       gl.uniform1f(uStar.uTwinkle, twinkle);
       gl.uniform1f(uStar.uIntensity, I);
       gl.uniform1f(uStar.uAngular, 0);
+      setLens(uStar);
       gl.drawArrays(gl.POINTS, 0, o.starCount);
     }
 
@@ -789,6 +820,7 @@ export function createBackdrop(gl, opts = {}) {
       gl.uniform1f(uGas.uTime, time);
       gl.uniform1f(uGas.uDrift, drift);
       gl.uniform1f(uGas.uIntensity, I);
+      setLens(uGas);
       gl.drawArrays(gl.POINTS, RANGE.dust[0], RANGE.dust[1]);
     }
 

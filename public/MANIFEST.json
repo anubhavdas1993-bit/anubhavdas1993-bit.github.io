@@ -2,13 +2,13 @@
   "files": [
     {
       "path": "index.html",
-      "sha256": "4d4d49dead5aa99b31aedebde87b428b40cec1f5f517b3fa9454fed8cb29c9cc",
-      "bytes": 27431
+      "sha256": "753722c1d9542a6a4b90e5bed279fa9ed1186aa2a9691d8f9f42481b3e7b8d91",
+      "bytes": 35700
     },
     {
       "path": "app.js",
-      "sha256": "2c3d716794dc38a40b0a1cac7f76b8b14307c2990cf0a9d24d8e4a1bb7980603",
-      "bytes": 99413
+      "sha256": "ccb2a5e92235f26aa3c01fb5a0480e28a967d1f9f0ea2ce47fa2af7fedd3a8a4",
+      "bytes": 115869
     },
     {
       "path": "glx.js",
@@ -22,8 +22,8 @@
     },
     {
       "path": "field.js",
-      "sha256": "8f8a5631f54bd7dbb29fa1ff81984d50b0df1864bb6bf18a0ef836f164050aa1",
-      "bytes": 40596
+      "sha256": "68efa4e43b627588db9da03428dcc16c707dacd49ddf3a6cf0f591fdc7839052",
+      "bytes": 41474
     },
     {
       "path": "post.js",
@@ -37,13 +37,23 @@
     },
     {
       "path": "backdrop.js",
-      "sha256": "ac7fc96ea495dba334c9149f9d05ea5cbadf1af6d7b1d0e3b8f4763702eaea46",
-      "bytes": 36304
+      "sha256": "1be7167685cba27dc2335855b5297489e86f096e68ee958e487c3db7859fb6ce",
+      "bytes": 37742
     },
     {
       "path": "audio.js",
       "sha256": "ed20281cdeded644544297566ec743d4878242360ce920c38bf1186c33ac72a2",
       "bytes": 48248
+    },
+    {
+      "path": "boot.js",
+      "sha256": "e6dfab4eed34ea85adb6fb07b3dc6535ffa51c66e37125ae63775d6808aceccf",
+      "bytes": 3489
+    },
+    {
+      "path": "instruments.js",
+      "sha256": "055174157fec8515a0aea52979acc1df8a4152983bc85a2b7f7606bd91079589",
+      "bytes": 8405
     },
     {
       "path": "fonts/b612-regular.woff2",
@@ -76,5 +86,5 @@
       "bytes": 778130
     }
   ],
-  "payload_mb": 1.156
+  "payload_mb": 1.195
 }

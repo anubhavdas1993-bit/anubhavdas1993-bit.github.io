@@ -31,6 +31,13 @@ uniform float u_sizeScale;   // viewportH / (2 tan(fov/2)), in device px
 uniform float u_time;
 uniform float u_settle;
 uniform float u_heat[10];
+/* S18 §5b. Per-galaxy gain, default 1.0 for every galaxy: the climate/energy act's
+   growth term. No separate halo term exists in this shader to multiply -- heat already
+   modulates ignite directly (below) -- so the gain rides the same site, on the whole
+   ignite value rather than just the heat term, because "the pair visibly outgrows the
+   field" (spec §5b) has to hold for a mote that arrived years ago and isn't currently
+   hot, not only for one still igniting. */
+uniform float u_galGain[10];
 uniform float u_dpr;
 uniform float u_veil;        // 0..1, attenuates TRANSIENTS only. Never positions.
 uniform float u_ext;         // aerial extinction strength, 0 outside the dive
@@ -145,6 +152,7 @@ void main() {
   float viewZ = max(clip.w, 1.0);
   // a galaxy adding a lot this year burns; a large settled one sits cool
   float heat = a_gal >= 0.0 ? u_heat[int(a_gal)] : 0.0;
+  float galGain = a_gal >= 0.0 ? u_galGain[int(a_gal)] : 1.0;
 
   /* The ember never holds perfectly still, and it holds stiller the heavier it is. The
      rates are irrational multiples of each other so the field never beats as one object. */
@@ -174,7 +182,7 @@ void main() {
      a second must not strobe, and the answer is not to move anything or to skip anything:
      it is to turn the transient down and leave the world exactly where it is. */
   float veilAtt = 1.0 - 0.72 * u_veil;
-  v_ignite = ((1.0 - p) * veilAtt) + heat * 0.35;
+  v_ignite = (((1.0 - p) * veilAtt) + heat * 0.35) * galGain;
   v_col = a_col;
   /* Emission falls off as a mote resolves. A point light that keeps its full intensity while
      growing to thirty pixels stops being a star and becomes a white blob: near books were
@@ -706,6 +714,7 @@ export function createField(gl, G) {
   const lineCount = instanceCount;
 
   const heat = new Float32Array(10);
+  const galGain = new Float32Array(10).fill(1);
   const filB = new Float32Array(12).fill(1);
 
   return {
@@ -725,7 +734,7 @@ export function createField(gl, G) {
 
     draw({ viewProj, year, capMix, sizeScale, time, settle, heatArr, dpr, bookGain = 2.6,
            veil = 0, ext = 0, extFall = 1400, extNear = 260,
-           heroIdx = -1, heroP = 0, filBright = null,
+           heroIdx = -1, heroP = 0, filBright = null, galGain: galGainArr = null,
            viewport = null, widthPx = 2.6, runners = 1, retrace = 1 }) {
       gl.enable(gl.BLEND);
       gl.depthMask(false);
@@ -774,6 +783,9 @@ export function createField(gl, G) {
       gl.uniform1f(prog.u.u_heroP, heroP);
       heat.set(heatArr.subarray ? heatArr.subarray(0, 10) : heatArr.slice(0, 10));
       if (prog.u.u_heat) gl.uniform1fv(prog.u.u_heat, heat);
+      if (galGainArr) galGain.set(galGainArr.subarray ? galGainArr.subarray(0, 10) : galGainArr.slice(0, 10));
+      else galGain.fill(1);
+      if (prog.u.u_galGain) gl.uniform1fv(prog.u.u_galGain, galGain);
       gl.drawArrays(gl.POINTS, 0, n);
 
       gl.bindVertexArray(null);

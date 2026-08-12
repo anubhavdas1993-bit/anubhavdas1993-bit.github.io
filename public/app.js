@@ -16,20 +16,34 @@ import { createCamera } from './camera.js';
 import { createField } from './field.js';
 import { createPost } from './post.js';
 import { createLabels } from './labels.js';
+import { createBoot } from './boot.js';
+import { createInstruments } from './instruments.js';
 import { v3, program, buffer, attrib } from './glx.js';
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* S18. Seal the cabin before the first paint — but only for the readers who get a
+   boot at all. A deep link, reduced motion, or no-JS crawler must never meet a shade:
+   for them the markup default (no class) is already the open sky. */
+const S18_DEEP = (() => { const d = parseInt(location.hash.slice(1), 10);
+  return d >= 2010 && d <= 2026 ? d : null; })();
+if (S18_DEEP == null && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.body.classList.add('sealed');
+}
+/* bank_pp 3.91deg >= 2.0: the ladder earns its tilt (S18 measurements log). */
+const INST_LADDER = true;
 const el = id => document.getElementById(id);
 const smooth01 = x => { const t = x < 0 ? 0 : x > 1 ? 1 : x; return t * t * (3 - 2 * t); };
 
 const cv = el('c');
 const cv2 = el('l');
-let gl, G, cam, field, post, labels, backdrop = null;
+let gl, G, cam, field, post, labels, backdrop = null, inst = null;
 
 let W = 1, H = 1, DPR = 1, dprCap = 1.75;
 let T = 0, ended = false, failed = false, veil = 0;
-let started = false, deepYear = null, score = null;
+let started = false, deepYear = null, score = null, boot = null;
 let pacing = [], yearNew = {}, totalMotes = 1;
+let galYearNew = null, giClimate = -1, giEnergy = -1;
+const galGainArr = new Float32Array(10);
 let namedMotes = [];
 let pointer = null, lookNX = 0, lookNY = 0;
 
@@ -153,6 +167,7 @@ async function init() {
     field = createField(gl, G);
     post = createPost(gl);
     labels = createLabels(cv2);
+    inst = createInstruments(document.getElementById('inst'));
   } catch (e) { return fail(e, 'The renderer could not start on this device.'); }
 
   // optional: the backdrop is atmosphere, and the page is still legible without it
@@ -183,6 +198,28 @@ async function init() {
   for (const m of G.motes) if (yearNew[m.y] != null) yearNew[m.y]++;
   totalMotes = G.motes.length;
 
+  /* S18 §5b. Per-galaxy, per-year arrivals — the real numbers the climate/energy act
+     is driven by. Same source as the HUD counters; nothing invented.
+     m.g is an ARRAY (a mote can carry more than one thread/domain, e.g. [4, 0]), not a
+     scalar. agg()'s pre-existing heat/halo system only counts m.g[0] (a mote's PRIMARY
+     galaxy) because that system needs each mote counted exactly once across all ten
+     galaxies. This table counts ANY membership instead -- a mote counts toward every
+     galaxy it threads through -- because that is the convention the spec's cited
+     figures were measured with: primary-only counting gives 276 new / 155 people for
+     climate+energy in 2024, but any-membership gives exactly 372 / 233, matching
+     spec §5b's council-verified numbers to the mote. Verified against data/graph.json
+     directly (S18 measurements log) before writing this loop, not assumed. */
+  galYearNew = G.galaxies.map(() => ({}));
+  for (const m of G.motes) {
+    if (m.y == null) continue;
+    for (const gi of (m.g || [])) {
+      if (!galYearNew[gi]) continue;
+      galYearNew[gi][m.y] = (galYearNew[gi][m.y] || 0) + 1;
+    }
+  }
+  giClimate = G.galaxies.findIndex(g => g.name === 'Climate tech');
+  giEnergy = G.galaxies.findIndex(g => g.name === 'Energy');
+
   AUTOPLAY_S = G.meta.autoplaySeconds || AUTOPLAY_S;
 
   /* The hero is located ONCE, by matching the bake's emitted title and year against the
@@ -197,8 +234,18 @@ async function init() {
   labInit();
   buildPacing();
   buildTmap();
+  buildSlamWindow();
   buildNameThresholds();
   buildAxis();
+  let storedSound = false;
+  try { storedSound = localStorage.getItem('ofd.sound') === 'on'; } catch {}
+  boot = createBoot({
+    kiosk: KIOSK, reduced: REDUCED,
+    counts: hudCounts(),        // step 4 defines this
+    onLaunch: onBootLaunch,     // step 5 defines this
+    initialSound: storedSound,  // S18 task 9: a returning muter is never re-defaulted
+  });
+  window.__boot = () => boot.probe();
   resize();
   addEventListener('resize', resize);
   wireInput();
@@ -233,7 +280,7 @@ async function init() {
        catastrophic here: called AFTER stillMode is set, it clears the flag that __still just
        set, so __still un-parked itself and every og image, golden and deep link rendered
        whatever the loop drew next. Retire first, THEN park. */
-    retireAttract(); skipCaption();
+    retireAttract(); skipCaption(); boot?.pin();
     /* PIN THE CHROME, not just the field.
        __still promises that two identical calls produce an identical frame, and since the
        chrome moved inside the sticky stage it is IN that frame. Two things about it were
@@ -363,17 +410,24 @@ function begin() {
      nobody can follow is a dead affordance sitting under the signature. */
   if (KIOSK) document.body.classList.add('kiosk');
   if (deepYear != null) {
+    boot?.skip();
     /* A deep link arrives already somewhere. It skips the cold open, because the sentence
        condensing out of dust is an OPENING and this reader did not open anything. */
     skipCaption(); museum = 'driven'; T = yearLanding(deepYear); goToT(T);
   } else if (REDUCED) {
+    boot?.skip();
     skipCaption(); museum = 'rest'; T = 1; ended = true;
+  } else {
+    /* S18: the boot IS the opening. The condensing caption (CAP_A) belonged to the
+       cold open this replaces; Line B at the reveal is untouched (draw() ~1389). */
+    skipCaption();
   }
   loadScore();
 }
 
 function fail(e, msg) {
   console.error(e);
+  boot?.skip();
   failed = true;
   const err = el('err');
   if (err) { err.style.display = 'block'; err.textContent = msg; }
@@ -387,15 +441,58 @@ async function loadScore() {
     const m = await import('./audio.js');
     score = m.createScore();
     const btn = el('sound');
-    btn.addEventListener('click', () => {
-      if (!score.isRunning()) { score.start(); score.setMuted(false); }
-      else score.setMuted(!score.isMuted());
-      const on = score.isRunning() && !score.isMuted();
-      btn.textContent = on ? 'sound on' : 'sound off';
-      btn.setAttribute('aria-pressed', String(on));
-    });
+    btn.addEventListener('click', () => setSound(!(score.isRunning() && !score.isMuted())));
   } catch (e) { console.warn('score unavailable', e); el('sound')?.remove(); }
 }
+
+/* S18 task 9. One function every change of audible state goes through, so the boot
+   line, the #sound button and localStorage can never read three different answers to
+   "is sound on". persist:false is for the launch-click path -- the boot's own sound
+   preference was already the thing that decided to call this, so writing it back is a
+   no-op at best and a footgun at worst if the two ever disagree. */
+function setSound(on, { persist = true } = {}) {
+  if (!score) return;
+  if (on && !score.isRunning()) score.start();
+  score.setMuted(!on);
+  if (persist) { try { localStorage.setItem('ofd.sound', on ? 'on' : 'off'); } catch {} }
+  syncSoundButton();
+}
+
+/* S18. LAUNCH: the canopy opens, the film begins, and the click that did it is the
+   one legal WebAudio unlock this page gets. Sound stays opt-in: the context is
+   resumed so a later opt-in is instant, but the score starts only if the boot's
+   sound line was flipped on (spec §7). */
+function onBootLaunch({ gesture, sound }) {
+  skipCaption(); markOpened();
+  if (gesture && score) {
+    if (sound) setSound(true, { persist: false });
+    else score.start && primeAudio();
+  }
+}
+/* Resume-only: creates/uwakes the context via the score's own start path but keeps
+   it silent. start() ramps from gain 0 and setMuted(true) holds it there. */
+function primeAudio() {
+  if (!score.isRunning()) { score.start(); score.setMuted(true); }
+}
+function syncSoundButton() {
+  const btn = el('sound'); if (!btn) return;
+  const on = score && score.isRunning() && !score.isMuted();
+  btn.textContent = on ? 'sound on' : 'sound off';
+  btn.setAttribute('aria-pressed', String(on));
+}
+/* window.__audioState().ctx reports the real gesture-gated unlock state for Task 2's
+   `launch` check. audio.js's AudioContext is a private closure var with no exposed
+   getter (audio.js stays untouched, per spec §9); score.isRunning() is the honest
+   probe -- true only once start() has actually run, which only onBootLaunch's
+   gesture branch (or a manual #sound click) ever calls. Kiosk passes gesture:false,
+   so onBootLaunch above never calls primeAudio() there either -- 'suspended' stays
+   'suspended', reported honestly as 'idle', never claimed as 'running'. */
+window.__audioState = () => {
+  let ctxState = 'absent';
+  try { ctxState = (score && score.isRunning()) ? 'running' : 'idle'; } catch {}
+  const claimsOn = el('sound')?.textContent === 'sound on';
+  return { ctx: ctxState, claimsOn };
+};
 
 /* ---------------------------------------------------------------- fallback path
 
@@ -467,6 +564,58 @@ function yearToT(y) {
   const i = Math.max(0, Math.min(G.meta.y1 - G.meta.y0, Math.floor(y - G.meta.y0)));
   return pacing[i];
 }
+/* S18 §5b. Cumulative arrivals for one galaxy through a given year, from the real
+   per-year table above -- never re-derived, never typed as a literal. */
+function galCum(gi, year) {
+  let s = 0;
+  for (let y = G.meta.y0; y <= Math.floor(year); y++) s += galYearNew[gi][y] || 0;
+  return s;
+}
+/* S18 §5b. The other half of the same table: how hot is this galaxy RIGHT NOW, as a
+   fraction of its own hottest year. galCum answers "how much has arrived", which is a
+   ramp; this answers "how much is arriving", which is an event. The act needs the second.
+   Peak is per-galaxy and cached once -- it is a property of the baked record, not of T. */
+const galPeakCache = new Float32Array(10);
+function galPeak(gi) {
+  if (!galPeakCache[gi]) {
+    let m = 0;
+    for (let y = G.meta.y0; y <= G.meta.y1; y++) m = Math.max(m, galYearNew[gi][y] || 0);
+    galPeakCache[gi] = Math.max(1, m);
+  }
+  return galPeakCache[gi];
+}
+/* Lerped across the year boundary, exactly as growthLerp does and for the same stated
+   reason -- a floor here would step the halo on the first of January. */
+function galRateAt(gi, year) {
+  const yi = Math.floor(year), f = year - yi;
+  const a = galYearNew[gi][yi] || 0, b = galYearNew[gi][yi + 1] || 0;
+  return Math.min(1, (a + (b - a) * f) / galPeak(gi));
+}
+/* S18. v(T): years per second at the authored pace. Finite difference over a window
+   wide enough to be stable at the tmap's resolution. */
+function velYrPerS(t) {
+  const e = 0.004;
+  const a = tToYear(Math.max(0, t - e)), b = tToYear(Math.min(1, t + e));
+  return (b - a) / ((Math.min(1, t + e) - Math.max(0, t - e)) * AUTOPLAY_S);
+}
+/* S18. The one argued amber (spec §4.2): a 2px tick beside the velocity readout,
+   on only through the pacing's hardest acceleration, <= 2s of film time. Owner-
+   approved over the guardian's one-amber objection; both arguments live in the spec.
+   Precomputed once from the same velocity function the readout displays. */
+let slamT0 = -1, slamT1 = -1;
+function buildSlamWindow() {
+  const N = 1000; let maxA = 0; const acc = new Float32Array(N + 1);
+  for (let i = 1; i < N; i++) {
+    const a = Math.abs(velYrPerS((i + 1) / N) - velYrPerS((i - 1) / N)) * N / 2;
+    acc[i] = a; if (a > maxA) maxA = a;
+  }
+  let lo = -1, hi = -1;
+  for (let i = 1; i < N; i++) if (acc[i] >= 0.85 * maxA) { if (lo < 0) lo = i; hi = i; }
+  slamT0 = lo / N; slamT1 = hi / N;
+  const capS = 2.0 / AUTOPLAY_S;                       // <= 2s of film
+  if (slamT1 - slamT0 > capS) { const m = (slamT0 + slamT1) / 2;
+    slamT0 = m - capS / 2; slamT1 = m + capS / 2; }
+}
 
 /* per-year aggregates, cached: recomputing at 60Hz cost ~120k array walks a second */
 const aggCache = new Map();
@@ -489,6 +638,20 @@ function agg(yi) {
 /* The year each galaxy's name earns the right to exist: the fractional year its population
    crosses 34, resolved once from the same aggregates the count used to be read from live.
    Computed at load, never per frame, and a pure function of the data. */
+/* S18. The boot's sources line reads the same population split agg()/updateHud() already
+   commit to (line ~646 above): "people and dust are one population on this readout ...
+   an unclassified contact is still a person he met." The measurements log confirms this
+   is what makes the count match PRODUCT.md's 9,264 — person (5,468) + dust (3,796). */
+function hudCounts() {
+  const c = { books: 0, people: 0, courses: 0, places: 0 };
+  for (const m of G.motes) {
+    if (m.t === 'book') c.books++;
+    else if (m.t === 'person' || m.t === 'dust') c.people++;
+    else if (m.t === 'course') c.courses++;
+    else if (m.t === 'place') c.places++;
+  }
+  return c;
+}
 function buildNameThresholds() {
   nameEnterYear = new Float32Array(G.galaxies.length).fill(Infinity);
   for (const g of G.galaxies) {
@@ -633,6 +796,33 @@ function updateHud(year, yi) {
   setHud('cFil', 'fil', fil);
 }
 
+/* S18. The comms VU: a hairline that moves when sound is live and lies flat when it
+   is not. Reads the score's own analyser tap; frozen under reduced motion (the text
+   state carries the message); absent from stills (chrome law). */
+function drawVU(still) {
+  const cvV = document.getElementById('vu'); if (!cvV) return;
+  /* `if (!cvV.width)` could never fire: a <canvas> with no width attribute reports the
+     HTML default 300, not 0, so the backing store stayed 300x150 and every line below was
+     drawn into the wrong box. Compare against the size we actually want instead. */
+  if (cvV.width !== 112) { cvV.width = 112; cvV.height = 24; }
+  const c2 = cvV.getContext('2d');
+  c2.clearRect(0, 0, cvV.width, cvV.height);
+  const live = score && score.isRunning() && !score.isMuted();
+  const tap = live && !REDUCED && !still && window.__scoreTap ? window.__scoreTap() : null;
+  const amp = tap ? Math.min(1, (tap.rms ?? 0) * 6) : 0;
+  c2.strokeStyle = 'rgba(239,231,218,.52)'; c2.lineWidth = 1;
+  c2.beginPath();
+  const N = 48;
+  for (let i = 0; i <= N; i++) {
+    const x = i / N * cvV.width;
+    const y = cvV.height / 2 + (amp
+      ? Math.sin(i * 0.9 + (performance.now() / 1000) * 3) * amp * cvV.height * 0.36
+      : 0);
+    i ? c2.lineTo(x, y) : c2.moveTo(x, y);
+  }
+  c2.stroke();
+}
+
 let trackRect = null, yearW = 40, lastYr = null;
 function updateAxis(year) {
   if (!trackRect) return;
@@ -654,6 +844,15 @@ function updateAxis(year) {
   }
   el('year').style.transform =
     `translateX(${Math.max(0, Math.min(trackRect.width - yearW, headX - yearW / 2))}px)`;
+  /* S18. Velocity rides the head at the same horizontal position #year just computed
+     for itself -- position and readout are one object (index.html's existing law for
+     #year), extended to the new instrument rather than reinvented for it. */
+  const vel = el('vel');
+  if (vel) {
+    el('vv').textContent = velYrPerS(T).toFixed(2) + ' yr/s';
+    vel.style.left = headX + 'px';
+    el('vtick').classList.toggle('on', T >= slamT0 && T <= slamT1);
+  }
 }
 
 /* ---------------------------------------------------------------- caption
@@ -757,6 +956,7 @@ function resize() {
   cv.width = Math.max(1, (W * DPR) | 0); cv.height = Math.max(1, (H * DPR) | 0);
   cv.style.width = W + 'px'; cv.style.height = H + 'px';
   labels.resize(W, H, Math.min(DPR, 2));
+  inst && inst.resize(W, H, Math.min(DPR, 2));
   post.resize(cv.width, cv.height);
   backdrop?.resize(cv.width, cv.height);
   trackRect = el('track').getBoundingClientRect();
@@ -1178,6 +1378,15 @@ function loop(now) {
   const raw = now - last, dt = Math.min(0.05, raw / 1000);
   last = now;
 
+  /* boot gets its OWN, more generous cap on the same raw delta, not the camera's dt.
+     dt is capped at 0.05s to stop the camera jumping on a slow frame; the checklist is
+     not camera motion, and under a slow renderer (pagelab's deliberately-slow SwiftShader
+     measures ~58ms/frame here) that 0.05 cap alone would starve boot's clock to roughly
+     half real time, blowing the ~4s READY budget for a reason that has nothing to do with
+     the boot itself. Still purely dt-accumulation-driven (no wall-clock read inside
+     boot.js), still __still-pinnable, still bounded against a long-backgrounded tab. */
+  if (boot && boot.active() && !stillMode) boot.update(Math.min(0.5, raw / 1000));
+
   if (started && raw > 0 && raw < 400) {
     frameAvg += (raw - frameAvg) * 0.05;
     frameVar += (Math.abs(raw - frameAvg) - frameVar) * 0.05;
@@ -1258,6 +1467,23 @@ function loop(now) {
 
 const noHeat = new Float32Array(10);
 
+/* S18. The unseen mass (spec §5). Strength is a half-sine over the recorded window;
+   the center slides across the frame. Backdrop-only by construction: the uniform is
+   consumed in backdrop.js vertex shaders and nowhere else. Data never warps.
+   Window measured fresh against the current baked pacing (S18 measurements log, Task
+   8): the plan's literal 2012-2015 search range has no gap reaching the 0.03 minimum
+   (sparse years are traversed QUICKLY in T, not slowly), and the spec's own T-hint
+   overshoots the 2020 year-landing under this pacing. The 2016-2017 gap -- the widest
+   gap adjacent to the plan's stated range, and literally the named boundary year
+   (FIRST_JOB=2016 in buildAxis()) -- inset 20% each side, is what the log settled on. */
+const LENS_T0 = 0.09801, LENS_T1 = 0.15519;
+function lensAt(t) {
+  if (REDUCED || t <= LENS_T0 || t >= LENS_T1) return null;
+  const p = (t - LENS_T0) / (LENS_T1 - LENS_T0);
+  return { x: 0.15 + 0.7 * p, y: 0.42, k: 0.55 * Math.sin(p * Math.PI) };
+}
+window.__lensAt = lensAt;   // debug probe, same licence as __nf/__probe/__you
+
 /* ================================================================ the grade
 
    Everything the camera does to the light, in one function of T, keyed in YEAR space
@@ -1311,7 +1537,16 @@ function grade(T, year) {
   /* DETONATION. 2016 and 2024, and nothing else, ever. Sources burn hotter and the bloom
      threshold eases so the burn spreads; the exposure does not move by a thousandth. These
      are the only two windows in which paper white may occur, and the audit asserts it. */
-  const det = Math.max(detWindow(year, 2016, 17.2), detWindow(year, 2024, 25.2));
+  /* 17.2 and 25.2 were 2017.2 and 2025.2 with the century dropped. detWindow's falling
+     shoulder is 1 - smooth01((year - (b - 0.5)) / 0.5), so b=17.2 evaluated
+     (2016 - 16.7) / 0.5 = 3999, clamped to 1, and multiplied the whole window by zero:
+     det was identically 0.000000 at every year of the record, measured over 101 runtime
+     samples and confirmed in closed form. The entire act was dead -- threshold never left
+     0.78, bloom never left 1.0, halation never rose off 0, bookGain never left 1.75.
+     tools/gates.json's paperwhite.windows carries the SAME typo and is NOT read by any
+     tool in tools/, which is why the suite stayed green: it was green because the act
+     never fired. That file is owner-only; this fix is the prototype half. */
+  const det = Math.max(detWindow(year, 2016, 2017.2), detWindow(year, 2024, 2025.2));
   g.det = det;
   g.threshold = 0.78 - 0.16 * det;
   g.bloom = 1.0 + 0.10 * det;
@@ -1374,6 +1609,7 @@ function draw(clock, dt, still = null) {
       // shed the diffuse gas first: it owns its own offscreen buffer and is the most
       // expensive layer, while being the least load-bearing thing on screen
       layers: quality >= 2 ? { sky: true, deep: false, medium: true, gas: false } : undefined,
+      lens: lensAt(T),
     });
   }
 
@@ -1400,6 +1636,29 @@ function draw(clock, dt, still = null) {
   lastGrade = { exposure: +gr.exposure.toFixed(4), mired: +gr.mired.toFixed(3),
                 lift: +gr.lift.toFixed(5), det: +gr.det.toFixed(3),
                 vignette: +gr.vignette.toFixed(3), ext: +gr.ext.toFixed(3) };
+  /* S18 §5b growth: halo gain for climate+energy only, 0.35 max lift so nothing clips the
+     paperwhite budget. RATE, not total.
+
+     It rode two CUMULATIVE terms (frac and late, both galCum ratios), which made the halo
+     a ramp that reached its 1.35 ceiling in 2026 -- two years AFTER the 2024 detonation it
+     exists to render, and by then grade() has already lifted the whole frame anyway.
+     Measured against data/graph.json the gain at 2024 was 1.1015 (climate) / 1.1211
+     (energy): a 10% halo lift at the moment §5b calls the record's own detonation. And
+     because field.js:185 is v_ignite = ((1-p)*veilAtt + heat*0.35) * galGain, and a settled
+     mote has p=1, that 10% multiplied heat*0.35 alone -- about 4% of emission.
+
+     Rate is more data-true than the ramp, not less: it is f(galYearNew), the same real
+     per-year table the tape already testifies from, over the galaxy's own hottest year. So
+     2024 pins the ceiling because 2024 IS the hottest year -- climate 242, energy 130.
+     Interpolated across the year boundary for the reason growthLerp already states in its
+     own comment: nothing in this record happened on the first of January. */
+  galGainArr.fill(1);
+  for (const gi of [giClimate, giEnergy]) {
+    if (gi < 0) continue;
+    /* decision 11 scopes the act to 2021 onward. A smooth ramp in year, not another mass
+       term -- it opens once and never argues with the rate underneath it. */
+    galGainArr[gi] = 1 + 0.35 * smooth01(year - 2020) * galRateAt(gi, year);
+  }
   field.draw({
     viewProj: f.viewProj,
     year, capMix,
@@ -1409,6 +1668,7 @@ function draw(clock, dt, still = null) {
        because a thing that gets brighter without getting hotter reads as a dimmer switch.
        Lerped between year boundaries or the temperature pops on New Year's Day. */
     heatArr: capMix > 0.5 ? noHeat : growthLerp(year),
+    galGain: galGainArr,
     dpr: 1,                              // sizeScale is already in device pixels
     bookGain: 1.75 + 0.50 * gr.det,
     veil: still ? 0 : veil,
@@ -1470,10 +1730,14 @@ function draw(clock, dt, still = null) {
      a running page nobody sees the one-frame lag. In a still it is the whole image. */
   updateDestination(T, CLK);
 
+  /* Hoisted so instruments.js's tape reads the exact same accretion curve the galaxy
+     labels do -- one array, one truth, not two calls to nameOn() that could drift a
+     frame apart under a future edit. */
+  const nameArr = nameOn(year);
   labels.draw({
     viewProj: f.viewProj,
     galaxies: G.galaxies,
-    nameOn: nameOn(year),
+    nameOn: nameArr,
     heat: growth(yi),
     /* No canvas titles during the open. The inscription is already setting this book's
        name in the middle of the frame, and the same string arriving twice in two type
@@ -1487,10 +1751,51 @@ function draw(clock, dt, still = null) {
     idle: still || !nightTitle || nightTitle.a <= 0.01 ? null : nightTitle,
   });
 
+  inst && inst.draw({
+    T, year, f, galaxies: G.galaxies, nameArr,
+    reduced: REDUCED, still: !!still,
+    hidden: capPhase === 'cold' || (boot && boot.active()),
+    ladder: INST_LADDER,
+    shutdown: T >= 0.982,
+    /* S18 §5. Marks pass through the same r' = r - k/r displacement as the sky, so the
+       instruments disagreeing with the sky is what lensing is (spec §4.3). */
+    lens: (() => { const L = lensAt(T); return L && {
+      warp1d: (px, W) => { const cxp = L.x * W, dx = px - cxp, R = W * 0.21,
+        r = Math.abs(dx) + 1e-4;
+        return r < R ? cxp + dx * (1 - L.k * (1 - r / R) * (1 - r / R)) : px; } }; })(),
+    /* S18 §5b: the tape testifies. Real per-year accretion rate, climate/energy only;
+       every other galaxy's rate stays 0 (drawTape already floors the tick alpha term
+       with `+ 0.28 * rate`, so 0 is silent, not a visible change from Task 6). */
+    galRate: (() => { const r = new Float32Array(10);
+      for (const gi of [giClimate, giEnergy]) {
+        if (gi < 0) continue;
+        const n = galYearNew[gi][Math.floor(year)] || 0;
+        r[gi] = Math.min(1, n / 120);   // 120 ~ a hot year; 2024 climate pins it
+      }
+      return r; })(),
+  });
+
   updateAxis(year);
   updateHud(year, yi);
+  eventLine(year);
   updateFuse(year, CLK);
+  drawVU(still);
   if (score && score.isRunning()) feedScore(year, yi, f.pos);
+}
+
+/* S18 §5b: the instrument voice testifies inside two authored T-windows. Numbers are
+   read from the table, never typed as literals. Pure f(T): stills inside a window
+   legitimately carry the line. */
+function eventLine(year) {
+  const e = el('eventline'); if (!e) return;
+  let txt = '';
+  if (year >= 2024 && year < 2025 && giClimate >= 0)
+    txt = `climate +${galYearNew[giClimate][2024] || 0} · 2024`;
+  else if (year >= 2025 && year < 2025.6 && giClimate >= 0 && giEnergy >= 0
+           && galCum(giClimate, 2024) > galCum(giEnergy, 2024))
+    txt = 'climate overtakes energy · 2024';
+  if (e.textContent !== txt) e.textContent = txt;
+  e.classList.toggle('on', !!txt);
 }
 
 /* ---------------------------------------------------------------- the destination
